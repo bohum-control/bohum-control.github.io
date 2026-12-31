@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#14213D">
 <meta name="robots" content="noindex,nofollow">
 <title>보험교통정리 · 보장분석 PDF 해석기</title>
-<meta name="description" content="보장분석 PDF를 읽어 계약 요약·44개 표준 담보·잘린 특약 풀네임·약관 지급조건을 정리해 주는 보험교통정리 도구 (본인 Gemini API 키 입력)">
+<meta name="description" content="보장분석 PDF를 읽어 계약 요약·44개 표준 담보·가입 특약 전체의 약관 지급조건·잘린 특약 이름 복원·일반 보장분석지에 안 나오는 고객 상담 핵심 포인트를 정리해 주는 보험교통정리 도구 (본인 Gemini API 키 입력)">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/innks/NanumSquareRound@master/nanumsquareround.min.css">
 <style>
@@ -327,6 +327,67 @@
   .cl-src{color:var(--sky);font-weight:800;text-decoration:none;white-space:nowrap}
   .cl-src:hover{text-decoration:underline}
 
+  /* 가입 특약 전체 — 뱃지 · 요약 · 필터 */
+  .badge.trunc{background:var(--sky-soft);color:#1C4BD4;border:1px solid var(--sky-line)}
+  .badge.normal{background:#EEF2F8;color:var(--muted);border:1px solid var(--line)}
+  .cl-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .cl-stats{
+    margin:-2px 0 12px;font-size:13.5px;font-weight:800;color:var(--body);
+    background:#F6F9FF;border-left:4px solid var(--sky2);border-radius:0 12px 12px 0;
+    padding:9px 14px;line-height:1.55;
+  }
+  .cl-stats b{color:var(--navy)}
+  .cl-stats .st-warn{color:#8A5200}
+  .cl-stats .st-warn b{color:#8A5200}
+  .cl-filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+  .cl-pill{
+    font-family:inherit;font-size:13px;font-weight:800;color:var(--body);
+    background:#fff;border:1.5px solid var(--line);border-radius:999px;
+    padding:7px 13px;min-height:38px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:5px;
+    transition:background .15s,border-color .15s,color .15s;
+  }
+  .cl-pill b{font-variant-numeric:tabular-nums}
+  .cl-pill:hover{background:#F4F8FF;border-color:var(--sky-line)}
+  .cl-pill:active{transform:scale(.97)}
+  .cl-pill:focus-visible{outline:3px solid rgba(58,134,255,.45);outline-offset:2px}
+  .cl-pill[aria-pressed="true"]{
+    background:linear-gradient(135deg,#3478F5,#1C4BD4);border-color:transparent;color:#fff;
+    box-shadow:0 4px 12px rgba(47,111,237,.25);
+  }
+  .clause.filt-out{display:none}
+  .cl-contract{
+    display:inline-flex;align-items:center;gap:5px;margin-top:6px;max-width:100%;
+    font-size:12px;font-weight:800;color:var(--body);background:#F1F6FF;
+    border:1px solid var(--sky-line);border-radius:8px;padding:3px 8px;line-height:1.45;
+  }
+  .cl-contract span{min-width:0;overflow-wrap:anywhere}
+
+  /* 일반 보장분석지에 안 나오는 상담 핵심 포인트 */
+  .cpts{display:flex;flex-direction:column;gap:10px}
+  .cpt{
+    border:1px solid var(--line);border-left:5px solid var(--sky);border-radius:14px;
+    padding:13px 15px;background:#F6F9FF;box-shadow:0 4px 14px rgba(20,33,61,.05);
+  }
+  .cpt.sev-high{border-left-color:var(--coral);background:#FFF7F6;border-color:#FFE0DC}
+  .cpt.sev-medium{border-left-color:#E2A93B;background:#FFFBF2;border-color:#F6E3BC}
+  .cpt.sev-info{border-left-color:var(--sky);background:#F6F9FF;border-color:var(--sky-line)}
+  .cpt-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .cpt-dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--sky)}
+  .cpt.sev-high .cpt-dot{background:var(--coral)}
+  .cpt.sev-medium .cpt-dot{background:#E2A93B}
+  .cpt-sev{font-size:11.5px;font-weight:800;letter-spacing:.2px;color:#1C4BD4}
+  .cpt.sev-high .cpt-sev{color:#C2453C}
+  .cpt.sev-medium .cpt-sev{color:#8A5200}
+  .cpt-tag{
+    font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap;
+    background:#fff;border:1px solid var(--sky-line);color:#1C4BD4;line-height:1.3;
+  }
+  .cpt.sev-high .cpt-tag{border-color:#FFD6CE;color:#C2453C}
+  .cpt.sev-medium .cpt-tag{border-color:var(--amber-line);color:#8A5200}
+  .cpt-title{margin-top:6px;font-size:15.5px;font-weight:800;color:var(--navy);letter-spacing:-.2px;line-height:1.4}
+  .cpt-detail{margin:5px 0 0;font-size:13.5px;font-weight:600;color:var(--body);line-height:1.65}
+
   /* 출처 */
   .sources{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
   .sources li{display:flex;align-items:flex-start;gap:10px;border:1px solid var(--line);border-radius:12px;padding:9px 12px;background:#FAFCFF}
@@ -366,6 +427,9 @@
     .cl-foot{flex-direction:column;align-items:flex-start;gap:6px}
     .cl-src{white-space:normal}
     .cl-top .badge{align-self:flex-start}
+    .cl-stats{font-size:12.5px;padding:8px 11px}
+    .cl-pill{font-size:12.5px;padding:6px 11px}
+    .cpt{padding:11px 12px}
   }
   @media (max-width:380px){
     .brand-title{font-size:14px}
@@ -409,6 +473,13 @@
     a{ text-decoration:none; color:#14213D; }
     .cl-src, .sources .src-url{ word-break:break-all; white-space:normal; }
     .sources li{ padding:5px 8px; }
+    .cl-stats, .cl-filters, #clauseFilterEmpty{ display:none !important; }
+    .clause.filt-out{ display:block !important; }
+    .badge.trunc, .badge.normal{ border:1px solid #999 !important; }
+    .cpts{ gap:6px; }
+    .cpt{ box-shadow:none; break-inside:avoid; padding:9px 11px; }
+    .cpt-title{ font-size:11.5pt; }
+    .cpt-detail{ font-size:9.5pt; }
   }
 </style>
 </head>
@@ -467,7 +538,7 @@
         <div class="opt toggle-opt">
           <div>
             <div class="flabel" style="margin-bottom:0">Google 검색 연동</div>
-            <div class="hint tight">켜면 판매시기별 공식 약관·공시를 검색해 특약을 확인합니다. (기본 ON)</div>
+            <div class="hint tight">켜면 판매시기별 공식 약관·공시를 검색해 가입 특약 전체를 확인합니다. (기본 ON)</div>
           </div>
           <button id="groundToggle" class="switch" type="button" role="switch" aria-checked="true" aria-label="Google 검색 연동"><span></span></button>
         </div>
@@ -484,6 +555,8 @@
         <p class="card-h-sub">드래그앤드롭 또는 파일 선택 · 20MB 이하 · 여러 장 PDF 지원</p>
       </div>
     </div>
+
+    <p class="hint" style="margin:12px 0 0">PDF에 보이는 <b>가입 특약 전체</b>를 공식 약관과 대조하고, <b>일반 보장분석지에 안 나오는 상담 핵심 포인트</b>까지 정리합니다.</p>
 
     <div class="drop" id="drop" role="button" tabindex="0" aria-label="PDF 파일 선택 또는 끌어다 놓기">
       <input id="fileInput" type="file" accept="application/pdf,.pdf" hidden>
@@ -509,7 +582,7 @@
     <div class="progress-box" id="progressBox" hidden>
       <ol class="progress" id="progress" aria-live="polite">
         <li data-step="1"><span class="pi">1</span><span class="pt">PDF 구조·계약 읽는 중</span></li>
-        <li data-step="2"><span class="pi">2</span><span class="pt">잘린 특약·공식 약관 검색 중</span></li>
+        <li data-step="2"><span class="pi">2</span><span class="pt">가입 특약 전체 · 공식 약관 검색 중</span></li>
         <li data-step="3"><span class="pi">3</span><span class="pt">완료</span></li>
       </ol>
       <div class="progress-note"><span id="progressNote">대기 중</span><span class="elapsed" id="elapsed"></span></div>
@@ -802,8 +875,8 @@
       if (s < n) li.classList.add('done');
     });
     var note = $('progressNote');
-    if (n === 1) note.textContent = 'PDF를 읽고 계약·담보를 정리하는 중…';
-    else if (n === 2) note.textContent = '잘린 특약의 정식 명칭과 공식 약관을 검색하는 중…';
+    if (n === 1) note.textContent = 'PDF를 읽고 계약·가입 특약을 정리하는 중…';
+    else if (n === 2) note.textContent = '가입 특약 전체의 정식 명칭과 공식 약관을 확인하는 중…';
     else note.textContent = '분석 완료 ✓';
   }
   function startElapsed(){
@@ -833,18 +906,25 @@
       '4. coverages: 아래 44개 표준 담보 키마다 "만원" 단위 숫자 하나. 3,000만원 → 3000, 1억원 → 10000, 1일당 3만원 → 3. 유지 중인 담보만(해지·소멸 제외), 같은 담보가 여러 계약에 있으면 합산. 없거나 확인 불가하면 null. 44개 키:',
       covList,
       '   - 44개 키에 없는 담보는 coverageExtra 배열에 {"name":"담보명","amount":"금액(예: 100만원)","note":"메모"}로 넣으세요.',
-      '5. truncatedClauses: PDF 칸이 좁아 이름이 잘렸거나(끝이 "…", "(", "·", "외" 등으로 끊긴 표기) 축약된 특약·담보만 배열로 넣으세요. 없으면 []. 각 항목 필드:',
+      '5. clauses: PDF에 보이는 가입 특약·담보를 누락 없이 전부 배열로 넣으세요. 이름이 잘리거나 축약된 표기(끝이 "…", "(", "·", "외" 등으로 끊긴 것)와 그렇지 않은 일반 가입 특약을 모두 포함하고, 잘렸으면 isTruncated=true로 두고 fullName을 복원하세요. 항목당 payout·exclusions는 1~2문장으로 간결하게 쓰세요. 없으면 []. 각 항목 필드:',
       '   - raw: PDF에 보이는 원본 표기 그대로',
-      '   - fullName: 추정/확인된 정식 특약명',
-      '   - payout: 핵심 지급 조건(쉬운 한국어 1~3문장)',
-      '   - exclusions: 면책·감액·주의점(90일 면책, 감액기간, 갱신 시 보험료 인상, 구실손 동반 소멸 위험, 자기부담률 등 해당 특약에 실제로 있는 내용만)',
+      '   - fullName: 정식 특약명 (잘린 경우 복원, 안 잘린 경우 원명 또는 공식명)',
+      '   - contractLabel: 소속 보험사·상품명 (있으면, 예: "하늘생명 · 무배당 하늘 암보험 Plus")',
+      '   - isTruncated: true 또는 false (잘리거나 축약돼 이름을 복원한 특약이면 true, 일반 가입 특약이면 false)',
+      '   - payout: 핵심 지급 조건 (쉬운 한국어 1~2문장, 간결하게)',
+      '   - exclusions: 면책·감액·주의점 (90일 면책, 감액기간, 유사암 제외, 비수술적 처치 제외, 중대한 조건·선지급 차감, 구실손 동반 소멸 위험, 자기부담률, 갱신 시 보험료 인상 등 해당 특약에 실제로 있는 내용만 1~2문장)',
       '   - confidence: "verified" 또는 "check_policy"',
       '   - confidenceReason: 판정 이유. check_policy면 증권에서 무엇을 확인해야 하는지 구체적으로',
       '   - sourceTitle: 근거 문서명, sourceUrl: 근거 URL',
-      '   Google 검색으로 보험사 공식 약관·공시·상품 판매 약관을 확인해 특약명과 지급조건이 일치할 때만 "verified"로 표시하세요. 가입 시기·선택 특약·상품 버전 차이로 확정할 수 없으면 반드시 "check_policy"로 두세요.',
-      '6. sources: 검색·확인에 사용한 실제 URL 목록 [{"title","url"}]. 없으면 [].',
-      '7. notes: PDF에서 애매하거나 추가 확인이 필요한 점 배열.',
-      '8. summary: 전체 한 줄 요약(계약 건수·월 보험료 합계·가입 담보 수·약관 확인/증권 확인 필요 건수 포함).',
+      '   Google 검색으로 보험사 공식 약관·공시·상품 판매 약관을 확인해 특약명과 지급조건이 일치할 때만 "verified"로 표시하세요. 가입 시기·선택 특약·버전 차이로 확정할 수 없으면 반드시 "check_policy"로 두세요.',
+      '6. consultingPoints: 일반 보장분석지에는 안 나오지만 고객 상담 때 반드시 짚어야 할 핵심 포인트 배열. 위 clauses·계약 내용에서 실제로 확인되는 것만 쓰고, 없으면 []. 각 항목 필드:',
+      '   - severity: "high" | "medium" | "info"',
+      '   - tag: 짧은 분류 태그 (예: "해지 주의", "지급 함정", "면책·제외", "청구 체크", "갱신·보험료", "중복·공백")',
+      '   - title: 한 줄 핵심 제목',
+      '   - detail: 고객에게 바로 설명할 수 있는 구체적 내용 (계약·특약 근거 포함)',
+      '7. sources: 검색·확인에 사용한 실제 URL 목록 [{"title","url"}]. 없으면 [].',
+      '8. notes: PDF에서 애매하거나 추가 확인이 필요한 점 배열.',
+      '9. summary: 전체 한 줄 요약(계약 건수·월 보험료 합계·가입 담보 수·가입 특약 N건(잘림 복원 M건)·약관 확인/증권 확인 필요 건수 포함).',
       '',
       '[출력 JSON 스키마]',
       '{',
@@ -853,12 +933,13 @@
       '  "totalMonthlyPremium": 0,',
       '  "coverages": {"silson_pay": null, "silson_non": null, "... 44개 키": null},',
       '  "coverageExtra": [{"name":"","amount":"","note":""}],',
-      '  "truncatedClauses": [{"raw":"","fullName":"","payout":"","exclusions":"","confidence":"verified|check_policy","confidenceReason":"","sourceTitle":"","sourceUrl":""}],',
+      '  "clauses": [{"raw":"","fullName":"","contractLabel":"","isTruncated":false,"payout":"","exclusions":"","confidence":"verified|check_policy","confidenceReason":"","sourceTitle":"","sourceUrl":""}],',
+      '  "consultingPoints": [{"severity":"high|medium|info","tag":"","title":"","detail":""}],',
       '  "sources": [{"title":"","url":""}],',
       '  "notes": []',
       '}',
       '',
-      '숫자는 쉼표·단위 없이 숫자로만 적으세요. JSON 키 이름은 반드시 위 스키마 그대로 사용하세요.'
+      '모든 가입 특약을 clauses에 빠짐없이 담되 항목당 payout/exclusions는 1~2문장으로 간결히 쓰세요. 숫자는 쉼표·단위 없이 숫자로만 적으세요. JSON 키 이름은 반드시 위 스키마 그대로 사용하세요.'
     ];
     return lines.join('\n');
   }
@@ -926,7 +1007,8 @@
         }],
         generationConfig: {
           temperature: 0.2,
-          maxOutputTokens: /^gemini-2\.0/.test(model) ? 8192 : 32768
+          // 가입 특약 전체 + 상담 포인트까지 다중 페이지 응답이 잘리지 않도록 넉넉히 설정 (2.5 모델은 thinking 토큰도 이 한도에 포함됨)
+          maxOutputTokens: /^gemini-2\.0/.test(model) ? 8192 : 65536
         }
       };
       if (groundingOn) payload.tools = [{ google_search: {} }];
@@ -1007,7 +1089,7 @@
   }
   function looksLikeResult(o){
     if (!o || typeof o !== 'object') return false;
-    return !!(o.contracts || o.coverages || o.truncatedClauses || o.summary);
+    return !!(o.contracts || o.coverages || o.clauses || o.truncatedClauses || o.consultingPoints || o.summary);
   }
 
   function resolveCovId(k){
@@ -1072,16 +1154,25 @@
     });
   }
   function normConf(v){
+    if (v === true) return 'verified';
     var s = str(v).toLowerCase();
     if (/check|필요|불확|추정|증권/.test(s)) return 'check';
     if (/verified|confirm|약관|확인|true|ok/.test(s)) return 'verified';
     return 'check';
   }
-  function normalizeClause(c){
+  function toBool(v){
+    if (v === true || v === 1) return true;
+    if (v === false || v === 0 || v == null) return false;
+    var s = str(v).toLowerCase();
+    return /^(true|1|yes|y|예|맞|잘림|복원)/.test(s);
+  }
+  function normalizeClause(c, forceTruncated){
     c = c || {};
     return {
       raw: str(c.raw || c.원본 || c.원본표기),
-      fullName: str(c.fullName || c.full_name || c.정식명),
+      fullName: str(c.fullName || c.full_name || c.정식명 || c.name || c.특약명),
+      contractLabel: str(c.contractLabel || c.contract_label || c.contract || c.소속 || c.계약),
+      isTruncated: forceTruncated ? true : toBool(c.isTruncated != null ? c.isTruncated : c.is_truncated),
       payout: str(c.payout || c.condition || c.지급조건),
       exclusions: str(c.exclusions || c.cautions || c.면책),
       confidence: normConf(c.confidence || c.status || c.신뢰도),
@@ -1089,6 +1180,26 @@
       sourceTitle: str(c.sourceTitle || c.source_title || c.출처명),
       sourceUrl: str(c.sourceUrl || c.source_url || c.url || c.출처)
     };
+  }
+  function normalizeConsulting(arr){
+    if (!arr) return [];
+    if (!Array.isArray(arr)) arr = [arr];
+    var out = [];
+    arr.forEach(function(p){
+      if (!p) return;
+      if (typeof p === 'string'){ if (str(p)) out.push({ severity:'info', tag:'', title:str(p), detail:'' }); return; }
+      if (typeof p !== 'object') return;
+      var raw = str(p.severity || p.level || p.중요도).toLowerCase();
+      var sev = /high|높|상|긴급|우선/.test(raw) ? 'high' : (/medium|mid|중|보통/.test(raw) ? 'medium' : 'info');
+      var item = {
+        severity: sev,
+        tag: str(p.tag || p.category || p.분류),
+        title: str(p.title || p.point || p.제목),
+        detail: str(p.detail || p.description || p.desc || p.내용)
+      };
+      if (item.title || item.detail) out.push(item);
+    });
+    return out;
   }
   function normalizeSources(arr){
     if (!arr) return [];
@@ -1120,8 +1231,30 @@
         coverageExtra.push({ name: str(x.name || x.담보명), amount: str(x.amount || x.금액), note: str(x.note || x.메모) });
       });
     }
-    var truncatedClauses = [];
-    if (Array.isArray(o.truncatedClauses)) truncatedClauses = o.truncatedClauses.filter(function(c){ return c && typeof c === 'object'; }).map(normalizeClause);
+    var clauses = [];
+    var seenClause = {};
+    if (Array.isArray(o.clauses)){
+      o.clauses.forEach(function(c){
+        if (!c || typeof c !== 'object') return;
+        var nc = normalizeClause(c, false);
+        var key = nc.raw + '|' + nc.fullName;
+        if (seenClause[key]) return;
+        seenClause[key] = 1;
+        clauses.push(nc);
+      });
+    }
+    // 이전 버전 응답(truncatedClauses)도 그대로 렌더되도록 호환 처리
+    if (Array.isArray(o.truncatedClauses)){
+      o.truncatedClauses.forEach(function(c){
+        if (!c || typeof c !== 'object') return;
+        var nc = normalizeClause(c, true);
+        var key = nc.raw + '|' + nc.fullName;
+        if (seenClause[key]) return;
+        seenClause[key] = 1;
+        clauses.push(nc);
+      });
+    }
+    var consultingPoints = normalizeConsulting(o.consultingPoints || o.consulting_points || o.상담포인트);
     var notes = [];
     if (Array.isArray(o.notes)) notes = o.notes.map(str).filter(Boolean);
     else if (o.notes) notes = [str(o.notes)];
@@ -1131,7 +1264,8 @@
       totalMonthlyPremium: monthly != null ? Math.round(monthly) : null,
       coverages: coverages,
       coverageExtra: coverageExtra,
-      truncatedClauses: truncatedClauses,
+      clauses: clauses,
+      consultingPoints: consultingPoints,
       sources: normalizeSources(o.sources),
       notes: notes
     };
@@ -1190,10 +1324,13 @@
     return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
   }
 
+  var clauseFilter = 'all';
+
   function renderResult(res, meta){
     lastResult = res;
     lastRawText = '';
     lastMeta = meta;
+    clauseFilter = 'all';
     $('result').hidden = false;
     $('demoBanner').hidden = !meta.demo;
     var ts = nowLabel();
@@ -1207,7 +1344,9 @@
     $('resultBody').innerHTML =
       renderSummarySection(res) +
       renderClauseSection(res, meta) +
+      renderConsultingSection(res) +
       renderSourcesSection(res, meta);
+    applyClauseFilter();
     try{ $('result').scrollIntoView({ behavior:'smooth', block:'start' }); }catch(e){}
   }
 
@@ -1326,32 +1465,89 @@
     return html;
   }
 
+  function clauseCounts(res){
+    var list = (res && res.clauses) || [];
+    var trunc = 0, verified = 0, check = 0;
+    list.forEach(function(c){
+      if (c.isTruncated) trunc++;
+      if (c.confidence === 'verified') verified++; else check++;
+    });
+    return { total:list.length, trunc:trunc, verified:verified, check:check };
+  }
   function renderClauseSection(res, meta){
-    var list = res.truncatedClauses || [];
+    var list = res.clauses || [];
+    var n = clauseCounts(res);
     var inner = list.length
       ? list.map(function(c){ return renderClause(c, meta); }).join('')
-      : '<div class="empty-box">PDF에서 잘리거나 축약된 특약 표기가 발견되지 않았습니다.</div>';
+      : '<div class="empty-box">PDF에서 가입된 특약을 찾지 못했습니다. 증권 원본의 특약 목록을 확인해 주세요.</div>';
+    var stats = '<div class="cl-stats">전체 <b>' + n.total + '</b>건 · 잘림 복원 <b>' + n.trunc + '</b>건 · 약관 확인 <b>' + n.verified + '</b>건 · <span class="st-warn">증권 확인 필요 <b>' + n.check + '</b>건</span></div>';
+    var filters = list.length
+      ? '<div class="cl-filters" role="group" aria-label="가입 특약 필터">'
+        + '<button class="cl-pill" type="button" data-filter="all" aria-pressed="true">전체 <b>' + n.total + '</b></button>'
+        + '<button class="cl-pill" type="button" data-filter="trunc" aria-pressed="false">잘림 복원 <b>' + n.trunc + '</b></button>'
+        + '<button class="cl-pill" type="button" data-filter="check" aria-pressed="false">⚠️ 증권 확인 <b>' + n.check + '</b></button>'
+        + '</div>'
+      : '';
     return '<article class="res-card card" id="secClauses">'
-      + '<div class="rc-head"><span class="rc-no">2</span><h3>잘린 특약 풀네임 복원 &amp; 약관 지급조건</h3><span class="rc-count">' + list.length + '건</span></div>'
-      + '<div class="clauses">' + inner + '</div></article>';
+      + '<div class="rc-head"><span class="rc-no">2</span><h3>가입 특약 전체 약관 분석 &amp; 잘린 이름 복원</h3><span class="rc-count">가입 특약 ' + n.total + '건</span></div>'
+      + stats + filters
+      + '<div class="clauses" id="clauseList">' + inner + '</div>'
+      + '<div class="empty-box" id="clauseFilterEmpty" hidden>이 조건에 해당하는 특약이 없습니다. 다른 필터를 눌러 주세요.</div>'
+      + '</article>';
+  }
+  function applyClauseFilter(){
+    var root = $('resultBody');
+    if (!root) return;
+    var btns = root.querySelectorAll('.cl-pill');
+    Array.prototype.forEach.call(btns, function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-filter') === clauseFilter ? 'true' : 'false');
+    });
+    var cards = root.querySelectorAll('#clauseList .clause');
+    var shown = 0;
+    Array.prototype.forEach.call(cards, function(el){
+      var ok = clauseFilter === 'all'
+        || (clauseFilter === 'trunc' && el.getAttribute('data-trunc') === '1')
+        || (clauseFilter === 'check' && el.getAttribute('data-check') === '1');
+      el.classList.toggle('filt-out', !ok);
+      if (ok) shown++;
+    });
+    var empty = $('clauseFilterEmpty');
+    if (empty) empty.hidden = !(cards.length && shown === 0);
+  }
+  function setClauseFilter(f){
+    if (f !== 'all' && f !== 'trunc' && f !== 'check') f = 'all';
+    clauseFilter = f;
+    applyClauseFilter();
   }
   function renderClause(c, meta){
     var verified = c.confidence === 'verified';
+    var trunc = !!c.isTruncated;
     var url = safeUrl(c.sourceUrl), title = c.sourceTitle || '';
     if (!url && meta && meta.grounding){
       var g = findGroundingForClause(c, meta.grounding);
       if (g){ url = safeUrl(g.uri); if (!title) title = g.title || ''; }
     }
-    if (!url && c.sourceUrl){ url = ''; }
     var srcHtml = url
       ? '<a class="cl-src" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">근거: ' + esc(title || domainOf(url) || '출처 링크') + ' ↗</a>'
       : '';
-    var html = '<div class="clause ' + (verified ? 'is-verified' : 'is-check') + '">';
-    html += '<div class="cl-top">'
-      + '<div class="cl-raw-wrap"><span class="cl-k">원본 표기</span><span class="cl-raw">' + esc(c.raw || '—') + '</span></div>'
+    var html = '<div class="clause ' + (verified ? 'is-verified' : 'is-check') + '" data-trunc="' + (trunc ? '1' : '0') + '" data-check="' + (verified ? '0' : '1') + '">';
+    html += '<div class="cl-top">';
+    if (trunc){
+      html += '<div class="cl-raw-wrap"><span class="cl-k">PDF 원본 표기</span><span class="cl-raw">' + esc(c.raw || '—') + '</span></div>';
+    } else {
+      html += '<div class="cl-raw-wrap"><span class="cl-k">가입 특약</span>'
+        + ((c.raw && c.raw !== c.fullName) ? '<span class="cl-raw">' + esc(c.raw) + '</span>' : '') + '</div>';
+    }
+    html += '<div class="cl-badges">'
+      + '<span class="badge ' + (trunc ? 'trunc' : 'normal') + '">' + (trunc ? '잘림 복원' : '일반 특약') + '</span>'
       + '<span class="badge ' + (verified ? 'verified' : 'check') + '">' + (verified ? '✓ 약관 확인됨' : '⚠️ 증권 확인 필요') + '</span>'
-      + '</div>';
-    html += '<div class="cl-name"><span class="cl-arrow" aria-hidden="true">→</span><span class="cl-full">' + esc(c.fullName || '정식 특약명 확인 불가') + '</span></div>';
+      + '</div></div>';
+    if (trunc){
+      html += '<div class="cl-name"><span class="cl-arrow" aria-hidden="true">→</span><span class="cl-full">' + esc(c.fullName || '정식 특약명 확인 불가') + '</span></div>';
+    } else {
+      html += '<div class="cl-name"><span class="cl-full">' + esc(c.fullName || c.raw || '특약명 확인 불가') + '</span></div>';
+    }
+    if (c.contractLabel) html += '<div class="cl-contract">📄 <span>' + esc(c.contractLabel) + '</span></div>';
     html += '<div class="cl-body">'
       + '<div class="cl-block"><h5>💡 핵심 지급 조건</h5><p>' + esc(c.payout || '확인 불가') + '</p></div>'
       + '<div class="cl-block warn"><h5>🚫 면책 · 감액 · 주의점</h5><p>' + esc(c.exclusions || '확인 불가') + '</p></div>'
@@ -1363,6 +1559,40 @@
     }
     html += '</div>';
     return html;
+  }
+
+  /* ══════════════ 상담 핵심 포인트 ══════════════ */
+  var SEV_ORDER = { high:0, medium:1, info:2 };
+  var SEV_LABEL = { high:'우선 확인', medium:'확인 권장', info:'참고' };
+  function sevRank(s){ return SEV_ORDER[s] != null ? SEV_ORDER[s] : 2; }
+  function sortedConsulting(res){
+    var src = (res && res.consultingPoints) || [];
+    return src.map(function(p, i){ return { p:p, i:i }; }).sort(function(a, b){
+      var d = sevRank(a.p.severity) - sevRank(b.p.severity);
+      return d !== 0 ? d : a.i - b.i;
+    }).map(function(x){ return x.p; });
+  }
+  function renderConsultingSection(res){
+    var list = sortedConsulting(res);
+    var inner;
+    if (list.length){
+      inner = '<div class="cpts">' + list.map(function(p){
+        var sev = SEV_ORDER[p.severity] != null ? p.severity : 'info';
+        return '<div class="cpt sev-' + esc(sev) + '">'
+          + '<div class="cpt-top"><span class="cpt-dot" aria-hidden="true"></span>'
+          + '<span class="cpt-sev">' + esc(SEV_LABEL[sev]) + '</span>'
+          + (p.tag ? '<span class="cpt-tag">' + esc(p.tag) + '</span>' : '')
+          + '</div>'
+          + '<div class="cpt-title">' + esc(p.title || '상담 포인트') + '</div>'
+          + (p.detail ? '<p class="cpt-detail">' + esc(p.detail) + '</p>' : '')
+          + '</div>';
+      }).join('') + '</div>';
+    } else {
+      inner = '<div class="empty-box">표시할 상담 핵심 포인트가 없습니다. PDF에서 특약·주의점이 확인되면 여기에 정리됩니다.</div>';
+    }
+    return '<article class="res-card card" id="secConsulting">'
+      + '<div class="rc-head"><span class="rc-no">3</span><h3>일반 보장분석지에 안 나오는 상담 핵심 포인트</h3><span class="rc-count">' + list.length + '개</span></div>'
+      + inner + '</article>';
   }
 
   function sourcesListHtml(srcs){
@@ -1381,11 +1611,11 @@
       ? sourcesListHtml(srcs)
       : '<div class="empty-box">표시할 출처 URL이 없습니다.' + (meta && !meta.demo && !meta.groundingOn ? ' Google 검색 연동을 켜고 다시 분석하면 약관 출처가 함께 표시됩니다.' : '') + '</div>';
     var notesHtml = notes.length
-      ? '<div class="notes"><h4 class="sub-h">확인 메모</h4><ul>' + notes.map(function(n){ return '<li>' + esc(n) + '</li>'; }).join('') + '</ul></div>'
+      ? '<div class="notes"><h4 class="sub-h">PDF 추가 확인 메모</h4><ul>' + notes.map(function(n){ return '<li>' + esc(n) + '</li>'; }).join('') + '</ul></div>'
       : '';
     return '<article class="res-card card" id="secSources">'
-      + '<div class="rc-head"><span class="rc-no">3</span><h3>참고 출처 &amp; 확인 메모</h3><span class="rc-count">' + srcs.length + '개</span></div>'
-      + srcHtml + notesHtml + '</article>';
+      + '<div class="rc-head"><span class="rc-no">4</span><h3>참고 출처 &amp; 확인 메모</h3><span class="rc-count">' + srcs.length + '개</span></div>'
+      + '<h4 class="sub-h">출처 URL 목록</h4>' + srcHtml + notesHtml + '</article>';
   }
 
   /* ══════════════ 요약 텍스트 ══════════════ */
@@ -1428,14 +1658,28 @@
       }).join(' / '));
     }
     L.push('');
-    var cls = res.truncatedClauses || [];
-    L.push('【잘린 특약 복원】 ' + cls.length + '건');
+    var cls = res.clauses || [];
+    var cn = clauseCounts(res);
+    L.push('【가입 특약 전체】 ' + cn.total + '건 (잘림 복원 ' + cn.trunc + '건 · 약관 확인 ' + cn.verified + '건 · 증권 확인 필요 ' + cn.check + '건)');
     cls.forEach(function(c, i){
-      L.push((i + 1) + ') [원본] ' + (c.raw || '-') + ' → [정식] ' + (c.fullName || '-') + ' [' + (c.confidence === 'verified' ? '약관 확인됨' : '⚠️ 증권 확인 필요') + ']');
+      var head = (i + 1) + ') [' + (c.isTruncated ? '잘림 복원' : '일반 특약') + '] ';
+      if (c.isTruncated) head += '[원본] ' + (c.raw || '-') + ' → [정식] ' + (c.fullName || '-');
+      else head += (c.fullName || c.raw || '-') + ((c.raw && c.raw !== c.fullName) ? ' (PDF 표기: ' + c.raw + ')' : '');
+      head += ' [' + (c.confidence === 'verified' ? '약관 확인됨' : '⚠️ 증권 확인 필요') + ']';
+      L.push(head);
+      if (c.contractLabel) L.push('   소속: ' + c.contractLabel);
       L.push('   지급조건: ' + (c.payout || '-'));
       L.push('   주의점: ' + (c.exclusions || '-'));
       if (c.confidenceReason) L.push('   판정: ' + c.confidenceReason);
       if (c.sourceUrl) L.push('   근거: ' + (c.sourceTitle || '') + ' ' + c.sourceUrl);
+    });
+    var cps = sortedConsulting(res);
+    L.push('');
+    L.push('【일반 보장분석지에 안 나오는 상담 핵심 포인트】 ' + cps.length + '개');
+    cps.forEach(function(p, i){
+      var sev = SEV_ORDER[p.severity] != null ? p.severity : 'info';
+      L.push((i + 1) + ') [' + SEV_LABEL[sev] + (p.tag ? ' · ' + p.tag : '') + '] ' + (p.title || '-'));
+      if (p.detail) L.push('   ' + p.detail);
     });
     if (res.summary){ L.push(''); L.push('【한 줄 요약】 ' + res.summary); }
     var srcs = collectSources(res, meta);
@@ -1475,7 +1719,7 @@
 
   /* ══════════════ 샘플 데이터 (가상 계약 · 가상 특약) ══════════════ */
   var SAMPLE = {
-    summary: '총 3건 · 월 145,700원 · 44개 표준 담보 중 34개 가입 · 잘린 특약 4건 중 2건 약관 확인 · 2건 증권 확인 필요',
+    summary: '총 3건 · 월 145,700원 · 44개 표준 담보 중 34개 가입 · 가입 특약 7건(잘림 복원 3건) · 약관 확인 3건 · 증권 확인 필요 4건',
     contracts: [
       { insurer:'가상 하늘생명', product:'무배당 하늘 암보험 Plus', policyNo:'SAMPLE-0001', startDate:'2016-03-15', payPeriod:'20년납 (2036-03-15 완납 예정)', maturity:'100세 만기', premium:64300, renewal:'일부 갱신형', type:'보장성', note:'' },
       { insurer:'가상 바다손해보험', product:'무배당 참든든 3대질병보험', policyNo:'SAMPLE-0002', startDate:'2019-07-02', payPeriod:'20년납', maturity:'80세 만기 (2039-07-02)', premium:42800, renewal:'비갱신형', type:'보장성', note:'' },
@@ -1494,30 +1738,36 @@
       ltc:1500, caregiver:3, liability:null, lawyer:3000, traffic:3000, fine:500, jabusang:50
     },
     coverageExtra: [],
-    truncatedClauses: [
+    clauses: [
       {
         raw: '[무배당] 암주요치료비(급...',
         fullName: '무배당 암주요치료비(급여) 특약',
+        contractLabel: '가상 하늘생명 · 무배당 하늘 암보험 Plus',
+        isTruncated: true,
         payout: '암(유사암 제외) 진단 후 암 수술·항암약물·방사선·면역치료 같은 주요 치료를 받으면 연간 한도(예: 2,000만원) 안에서 급여 본인부담 의료비를 보상합니다.',
-        exclusions: '암 진단 확정 전에 시작된 치료는 제외 · 치료 목적이 아닌 미용·예방 목적 제외 · 통원 시 회차별 공제금 차감 · 갱신 시 보험료 인상 및 한도 변경 가능.',
+        exclusions: '암 진단 확정 전에 시작된 치료는 제외 · 미용·예방 목적 치료 제외 · 통원 시 회차별 공제금 차감 · 갱신 시 보험료 인상 및 한도 변경 가능.',
         confidence: 'verified',
         confidenceReason: '공시된 표준 약관에서 특약명과 급여 암주요치료비 지급 조건이 일치함.',
         sourceTitle: '보험다모아 공시실 (샘플 출처)',
         sourceUrl: 'https://www.e-insmarket.or.kr/'
       },
       {
-        raw: '3대질병수술비(뇌·심...',
-        fullName: '3대질병수술비(뇌혈관·심장질환·특정암) 특약',
-        payout: '뇌혈관질환·심장질환·특정암(5대암 등)으로 수술을 받으면 수술 1회당 약정한 정액 보험금을 지급합니다.',
-        exclusions: '내시경·카테터 등 비수술적 처치 제외 · 같은 질환 재수술은 일정 기간 면책 · 가입 후 90일 이내 발생 질병은 면책(상해 제외) 확인 필요.',
-        confidence: 'verified',
-        confidenceReason: '표준 약관의 3대질병수술비 지급 사유(수술 1회당 정액)와 일치함.',
-        sourceTitle: '국가법령정보센터 — 표준약관 (샘플 출처)',
-        sourceUrl: 'https://www.law.go.kr/'
+        raw: '질병수술비(1-5종...',
+        fullName: '질병수술비(1~5종 수술분류표 연동형) 특약',
+        contractLabel: '가상 바다손해보험 · 무배당 참든든 3대질병보험',
+        isTruncated: true,
+        payout: '질병으로 수술을 받으면 1~5종 수술분류표에 따라 해당 종에 약정한 정액 보험금을 수술 1회당 지급합니다.',
+        exclusions: '내시경·카테터 등 비수술적 처치 제외 · 가입 후 90일 이내 발생 질병은 면책(상해 제외) · 같은 부위 재수술은 일정 기간 제한 확인 필요.',
+        confidence: 'check_policy',
+        confidenceReason: '1~5종 중 몇 종까지 선택한 특약인지, 종별 지급액이 얼마인지 PDF 표기만으로는 확정할 수 없어 증권의 특약 코드·선택 종수 확인이 필요합니다.',
+        sourceTitle: '',
+        sourceUrl: ''
       },
       {
         raw: '질병후유장해(80%이...',
         fullName: '질병후유장해(80% 이상) 특약',
+        contractLabel: '가상 하늘생명 · 무배당 하늘 암보험 Plus',
+        isTruncated: true,
         payout: '질병으로 치료가 끝난 뒤 후유장해가 남았을 때, 장해지급률이 80% 이상이면 최초 가입금액 전액을 일시금으로 지급합니다.',
         exclusions: '80% 미만 장해는 미지급(별도 3~100% 특약이 없는 경우) · 자기부담(자기공제) 비율 적용 여부 · 후유장해 확정 시점(치료 종결 후 6개월) 기준 확인 필요.',
         confidence: 'check_policy',
@@ -1526,14 +1776,84 @@
         sourceUrl: ''
       },
       {
-        raw: '실손의료비(4세대·재...',
-        fullName: '4세대 실손의료비(재가입·갱신형) 특약',
-        payout: '질병·상해로 입원·통원 진료를 받으면 급여·비급여 의료비를 연간 한도 안에서 보상합니다(입원·통원 공제금 차감).',
-        exclusions: '비급여 특약은 별도 가입한 경우에만 보상 · 연간 한도 소진 시 그 해 종료 · 갱신 시 보험료 차등 인상 및 할증 · 도수·주사 등 비급여는 횟수 제한 확인 필요.',
+        raw: 'CI(중대한 암) 진단비 특약',
+        fullName: '무배당 CI(중대한 암) 진단비 특약',
+        contractLabel: '가상 하늘생명 · 무배당 하늘 암보험 Plus',
+        isTruncated: false,
+        payout: '중대한 암(CI)으로 진단되면 일반암 진단비의 80%를 먼저 선지급하고, 이후 일반암으로 진단되면 남은 20%를 추가로 지급합니다.',
+        exclusions: '선지급 후 일반암 진단비에서 선지급액 차감 · 유사암 제외 · CI 진단 시 계약이 소멸하거나 납입이 면제되는 구조인지 확인 필요.',
         confidence: 'check_policy',
-        confidenceReason: 'PDF 표기만으로는 세대(4세대 여부)와 재가입·갱신 주기를 확정하기 어려워 증권 원본의 가입일·특약 코드 확인이 필요합니다.',
+        confidenceReason: 'CI에 해당하는 질병 범위와 선지급 비율(80%)은 상품 버전마다 달라 약관 원문과 증권의 특약 코드를 확인해야 합니다.',
         sourceTitle: '',
         sourceUrl: ''
+      },
+      {
+        raw: '무배당 구 실손의료비 특약(2세대)',
+        fullName: '무배당 구 실손의료비 특약(2세대)',
+        contractLabel: '가상 바다손해보험 · 무배당 참든든 3대질병보험',
+        isTruncated: false,
+        payout: '질병·상해로 입원·통원 진료를 받으면 급여·비급여 의료비를 연간 한도 안에서 보상합니다.',
+        exclusions: '새 실손으로 갱신·전환하면 기존 구실손 특약이 동반 소멸해 중복 보장이 사라질 수 있음 · 입원·통원 자기부담률과 연간 한도 확인 필요.',
+        confidence: 'check_policy',
+        confidenceReason: '실손 세대(1·2세대)와 갱신 시 동반 소멸 여부는 약관 부칙과 증권의 갱신 조건을 확인해야 합니다.',
+        sourceTitle: '',
+        sourceUrl: ''
+      },
+      {
+        raw: '뇌졸중진단비 특약',
+        fullName: '무배당 뇌졸중진단비 특약',
+        contractLabel: '가상 바다손해보험 · 무배당 참든든 3대질병보험',
+        isTruncated: false,
+        payout: '뇌졸중(뇌출혈·뇌경색)으로 진단되면 약정한 가입금액을 1회 정액으로 지급합니다.',
+        exclusions: '일과성 뇌허혈발작(TIA)은 제외 · 가입 후 90일 이내 발생 질병은 면책 · 진단 기준(I60~I63) 확인 필요.',
+        confidence: 'verified',
+        confidenceReason: '공시된 표준 약관의 뇌졸중 진단비 지급 사유(1회 정액)와 일치함.',
+        sourceTitle: '국가법령정보센터 — 표준약관 (샘플 출처)',
+        sourceUrl: 'https://www.law.go.kr/'
+      },
+      {
+        raw: '상해입원일당 특약(1~180일)',
+        fullName: '무배당 상해입원일당 특약(1~180일)',
+        contractLabel: '가상 바다손해보험 · 무배당 참든든 3대질병보험',
+        isTruncated: false,
+        payout: '상해로 입원하면 입원 1일당 약정한 금액(예: 2만원)을 입원 1회당 최대 180일까지 지급합니다.',
+        exclusions: '질병으로 인한 입원은 제외 · 같은 상해로 재입원 시 180일 한도 합산 · 중복 가입 시 실제 입원일수 기준 확인 필요.',
+        confidence: 'verified',
+        confidenceReason: '표준 약관의 상해입원일당(1일당·180일 한도) 지급 조건과 일치함.',
+        sourceTitle: '국가법령정보센터 — 표준약관 (샘플 출처)',
+        sourceUrl: 'https://www.law.go.kr/'
+      }
+    ],
+    consultingPoints: [
+      {
+        severity: 'high',
+        tag: '지급 함정',
+        title: 'CI(중대한 암) 진단비는 80% 선지급 — 다음 암 진단비는 20%만 남습니다',
+        detail: '가상 하늘생명 CI 진단비 특약은 중대한 암(CI) 진단 시 일반암 진단비의 80%를 먼저 지급합니다. 이미 선지급을 받았다면 이후 일반암 진단 시 잔액 20%만 받으므로, "CI 진단비와 일반암 진단비를 각각 받는다"고 안내하면 안 됩니다. 선지급 비율과 CI 질병 범위는 증권의 특약 코드로 확인하세요.'
+      },
+      {
+        severity: 'high',
+        tag: '해지 주의',
+        title: '구 실손은 갱신·전환 시 동반 소멸 — 중복 실손 보장이 사라질 수 있습니다',
+        detail: '가상 바다손해보험에 가입된 구 실손(2세대) 특약은 새 실손으로 갱신하거나 전환할 때 기존 특약이 함께 소멸하는 구조일 수 있습니다. 전환을 권유하기 전에 동반 소멸 여부와 기존 자기부담률·연간 한도를 먼저 비교해 안내하세요.'
+      },
+      {
+        severity: 'medium',
+        tag: '청구 체크',
+        title: '질병수술비는 1~5종 중 가입한 종수만큼만 지급됩니다',
+        detail: '질병수술비(1-5종...) 특약은 1~5종 수술분류표에서 가입한 종에 해당하는 수술만 지급합니다. PDF 표기만으로는 선택 종수와 종별 지급액을 알 수 없어, 청구 전 증권의 선택 종수·지급액을 확인해 안내해야 합니다.'
+      },
+      {
+        severity: 'medium',
+        tag: '면책·제외',
+        title: '암주요치료비는 유사암·진단 전 시작한 치료는 빠집니다',
+        detail: '암주요치료비(급여) 특약은 유사암(갑상선암·제자리암·경계성종양 등)을 제외하며, 암 진단 확정 전에 시작된 치료와 미용·예방 목적 치료는 보상하지 않습니다. 통원 치료는 회차별 공제금이 차감되니 청구 전 확인하세요.'
+      },
+      {
+        severity: 'info',
+        tag: '갱신·보험료',
+        title: '실손·암주요치료비 갱신 시 보험료가 오르고 한도가 바뀔 수 있습니다',
+        detail: '일부 갱신형 특약은 갱신 주기마다 보험료가 인상되고 보장 한도가 변경될 수 있습니다. 실손은 비급여 사용 이력에 따라 갱신 보험료가 차등 인상될 수 있으니 매년 갱신 안내문을 확인하세요.'
       }
     ],
     sources: [
@@ -1543,9 +1863,18 @@
     ],
     notes: [
       '샘플 데이터입니다 — 실제 PDF를 분석하면 증권 원문 기준으로 채워집니다.',
-      '실손 세대·갱신 주기는 증권 표지의 가입일과 특약 코드로 최종 확인하세요.'
+      '실손 세대·갱신 주기와 CI 선지급 비율은 증권 표지의 가입일·특약 코드로 최종 확인하세요.',
+      '증권 확인 필요 항목은 증권 원본의 특약 코드·선택 옵션을 대조해야 확정됩니다.'
     ]
   };
+
+  $('resultBody').addEventListener('click', function(e){
+    var t = e.target;
+    while (t && t !== this){
+      if (t.classList && t.classList.contains('cl-pill')){ setClauseFilter(t.getAttribute('data-filter')); return; }
+      t = t.parentNode;
+    }
+  });
 
   $('demoBtn').addEventListener('click', function(){
     hideMsg();
