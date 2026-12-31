@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>증권 가이드북 12장 · 보험교통정리</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --navy:#1B2A41; --navy-2:#22375A; --gold:#C9A461; --gold-2:#A8843F;
+  --mint:#E7F6F2; --mint-2:#3FA493; --mint-deep:#2E7E70;
+  --ink:#1A2130; --muted:#8C97A8;
+  --ff:'Pretendard Variable','Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','NanumSquareRound',sans-serif;
+}
+*{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; }
+body{
+  font-family:var(--ff); background:#141C2B; color:#E8ECF2;
+  -webkit-font-smoothing:antialiased; line-height:1.5; word-break:keep-all;
+}
+
+/* ===================== 상단 고정 바 ===================== */
+.topbar{
+  position:fixed; top:0; left:0; right:0; z-index:20;
+  background:rgba(21,31,49,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(201,164,97,.35);
+  box-shadow:0 4px 18px rgba(0,0,0,.28);
+}
+.topbar-in{
+  max-width:1080px; margin:0 auto; padding:10px 16px;
+  display:flex; align-items:center; gap:10px;
+}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  font-family:var(--ff); font-size:13px; font-weight:700; letter-spacing:-.2px;
+  padding:10px 14px; border-radius:10px; border:1px solid #33445F;
+  background:#1E2B42; color:#E8ECF2; text-decoration:none; cursor:pointer; white-space:nowrap;
+  transition:background .15s, border-color .15s;
+}
+.btn:hover{ background:#27385A; border-color:#42577A; }
+.btn:focus-visible{ outline:3px solid rgba(63,164,147,.5); outline-offset:2px; }
+.btn-back{ border-color:rgba(201,164,97,.55); color:#EBD5A6; background:rgba(201,164,97,.10); }
+.btn-back:hover{ background:rgba(201,164,97,.20); }
+.btn-primary{ background:linear-gradient(140deg,#D4B377,var(--gold)); color:#1B2233; border-color:#B8914C; }
+.btn-primary:hover{ background:linear-gradient(140deg,#DBBC85,#BD9A55); border-color:#B8914C; }
+.btn-mint{ background:linear-gradient(140deg,#4FB3A2,var(--mint-2)); color:#fff; border-color:var(--mint-2); }
+.btn-mint:hover{ background:linear-gradient(140deg,#46A797,#348C7F); border-color:#348C7F; }
+.topbar-title{
+  flex:1 1 auto; text-align:center; font-size:14px; font-weight:800; color:#F1F4F9; letter-spacing:-.3px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.topbar-title small{ font-weight:600; color:var(--gold); margin-left:6px; font-size:12px; }
+
+/* ===================== 뷰어 ===================== */
+.viewer{ max-width:860px; margin:0 auto; padding:86px 16px 56px; }
+.hint-bar{
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:6px 14px;
+  font-size:12px; color:#9FB0C8; background:rgba(63,164,147,.10);
+  border:1px solid rgba(63,164,147,.32); border-radius:12px; padding:9px 14px; margin:0 0 18px;
+  text-align:center; line-height:1.55;
+}
+.hint-bar b{ color:#BFE9E0; font-weight:700; }
+.sheet-wrap{ margin:0 0 20px; }
+.plabel{
+  display:flex; align-items:center; justify-content:space-between;
+  font-size:11.5px; font-weight:700; color:#8FA2BC; letter-spacing:.05em;
+  margin:0 2px 6px;
+}
+.plabel .num{ color:var(--gold); }
+.sheet{
+  margin:0; background:#fff; border-radius:8px; overflow:hidden;
+  box-shadow:0 10px 30px rgba(0,0,0,.42), 0 0 0 1px rgba(255,255,255,.06);
+}
+.sheet img{ display:block; width:100%; height:auto; }
+.viewer-foot{
+  text-align:center; font-size:12px; color:#7C8CA4; padding:8px 0 0; line-height:1.7;
+}
+.viewer-foot a{ color:#C9A461; text-decoration:none; font-weight:700; }
+
+/* ===================== 반응형 ===================== */
+@media (max-width: 760px){
+  .topbar-in{ padding:8px 10px; gap:6px; }
+  .topbar-title{ display:none; }
+  .btn{ padding:9px 10px; font-size:12px; }
+  .btn .long{ display:none; }
+  .viewer{ padding:78px 10px 40px; }
+  .sheet-wrap{ margin-bottom:14px; }
+}
+
+/* ===================== 인쇄 (A4 세로 · 여백 0 · 한 장에 한 페이지) ===================== */
+@media print{
+  @page{ size:A4 portrait; margin:0; }
+  html,body{
+    background:#fff !important; color:#000 !important;
+    margin:0 !important; padding:0 !important; width:auto !important; height:auto !important;
+    -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important;
+  }
+  .topbar, .hint-bar, .plabel, .viewer-foot{ display:none !important; }
+  .viewer{ max-width:none !important; margin:0 !important; padding:0 !important; }
+  .sheet-wrap{ margin:0 !important; padding:0 !important; display:block !important; }
+  .sheet{
+    width:210mm !important; height:297mm !important;
+    margin:0 !important; padding:0 !important; border-radius:0 !important;
+    box-shadow:none !important; overflow:hidden !important; background:#fff !important;
+    page-break-after:always; break-after:page;
+    page-break-inside:avoid; break-inside:avoid;
+  }
+  .sheet-wrap:last-child .sheet{ page-break-after:auto; break-after:auto; }
+  .sheet img{
+    display:block !important; width:100% !important; height:100% !important;
+    object-fit:contain !important; max-width:none !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="btn btn-back" href="index.html">← 자료실로</a>
+    <div class="topbar-title">증권 가이드북 12장 <small>보험교통정리</small></div>
+    <button type="button" class="btn btn-primary" id="btnPrint">🖨️ <span class="long">12장 </span>인쇄 / PDF 저장</button>
+    <a class="btn btn-mint" href="files/보험교통정리_증권가이드북_12p_인쇄카톡용.pdf" target="_blank" rel="noopener">⬇️ <span class="long">PDF </span>다운로드</a>
+  </div>
+</header>
+
+<main class="viewer">
+  <div class="hint-bar">
+    <span><b>인쇄 팁</b> — 용지 <b>A4</b> · 여백 <b>없음</b> · <b>배경 그래픽 켜기</b> · 머리글/바닥글 <b>끄기</b></span>
+  </div>
+
+  <!-- 01 -->
+  <div class="sheet-wrap">
+    <div class="plabel"><span class="num">01 / 12</span><span>앞표지</span></div>
+    <figure class="sheet"><img src="assets/guidebook/page-01.png" width="1489" height="2105" alt="증권 가이드북 1장"></figure>
+  </div>
+  <!-- 02 -->
+  <div class="sheet-wrap">
+    <div class="plabel"><span class="num">02 / 12</span><span>내 보험 한눈에 보기</span></div>
+    <figure class="sheet"><img src="assets/guidebook/page-02.png" width="1489" height="2105" alt="증권 가이드북 2장"></figure>
+  </div>
+  <!-- 03 -->
+  <div class="sheet-wrap">
+    <div class="plabel"><span class="num">03 / 12</span><span>핵심 담보 한눈에 요약 카드</span></div>
+    <figure class="sheet"><img src="assets/guidebook/page-03.png" width="1489" height="2105" alt="증권 가이드북 3장"></figure>
+  </div>
+  <!-- 04 -->
+  <div class="sheet-wrap">
+    <div class="plabel"><span class="num">04 / 12</span><span>계약 후 꼭 알려주세요</span></div>
+    <figure class="sheet"><img src="assets/guidebook/page-04.png" width="1489" height="2105" alt="증권 가이드북 4장"></figure>
+  </div>
+  <!-- 05 -->
+  <div class="sheet-wrap">
+    <div class="plabel"><span class="num">05 / 12</span><span>앱 · 디지털 서비스 QR</span></div>
+    <figure class="sheet"><img src="assets/guidebook/page-05.png" width="1489" height="2105" alt="증권 가이드북 5장"></figure>
+  </div>
+  <!-- 06 -->
+  <div class="sheet-wrap">
+    <div class="plabel"><span class="num">06 / 12</span><span>보험금 청구 · 보험사 고객센터</span></div>
+    <figure class="sheet"><img src="assets/guidebook/page-06.png" width="1489" height="2105" alt="증권 가이드북 6장"></figure>
+  </div>
+  <!-- 07 -->
+  <div class="sheet-wrap">
+    <div class="plabel"><span class="num">07 / 12</span><span>보험금 청구 구비서류</span></div>
+    <figure class="sheet"><img src="assets/guidebook/page-07.png" width="1489" height="2105" alt="증권 가이드북 7장"></figure>
+  </div>
+  <!-- 08 -->
+  <div class="sheet-wrap">
+    <div class="plabel"><span class="num">08 / 12</span><span>3대 질병 보장범위 (암 · 뇌 · 심장)</span></div>
+    <figure class="sheet"><img src="assets/guidebook/page-08.png" width="1489" height="2105" alt="증권 가이드북 8장"></figure>
+  </div>
+  <!-- 09 -->
+  <div class="sheet-wrap">
+    <div class="plabel"><span class="num">09 / 12</span><span>1~5종 수술비 한눈에 보기</span></div>
+    <figure class="sheet"><img src="assets/guidebook/page-09.png" width="1489" height="2105" alt="증권 가이드북 9장"></figure>
+  </div>
+  <!-- 10 -->
+  <div class="sheet-wrap">
+    <div class="plabel"><span class="num">10 / 12</span><span>유지 · 절약 · 활용 핵심 팁</span></div>
+    <figure class="sheet"><img src="assets/guidebook/page-10.png" width="1489" height="2105" alt="증권 가이드북 10장"></figure>
+  </div>
+  <!-- 11 -->
+  <div class="sheet-wrap">
+    <div class="plabel"><span class="num">11 / 12</span><span>계약 전 알릴 의무 확인서</span></div>
+    <figure class="sheet"><img src="assets/guidebook/page-11.png" width="1489" height="2105" alt="증권 가이드북 11장"></figure>
+  </div>
+  <!-- 12 -->
+  <div class="sheet-wrap">
+    <div class="plabel"><span class="num">12 / 12</span><span>뒷표지</span></div>
+    <figure class="sheet"><img src="assets/guidebook/page-12.png" width="1489" height="2105" alt="증권 가이드북 12장"></figure>
+  </div>
+
+  <div class="viewer-foot">
+    <div><a href="index.html">← 보험교통정리 최신 자료실로 돌아가기</a></div>
+    <div>보험교통정리 · 증권 가이드북 12장 · 최종 업데이트 2026-12-31</div>
+  </div>
+</main>
+
+<script>
+(function(){
+  var b = document.getElementById('btnPrint');
+  if(b){ b.addEventListener('click', function(){ window.print(); }); }
+})();
+</script>
+</body>
+</html>

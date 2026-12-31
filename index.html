@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>보험교통정리 · 최신 자료실</title>
+<meta name="description" content="보험교통정리 최신 자료실 — 증권 가이드북 12장, 증권지 자동생성기, 고지사항 확인 증서 자동생성기">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --navy:#1B2A41; --navy-2:#22375A; --navy-3:#2C4468;
+  --gold:#C9A461; --gold-2:#A8843F; --gold-tint:#F7EFDD;
+  --mint:#E7F6F2; --mint-2:#3FA493; --mint-deep:#2E7E70;
+  --ink:#1A2130; --body:#3A4354; --muted:#6C7585;
+  --line:#E1E5EB; --bg:#F4F6FA; --card:#FFFFFF;
+  --ff:'Pretendard Variable','Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','NanumSquareRound',sans-serif;
+  --radius:18px; --shadow:0 10px 28px rgba(27,42,65,.10); --shadow-2:0 16px 40px rgba(27,42,65,.16);
+}
+*{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; }
+body{
+  font-family:var(--ff); background:var(--bg); color:var(--body);
+  -webkit-font-smoothing:antialiased; line-height:1.55;
+  word-break:keep-all; overflow-wrap:anywhere;
+}
+a{ color:inherit; }
+
+/* ===================== 상단 히어로 ===================== */
+.hero{
+  position:relative; overflow:hidden;
+  background:
+    radial-gradient(900px 380px at 88% -10%, rgba(201,164,97,.28), transparent 60%),
+    radial-gradient(700px 320px at -8% 108%, rgba(63,164,147,.20), transparent 60%),
+    linear-gradient(155deg, #16233A 0%, var(--navy) 45%, #1F3350 100%);
+  color:#fff; padding:34px 0 116px;
+}
+.hero::after{
+  content:""; position:absolute; left:0; right:0; bottom:0; height:3px;
+  background:linear-gradient(90deg, transparent 0%, var(--gold) 20%, #EBD5A6 50%, var(--gold) 80%, transparent 100%);
+  opacity:.85;
+}
+.wrap{ width:100%; max-width:1100px; margin:0 auto; padding:0 20px; }
+.brandbar{ display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+.brand{ display:flex; align-items:center; gap:12px; }
+.brand-mark{
+  width:42px; height:42px; border-radius:12px; flex:0 0 auto;
+  display:grid; place-items:center;
+  background:linear-gradient(145deg, #E3C88B, var(--gold) 55%, #9A7431);
+  color:var(--navy); font-weight:800; font-size:19px; letter-spacing:-.5px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35), 0 4px 12px rgba(0,0,0,.25);
+}
+.brand-name{ font-size:20px; font-weight:800; letter-spacing:-.3px; line-height:1.2; }
+.brand-sub{ font-size:11.5px; font-weight:600; color:var(--gold); letter-spacing:.14em; margin-top:2px; }
+.updated{
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:12.5px; font-weight:700; color:#F6E7C4;
+  background:rgba(201,164,97,.14); border:1px solid rgba(201,164,97,.45);
+  padding:7px 14px; border-radius:99px; white-space:nowrap;
+}
+.updated .dot{ width:7px; height:7px; border-radius:50%; background:#7BE0C4; box-shadow:0 0 0 3px rgba(123,224,196,.22); }
+.hero-title{ margin:34px 0 0; font-size:clamp(27px, 4.6vw, 40px); font-weight:800; letter-spacing:-.8px; line-height:1.25; }
+.hero-title em{ font-style:normal; color:var(--gold); }
+.hero-sub{ margin:12px 0 0; font-size:clamp(14px, 1.7vw, 16.5px); color:#C8D4E6; font-weight:500; }
+
+/* ===================== 카드 그리드 ===================== */
+.cards{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:20px;
+  margin-top:-74px; position:relative; z-index:2;
+}
+.card{
+  background:var(--card); border-radius:var(--radius); padding:24px 22px 22px;
+  box-shadow:var(--shadow); border:1px solid rgba(27,42,65,.06);
+  display:flex; flex-direction:column; gap:14px;
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.card:hover{ transform:translateY(-3px); box-shadow:var(--shadow-2); }
+.card-head{ display:flex; align-items:flex-start; gap:12px; }
+.card-ic{
+  width:46px; height:46px; flex:0 0 auto; border-radius:14px; display:grid; place-items:center; font-size:23px;
+  background:var(--gold-tint); border:1px solid #EEDFBE;
+}
+.card.tone-mint .card-ic{ background:var(--mint); border-color:#C6E9E1; }
+.card h2{ margin:0; font-size:18.5px; font-weight:800; color:var(--ink); letter-spacing:-.4px; line-height:1.3; }
+.card .kicker{ display:block; font-size:11.5px; font-weight:700; letter-spacing:.08em; color:var(--gold-2); margin-top:3px; }
+.card.tone-mint .kicker{ color:var(--mint-deep); }
+.card .desc{ margin:0; font-size:13.5px; color:var(--muted); line-height:1.6; }
+.card .desc strong{ color:var(--body); font-weight:700; }
+.chips{ display:flex; flex-wrap:wrap; gap:6px; margin-top:-4px; }
+.chip{
+  font-size:11.5px; font-weight:700; color:var(--mint-deep);
+  background:var(--mint); border:1px solid #C6E9E1; padding:4px 9px; border-radius:99px; white-space:nowrap;
+}
+
+/* ---------- 버튼 ---------- */
+.links{ display:flex; flex-direction:column; gap:8px; margin-top:auto; padding-top:4px; }
+.btn{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  text-decoration:none; text-align:left;
+  font-size:13.8px; font-weight:700; letter-spacing:-.2px;
+  padding:12px 15px; border-radius:12px; border:1px solid var(--line);
+  background:#fff; color:var(--ink); cursor:pointer;
+  transition:background .15s, border-color .15s, color .15s, box-shadow .15s;
+}
+.btn .arrow{ font-size:14px; opacity:.55; transition:transform .15s; }
+.btn:hover{ border-color:#C9D2E0; background:#F8FAFD; }
+.btn:hover .arrow{ transform:translateX(3px); opacity:.9; }
+.btn:focus-visible{ outline:3px solid rgba(63,164,147,.45); outline-offset:2px; }
+.btn-primary{
+  background:linear-gradient(140deg, var(--navy-2), var(--navy)); color:#fff; border-color:var(--navy);
+  box-shadow:0 4px 12px rgba(27,42,65,.22);
+}
+.btn-primary:hover{ background:linear-gradient(140deg, #27406A, #1D2E48); border-color:#1D2E48; }
+.btn-primary .arrow{ opacity:.9; }
+.btn-gold{
+  background:linear-gradient(140deg, #D4B377, var(--gold)); color:#1B2233; border-color:#B8914C;
+  box-shadow:0 4px 12px rgba(168,132,63,.22);
+}
+.btn-gold:hover{ background:linear-gradient(140deg, #DBBC85, #BD9A55); border-color:#B8914C; }
+.btn-mint{
+  background:linear-gradient(140deg, #4FB3A2, var(--mint-2)); color:#fff; border-color:var(--mint-2);
+  box-shadow:0 4px 12px rgba(63,164,147,.25);
+}
+.btn-mint:hover{ background:linear-gradient(140deg, #46A797, #348C7F); border-color:#348C7F; }
+.btn .tag{ font-size:10.5px; font-weight:700; padding:2px 7px; border-radius:6px; background:rgba(27,42,65,.07); color:var(--muted); margin-left:6px; }
+.btn-primary .tag{ background:rgba(255,255,255,.16); color:#E6EDF7; }
+.btn-big{ padding:14px 16px; font-size:14.5px; }
+
+/* ===================== 안내 박스 / 푸터 ===================== */
+.info-row{ display:grid; grid-template-columns:1.4fr 1fr; gap:20px; margin:22px 0 0; }
+.panel{
+  background:#fff; border-radius:16px; padding:18px 20px; box-shadow:var(--shadow);
+  border:1px solid rgba(27,42,65,.06); display:flex; gap:12px; align-items:flex-start;
+}
+.panel .ic{ font-size:20px; line-height:1.2; flex:0 0 auto; }
+.panel h3{ margin:0 0 4px; font-size:14.5px; font-weight:800; color:var(--ink); letter-spacing:-.2px; }
+.panel p{ margin:0; font-size:13px; color:var(--muted); line-height:1.6; }
+.privacy{ background:var(--mint); border:1px solid #C6E9E1; }
+.privacy h3{ color:var(--mint-deep); }
+.privacy p{ color:#2E5B53; }
+.howto ol{ margin:6px 0 0; padding-left:18px; font-size:13px; color:var(--muted); line-height:1.7; }
+.howto li b{ color:var(--body); }
+footer{ margin:26px 0 40px; text-align:center; font-size:12px; color:#8B94A4; line-height:1.7; }
+footer b{ color:var(--navy); font-weight:700; }
+
+/* ===================== 반응형 ===================== */
+@media (max-width: 920px){
+  .cards{ grid-template-columns:1fr; margin-top:-84px; gap:14px; }
+  .info-row{ grid-template-columns:1fr; gap:14px; }
+  .hero{ padding:26px 0 104px; }
+  .hero-title{ margin-top:24px; }
+  .card{ padding:20px 18px 18px; }
+}
+@media (max-width: 480px){
+  .wrap{ padding:0 14px; }
+  .brand-name{ font-size:18px; }
+  .updated{ font-size:11.5px; padding:6px 11px; }
+  .card h2{ font-size:17px; }
+  .btn{ font-size:13.2px; padding:11px 13px; }
+}
+@media print{
+  .hero{ background:none; color:#000; padding:0 0 12px; }
+  .btn, .updated{ box-shadow:none; }
+  .card{ box-shadow:none; break-inside:avoid; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brandbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">보</div>
+        <div>
+          <div class="brand-name">보험교통정리</div>
+          <div class="brand-sub">BOHUM CONTROL · 자료실</div>
+        </div>
+      </div>
+      <div class="updated"><span class="dot" aria-hidden="true"></span>최종 업데이트: 2026-12-31</div>
+    </div>
+    <h1 class="hero-title">보험교통정리 · <em>최신 자료실</em></h1>
+    <p class="hero-sub">이 주소만 열어 두면 항상 최신 버전으로 자동 반영됩니다.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="cards" aria-label="자료 목록">
+
+    <!-- 1. 증권 가이드북 12장 -->
+    <article class="card">
+      <div class="card-head">
+        <div class="card-ic" aria-hidden="true">📘</div>
+        <div>
+          <h2>증권 가이드북 12장</h2>
+          <span class="kicker">GUIDEBOOK · 12 PAGES</span>
+        </div>
+      </div>
+      <p class="desc">A4 12장 분량의 고객용 증권 안내 가이드북입니다. 웹에서 바로 12장을 넘겨 보고 인쇄·PDF 저장할 수 있습니다.</p>
+      <div class="links">
+        <a class="btn btn-primary" href="guidebook.html">웹에서 12장 보기 · 인쇄 <span class="arrow">→</span></a>
+        <a class="btn" href="files/보험교통정리_증권가이드북_12p_인쇄카톡용.pdf" target="_blank" rel="noopener">인쇄·카톡용 PDF <span class="arrow">↓</span></a>
+        <a class="btn" href="files/보험교통정리_증권가이드북_12p_입력용.pdf" target="_blank" rel="noopener">PC 입력용 PDF <span class="arrow">↓</span></a>
+        <a class="btn" href="files/보험교통정리_증권가이드북_12p_편집용.pptx" target="_blank" rel="noopener">편집용 PPTX <span class="arrow">↓</span></a>
+      </div>
+    </article>
+
+    <!-- 2. 증권지 자동생성기 -->
+    <article class="card tone-mint">
+      <div class="card-head">
+        <div class="card-ic" aria-hidden="true">🖥️</div>
+        <div>
+          <h2>증권지 자동생성기 (P1·P2·P3)</h2>
+          <span class="kicker">CERTIFICATE GENERATOR</span>
+        </div>
+      </div>
+      <p class="desc">계약 정보를 입력하면 증권지 3장(P1 표지 · P2 내 보험 한눈에 보기 · P3 내가 아프면 얼마 받나요?)이 바로 만들어집니다.</p>
+      <div class="chips">
+        <span class="chip">44개 담보 1:1 일치</span>
+        <span class="chip">갱신형(실손 제외) 1차/2차 자동 계산</span>
+        <span class="chip">자동 P2-2 분할</span>
+      </div>
+      <div class="links">
+        <a class="btn btn-mint btn-big" href="certificate.html">열기 <span class="arrow">→</span></a>
+      </div>
+    </article>
+
+    <!-- 3. 고지사항 확인 증서 -->
+    <article class="card tone-mint">
+      <div class="card-head">
+        <div class="card-ic" aria-hidden="true">📝</div>
+        <div>
+          <h2>고지사항 확인 증서 자동생성기 (P11)</h2>
+          <span class="kicker">DISCLOSURE GENERATOR</span>
+        </div>
+      </div>
+      <p class="desc">계약 전 알릴 의무(고지) 확인 증서를 입력 즉시 A4로 자동 편집해 줍니다.</p>
+      <div class="chips">
+        <span class="chip">무제한 병력 추가</span>
+        <span class="chip">자동 2장 분할</span>
+        <span class="chip">고지의무 안내문 포함</span>
+      </div>
+      <div class="links">
+        <a class="btn btn-mint btn-big" href="disclosure.html">열기 <span class="arrow">→</span></a>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="info-row">
+    <div class="panel privacy">
+      <div class="ic" aria-hidden="true">🔒</div>
+      <div>
+        <h3>개인정보 안내</h3>
+        <p>입력하신 고객 정보는 외부 서버로 전송되지 않으며, 사용 중인 기기의 브라우저에만 저장됩니다.</p>
+      </div>
+    </div>
+    <div class="panel howto">
+      <div class="ic" aria-hidden="true">💡</div>
+      <div>
+        <h3>인쇄 팁</h3>
+        <ol>
+          <li>인쇄 창에서 <b>용지 A4 · 여백 없음</b></li>
+          <li><b>배경 그래픽 켜기</b></li>
+          <li>머리글/바닥글 <b>끄기</b> 후 인쇄</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div><b>보험교통정리</b> · 박가람 · 010-6633-9467</div>
+  <div>© 2026 보험교통정리. 이 페이지의 모든 파일은 항상 최신 버전으로 자동 업데이트됩니다.</div>
+</footer>
+
+</body>
+</html>
