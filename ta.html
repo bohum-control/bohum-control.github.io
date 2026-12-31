@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14213D">
+<title>보험교통정리 · TA 실전 콜보드</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/innks/NanumSquareRound@master/nanumsquareround.min.css">
+<style>
+  :root{
+    --navy:#14213D;
+    --navy2:#1D2E52;
+    --navy3:#293D68;
+    --sky:#2F6FED;
+    --sky2:#3A86FF;
+    --sky-soft:#E7F0FF;
+    --warm:#FAF7F0;
+    --card:#FFFFFF;
+    --ink:#14213D;
+    --muted:#5C6B85;
+    --line:#E2E8F1;
+    --yellow:#FFD45E;
+    --coral:#FF6B5B;
+    --green:#17A673;
+    --radius:22px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'NanumSquareRound','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,-apple-system,'Segoe UI',sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1000px 500px at 85% -10%, #DCEAFF 0%, rgba(220,234,255,0) 60%),
+      radial-gradient(800px 460px at -10% 108%, #FFE9C9 0%, rgba(255,233,201,0) 62%),
+      var(--warm);
+    min-height:100vh;
+    -webkit-text-size-adjust:100%;
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+  }
+  body.lock{overflow:hidden}
+
+  /* ───────── Header ───────── */
+  header#top{
+    position:sticky;top:0;z-index:50;
+    background:linear-gradient(180deg,#14213D 0%,#182849 100%);
+    color:#fff;
+    box-shadow:0 6px 22px rgba(20,33,61,.22);
+    padding-top:env(safe-area-inset-top,0px);
+  }
+  .head-in{max-width:960px;margin:0 auto;padding:10px 16px 10px}
+  .head-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .logo{
+    flex:none;width:36px;height:36px;border-radius:11px;
+    background:linear-gradient(135deg,#3A86FF,#2F6FED);
+    display:grid;place-items:center;font-weight:800;font-size:18px;color:#fff;
+    box-shadow:0 4px 10px rgba(58,134,255,.4);
+  }
+  .brand-sub{font-size:11px;letter-spacing:.3px;color:#9FB6DD;font-weight:700;line-height:1.2}
+  .brand-title{font-size:17px;font-weight:800;letter-spacing:-.2px;line-height:1.25;white-space:nowrap}
+  #panelToggle{
+    flex:none;font-family:inherit;font-size:13px;font-weight:700;color:#fff;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);
+    padding:8px 13px;border-radius:999px;cursor:pointer;min-height:38px;
+  }
+  #panelToggle:active{transform:scale(.97)}
+
+  .panel{
+    display:grid;grid-template-columns:1fr 1fr;gap:10px;
+    padding:12px 0 12px;
+  }
+  .panel[hidden]{display:none}
+  .field label{display:block;font-size:12px;font-weight:700;color:#A9BFE4;margin:0 0 5px 2px;letter-spacing:.2px}
+  .field .box{
+    display:flex;align-items:center;background:#fff;border-radius:13px;
+    padding:0 12px;height:46px;border:2px solid transparent;
+  }
+  .field .box:focus-within{border-color:#3A86FF;box-shadow:0 0 0 3px rgba(58,134,255,.3)}
+  .field input{
+    flex:1;min-width:0;border:none;outline:none;background:transparent;
+    font-family:inherit;font-size:18px;font-weight:800;color:var(--navy);
+  }
+  .field input::placeholder{color:#A7B3C9;font-weight:700}
+  .field .unit{flex:none;font-size:14px;font-weight:700;color:var(--muted);padding-left:6px}
+  .panel-note{grid-column:1/-1;font-size:12px;line-height:1.45;color:#A9BADD;margin:-2px 2px 0}
+
+  /* stepper */
+  .stepper{
+    display:flex;gap:6px;margin-top:10px;overflow-x:auto;scrollbar-width:none;
+    padding-bottom:2px;
+  }
+  .stepper::-webkit-scrollbar{display:none}
+  .st{
+    flex:1 0 auto;display:flex;align-items:center;gap:6px;
+    font-family:inherit;font-size:13px;font-weight:700;color:#A9BADD;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+    border-radius:999px;padding:6px 11px 6px 6px;cursor:pointer;min-height:38px;
+    white-space:nowrap;transition:background .15s,color .15s;
+  }
+  .st .n{
+    width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
+    background:rgba(255,255,255,.15);font-size:12px;font-weight:800;color:#DCE7FB;flex:none;
+  }
+  .st.passed{color:#DCE7FB;background:rgba(58,134,255,.18);border-color:rgba(58,134,255,.4)}
+  .st.passed .n{background:#2F6FED;color:#fff}
+  .st.active{color:#14213D;background:#fff;border-color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+  .st.active .n{background:#2F6FED;color:#fff}
+  .st:active{transform:scale(.97)}
+  .st .short{display:none}
+
+  /* ───────── Main ───────── */
+  .wrap{max-width:960px;margin:0 auto;padding:14px 16px 120px}
+  .toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 10px}
+  .tool{
+    font-family:inherit;font-size:14px;font-weight:700;color:var(--navy);
+    background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:8px 14px;min-height:40px;cursor:pointer;box-shadow:0 2px 6px rgba(20,33,61,.06);
+  }
+  .tool:disabled{opacity:.38;cursor:default}
+  .tool:not(:disabled):active{transform:scale(.97)}
+  .step-now{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.3px}
+
+  .card{
+    background:var(--card);border-radius:var(--radius);
+    border:1px solid var(--line);
+    box-shadow:0 14px 40px rgba(20,33,61,.10);
+    padding:24px 26px 26px;
+  }
+  .card.swap{animation:swapIn .22s ease both}
+  @keyframes swapIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:16px}
+  .chip{
+    display:inline-flex;align-items:center;background:var(--navy);color:#fff;
+    font-size:14px;font-weight:800;padding:6px 13px;border-radius:999px;letter-spacing:.2px;
+  }
+  .timing{
+    display:inline-flex;align-items:center;background:#F1F4FA;color:var(--muted);
+    font-size:13px;font-weight:700;padding:6px 11px;border-radius:999px;
+  }
+  .tip{
+    display:inline-flex;align-items:center;gap:4px;
+    background:#FFF4CC;color:#6B4E00;border:1px solid #FFE28A;
+    font-size:13px;font-weight:800;padding:6px 11px;border-radius:999px;
+  }
+
+  .script{font-size:clamp(20px,2.15vw,24px);line-height:1.66;font-weight:400;color:var(--ink);letter-spacing:-.25px}
+  .script p{margin:0 0 .78em}
+  .script p:last-child{margin-bottom:0}
+  .script b{font-weight:700}
+  mark.hl{
+    background:linear-gradient(transparent 52%, #FFE08A 52%);
+    color:#101B36;font-weight:700;padding:0 2px;border-radius:3px;
+  }
+  mark.hl.money{
+    background:linear-gradient(transparent 48%, #BEDBFF 48%);
+    color:#0B3E96;font-weight:800;padding:0 3px;
+  }
+  mark.hl.warn{
+    background:linear-gradient(transparent 48%, #FFD0C8 48%);
+    color:#B3261A;font-weight:800;padding:0 3px;
+  }
+  .aside{color:var(--muted);font-size:.84em;font-weight:700}
+  .q-label{
+    display:inline-block;background:var(--navy);color:#fff;font-size:14px;font-weight:800;
+    padding:4px 12px;border-radius:999px;letter-spacing:.6px;margin:6px 0 10px;
+  }
+  .lead{margin:0 0 16px !important}
+  .q{
+    font-weight:700;font-size:1.05em;
+    background:#F2F7FF;border-left:6px solid var(--sky);
+    padding:14px 18px;border-radius:12px;margin:0;
+  }
+  .reasons{list-style:none;margin:10px 0 18px;padding:0;display:flex;flex-direction:column;gap:10px}
+  .reasons li{
+    display:flex;gap:12px;align-items:flex-start;
+    background:#F6F8FC;border:1px solid #E3E9F3;border-radius:14px;
+    padding:12px 16px;font-size:.92em;line-height:1.55;
+  }
+  .reasons .rnum{
+    flex:none;width:28px;height:28px;border-radius:50%;background:var(--sky);color:#fff;
+    display:grid;place-items:center;font-size:15px;font-weight:800;margin-top:2px;
+  }
+
+  /* buttons */
+  .prompt{
+    display:flex;align-items:center;gap:10px;margin:24px 0 12px;
+    font-size:15px;font-weight:800;color:var(--muted);
+  }
+  .prompt::before,.prompt::after{content:"";flex:1;height:1px;background:var(--line)}
+  .prompt span{flex:none}
+  .prompt em{font-style:normal;font-size:19px;line-height:1}
+
+  .btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .btn{
+    display:flex;align-items:center;gap:10px;text-align:left;
+    min-height:58px;padding:12px 18px;border-radius:16px;
+    font-family:inherit;font-size:18px;font-weight:800;line-height:1.32;letter-spacing:-.2px;
+    border:2px solid transparent;cursor:pointer;
+    transition:transform .07s ease, box-shadow .15s ease, filter .15s ease;
+  }
+  .btn:hover{filter:brightness(1.02)}
+  .btn:active{transform:scale(.985)}
+  .btn:focus-visible{outline:3px solid #3A86FF;outline-offset:2px}
+  .btn .k{
+    flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
+    font-size:13px;font-weight:800;background:rgba(20,33,61,.12);
+  }
+  .btn .lbl{flex:1;min-width:0}
+  .btn.primary{
+    grid-column:1/-1;
+    background:linear-gradient(135deg,#3478F5,#1C4BD4);color:#fff;
+    box-shadow:0 8px 20px rgba(47,111,237,.30);
+  }
+  .btn.primary .k{background:rgba(255,255,255,.24);color:#fff}
+  .btn.choice{background:var(--yellow);color:var(--navy);box-shadow:0 4px 12px rgba(214,165,20,.22)}
+  .btn.choice .k{background:rgba(20,33,61,.14)}
+  .btn.reject{background:var(--coral);color:#fff;box-shadow:0 4px 12px rgba(230,80,64,.25)}
+  .btn.reject .k{background:rgba(255,255,255,.26);color:#fff}
+  .btn.neutral{background:#EEF2F8;color:var(--navy);border-color:#DCE4EF}
+  .btn.neutral .k{background:rgba(20,33,61,.10)}
+  .btn.wide{grid-column:1/-1}
+  .btn.done{grid-column:1/-1;background:linear-gradient(135deg,#1DB57E,#128A5E);color:#fff;justify-content:center;box-shadow:0 8px 20px rgba(23,166,115,.3)}
+  .btn.done .k{background:rgba(255,255,255,.25);color:#fff}
+
+  /* Floating emergency rejection */
+  .fab{
+    position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;
+    display:flex;align-items:center;gap:8px;
+    font-family:inherit;font-size:17px;font-weight:800;color:#fff;
+    background:linear-gradient(135deg,#FF7A5C,#E5383B);
+    border:none;border-radius:999px;padding:14px 22px;min-height:56px;cursor:pointer;
+    box-shadow:0 12px 28px rgba(230,56,59,.45),0 0 0 0 rgba(255,107,91,.55);
+    animation:fabPulse 2.2s infinite;
+  }
+  .fab[hidden]{display:none}
+  .fab:active{transform:scale(.96)}
+  @keyframes fabPulse{
+    0%{box-shadow:0 12px 28px rgba(230,56,59,.45),0 0 0 0 rgba(255,107,91,.55)}
+    70%{box-shadow:0 12px 28px rgba(230,56,59,.45),0 0 0 14px rgba(255,107,91,0)}
+    100%{box-shadow:0 12px 28px rgba(230,56,59,.45),0 0 0 0 rgba(255,107,91,0)}
+  }
+
+  /* Modal */
+  .modal{
+    position:fixed;inset:0;z-index:100;background:rgba(10,18,36,.66);
+    display:flex;align-items:center;justify-content:center;padding:14px;
+    -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  }
+  .modal[hidden]{display:none}
+  .modal-card{
+    width:min(780px,100%);max-height:94vh;max-height:94dvh;
+    background:#fff;border-radius:24px;overflow:hidden;
+    display:flex;flex-direction:column;
+    box-shadow:0 24px 70px rgba(0,0,0,.4);
+    animation:popIn .16s ease both;
+  }
+  @keyframes popIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+  .modal-head{
+    flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    background:linear-gradient(135deg,#E5383B,#FF6B5B);color:#fff;padding:13px 18px;
+  }
+  .modal-title{font-size:17px;font-weight:800;letter-spacing:-.2px}
+  .modal-x{
+    font-family:inherit;font-size:14px;font-weight:800;color:#fff;
+    background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);
+    border-radius:999px;padding:7px 13px;min-height:38px;cursor:pointer;flex:none;
+  }
+  .modal-body{padding:16px 18px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .modal-hint{font-size:13px;font-weight:700;color:var(--muted);margin:0 0 12px}
+  .rlist{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .rbtn{
+    display:flex;align-items:center;gap:10px;text-align:left;
+    font-family:inherit;background:#FFF4F2;border:2px solid #FFD6CE;border-radius:16px;
+    padding:12px 14px;min-height:62px;cursor:pointer;color:var(--navy);
+  }
+  .rbtn:hover{background:#FFECE8}
+  .rbtn:active{transform:scale(.985)}
+  .rbtn .rno{
+    flex:none;width:30px;height:30px;border-radius:50%;background:var(--coral);color:#fff;
+    display:grid;place-items:center;font-size:15px;font-weight:800;
+  }
+  .rbtn b{display:block;font-size:16px;font-weight:800;line-height:1.3}
+  .rbtn small{display:block;font-size:12px;font-weight:700;color:#B0564B;margin-top:2px}
+  .rback{
+    font-family:inherit;font-size:14px;font-weight:800;color:var(--navy);
+    background:#EEF2F8;border:1px solid #DCE4EF;border-radius:999px;
+    padding:8px 14px;min-height:40px;cursor:pointer;margin-bottom:12px;
+  }
+  .rdetail-title{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+  .rdetail-title .rno{flex:none;width:32px;height:32px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font-size:16px;font-weight:800}
+  .rdetail-title h3{margin:0;font-size:20px;font-weight:800;line-height:1.35;color:var(--navy)}
+  .rdetail-tips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+  .modal .script{font-size:clamp(18px,2vw,21px);line-height:1.64}
+  .modal-foot{
+    flex:none;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;
+    padding:12px 18px calc(14px + env(safe-area-inset-bottom,0px));
+    border-top:1px solid var(--line);background:#FAFBFE;
+  }
+  .mbtn{
+    font-family:inherit;font-size:16px;font-weight:800;border-radius:14px;
+    padding:12px 18px;min-height:52px;cursor:pointer;border:2px solid transparent;
+  }
+  .mbtn.primary{background:linear-gradient(135deg,#3478F5,#1C4BD4);color:#fff;box-shadow:0 6px 16px rgba(47,111,237,.28)}
+  .mbtn.neutral{background:#EEF2F8;color:var(--navy);border-color:#DCE4EF}
+  .mbtn:active{transform:scale(.98)}
+
+  /* Mobile */
+  @media (max-width:640px){
+    .head-in{padding:8px 12px 9px}
+    .brand-sub{display:none}
+    .brand-title{font-size:15px}
+    .logo{width:32px;height:32px;font-size:16px;border-radius:10px}
+    .wrap{padding:10px 12px 118px}
+    .card{padding:18px 16px 18px;border-radius:20px}
+    .meta{gap:6px;margin-bottom:12px}
+    .chip{font-size:13px;padding:5px 11px}
+    .tip{font-size:12px;padding:5px 9px}
+    .btns{grid-template-columns:1fr;gap:10px}
+    .btn{min-height:56px;font-size:17px;padding:12px 15px}
+    .prompt{margin:18px 0 10px;font-size:14px}
+    .rlist{grid-template-columns:1fr}
+    .modal{padding:8px;align-items:flex-end}
+    .modal-card{max-height:95vh;max-height:95dvh;border-radius:22px 22px 18px 18px}
+    .fab{font-size:16px;padding:13px 18px;min-height:52px}
+    .q{padding:12px 14px;font-size:1em}
+    .reasons li{padding:11px 12px}
+  }
+  @media (max-width:520px){
+    .st{font-size:12px;padding:5px 8px 5px 5px;gap:5px}
+    .st .n{width:22px;height:22px;font-size:11px}
+    .st .long{display:none}
+    .st .short{display:inline}
+  }
+  @media (max-width:380px){
+    .field input{font-size:16px}
+    .st{font-size:12px;padding:5px 9px 5px 5px}
+    .st .n{width:22px;height:22px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+  }
+
+  /* ───────── 자료실 링크 (배포 시 추가) ───────── */
+  .head-right{display:flex;align-items:center;gap:8px;flex:none}
+  .home-link{
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:none;
+    font-family:inherit;font-size:13px;font-weight:700;color:#fff;text-decoration:none;
+    background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.26);
+    padding:7px 12px;border-radius:999px;min-height:38px;white-space:nowrap;
+    transition:background .15s;
+  }
+  .home-link:hover{background:rgba(255,255,255,.2)}
+  .home-link:active{transform:scale(.97)}
+  .home-link .hl-short{display:none}
+  @media (max-width:640px){
+    .head-right{gap:6px}
+    .home-link{font-size:12px;padding:6px 9px;min-height:36px}
+    #panelToggle{padding:7px 11px;font-size:12.5px;min-height:36px}
+  }
+  @media (max-width:340px){
+    .home-link .hl-long{display:none}
+    .home-link .hl-short{display:inline}
+    .brand-title{font-size:13.5px}
+  }
+  @media print{
+    .home-link{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="head-in">
+    <div class="head-row">
+      <div class="brand">
+        <div class="logo">保</div>
+        <div>
+          <div class="brand-sub">보험교통정리 · 박가람 전문가</div>
+          <div class="brand-title">TA 실전 콜보드</div>
+        </div>
+      </div>
+      <div class="head-right">
+        <a class="home-link" href="./" aria-label="자료실로 돌아가기"><span class="hl-long">← 자료실</span><span class="hl-short" aria-hidden="true">←</span></a>
+        <button id="panelToggle" type="button" aria-expanded="true" aria-controls="panel">👤 고객 정보 ▾</button>
+      </div>
+    </div>
+
+    <div id="panel" class="panel">
+      <div class="field">
+        <label for="inName">고객 이름</label>
+        <div class="box"><input id="inName" type="text" placeholder="○○ (기본)" autocomplete="off" maxlength="20"></div>
+      </div>
+      <div class="field">
+        <label for="inPremium">월 보험료</label>
+        <div class="box"><input id="inPremium" type="text" inputmode="decimal" placeholder="비움 = 보험료 없음" autocomplete="off" maxlength="7"><span class="unit">만 원</span></div>
+      </div>
+      <div class="panel-note">입력하면 스크립트의 이름 · 월 보험료 · 1년 · 20년 총액이 실시간으로 바뀝니다. 월 보험료를 비우면 “보험료 없음” 버전으로 자동 전환.</div>
+    </div>
+
+    <nav class="stepper" id="stepper" aria-label="단계 바로 이동"></nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="toolbar">
+    <button id="prevBtn" class="tool" type="button">◀ 이전</button>
+    <div id="stepNow" class="step-now">1 / 5단계</div>
+    <button id="resetBtn" class="tool" type="button">↺ 처음부터</button>
+  </div>
+  <main id="stage" class="card" aria-live="polite"></main>
+</div>
+
+<button id="fab" class="fab" type="button">⚡ 긴급 거절</button>
+
+<div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title" id="modalTitle">⚡ 긴급 거절 — 바로 꺼내는 반박 대사</div>
+      <button class="modal-x" id="modalX" type="button">✕ 닫기</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ══════════════ 상태 ══════════════ */
+  var state = { name: '', premiumRaw: '20', screen: 's1_main' };
+  var hist = [];
+
+  var STEPS = [
+    { n:1, label:'오프닝',      short:'오프닝', to:'s1_main' },
+    { n:2, label:'비유',        short:'비유',   to:'s2_main' },
+    { n:3, label:'질문',        short:'질문',   to:'s3_main' },
+    { n:4, label:'이유 3가지',  short:'이유',   to:'s4_main' },
+    { n:5, label:'약속 확정',   short:'약속',   to:'s5_main' }
+  ];
+
+  /* ══════════════ 유틸 ══════════════ */
+  function esc(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+  function cleanName(raw){
+    var n = String(raw || '').trim();
+    n = n.replace(/님$/, '').trim();
+    return n || '○○';
+  }
+  function parsePremium(raw){
+    var s = String(raw == null ? '' : raw).replace(/,/g,'').replace(/[^0-9.]/g,'');
+    if(!s) return null;
+    var n = parseFloat(s);
+    if(!isFinite(n) || n <= 0) return null;
+    return n;
+  }
+  function fmt(n){
+    var r = Math.round(n * 10) / 10;
+    try{
+      return r.toLocaleString('ko-KR', { maximumFractionDigits:1 }) + '만 원';
+    }catch(e){
+      return String(r) + '만 원';
+    }
+  }
+  function vars(){
+    var p = parsePremium(state.premiumRaw);
+    return {
+      name: esc(cleanName(state.name)),
+      has: p !== null,
+      m: p !== null ? fmt(p) : '○○만 원',
+      y: p !== null ? fmt(p * 12) : '○○만 원',
+      t: p !== null ? fmt(p * 240) : '○○만 원',
+      big: p !== null ? fmt(p * 240) : '수천만 원'
+    };
+  }
+
+  /* ══════════════ 화면(스크립트) 정의 ══════════════
+     출처: downloads/ta-scripts/01-TA-실전-스크립트-보장분석-슬림판.md (100% 분기 반영)
+  */
+  var SCREENS = {
+
+    /* ───── 1단계 ───── */
+    s1_main: {
+      step:1, chip:'1단계 · 오프닝', timing:'0~30초',
+      tips:['질문 금지 · 톤 1.5배','끊지 말고 끝까지'],
+      html:function(v){
+        var tail = v.has
+          ? '<p>먼저 신청해 주신 내용 확인해 보니, 현재 월 <mark class="hl money">' + v.m + '</mark> 정도 납입 중이시더라고요.<br>요즘 20년 납입 기준으로 계산해 보면 워낙 큰돈이 들어가다 보니, 불필요하게 새는 돈이나 놓친 보장이 없는지 정확히 짚어 드리려고 연락드렸습니다.</p>'
+          : '<p>먼저 신청해 주신 내용 확인해 보니, <mark class="hl">요즘 보험료가 워낙 큰돈이 들어가다 보니</mark> 불필요하게 새는 돈이나 놓친 보장이 없는지 정확히 짚어 드리려고 연락드렸습니다.</p>';
+        return '<p>안녕하세요! <b>' + v.name + ' 클라이언트님</b>, 반갑습니다.<br>' + v.name + '님께서 신청하신 <mark class="hl">[보장분석 / 숨은 보험금 찾기 / 보험료 점검]</mark> 담당자, <b>보험교통정리 박가람 전문가</b>입니다.</p>' + tail;
+      },
+      buttons:[
+        { label:'계속 들음 → 2단계 비유', to:'s2_main', kind:'primary' },
+        { label:'“저 지금 바쁜데요?”', to:'b1_busy', kind:'reject' },
+        { label:'“저 신청 안 했는데요 / 기억 안 나는데요?”', to:'b1_unknown', kind:'choice' },
+        { label:'“그냥 보험 영업이죠?”', to:'b1_sales', kind:'choice' }
+      ]
+    },
+
+    b1_busy: {
+      step:1, chip:'1단계 · 바쁠 때', timing:'딱 20초',
+      tips:['여기서 설명 금지 · 금액 1줄만'],
+      html:function(v){
+        return '<p>아, 바쁘시군요! 길게 안 잡겠습니다. 딱 20초만 들으시고 나중에 시간 잡으셔도 돼요. 지금 매달 내시는 보험료가 20년이면 <mark class="hl money">' + v.big + '</mark>인데…</p>';
+      },
+      buttons:[
+        { label:'금액 1줄 던지고 → 바로 약속 잡기', to:'s2_amount', kind:'primary' },
+        { label:'설명 건너뛰고 바로 5단계 약속 2지선다', to:'s5_main', kind:'neutral' }
+      ]
+    },
+
+    b1_unknown: {
+      step:1, chip:'1단계 · 기억 안 날 때',
+      tips:['“녹취록 있는데요” 따지지 않기'],
+      html:function(v){
+        return '<p>아, 요즘 연락이 많아 헷갈리실 수 있어요! <mark class="hl">○월 ○일경</mark> <mark class="hl">[보장분석 / 숨은 보험금]</mark>으로 접수된 내역이 있어 안내차 연락드렸습니다. 부담 갖지 마시고 딱 하나만 들어 보세요…</p>';
+      },
+      buttons:[
+        { label:'계속 → 2단계 비유', to:'s2_main', kind:'primary' }
+      ]
+    },
+
+    b1_sales: {
+      step:1, chip:'1단계 · 영업 의심할 때',
+      tips:['부정하지 말고 “확인만” 강조'],
+      html:function(v){
+        return '<p>아, 그렇게 느끼실 수 있죠! 그런데 이미 잘 짜여 있으면 굳이 바꾸시라고 말씀 안 드립니다. 새는 돈이나 못 찾아간 돈 없는지 확인만 해 드리려는 거예요.</p>';
+      },
+      buttons:[
+        { label:'계속 → 2단계 비유', to:'s2_main', kind:'primary' }
+      ]
+    },
+
+    /* ───── 2단계 ───── */
+    s2_main: {
+      step:2, chip:'2단계 · 손해심리 + 자동차 비유', timing:'30초~2분',
+      tips:['차 질문은 가볍게','대답 들은 뒤 1초 멈춤'],
+      html:function(v){
+        var money = v.has
+          ? '월 <mark class="hl money">' + v.m + '</mark>씩만 내셔도 1년이면 <mark class="hl money">' + v.y + '</mark>, 20년이면 무려 <mark class="hl money">' + v.t + '</mark>이잖아요.'
+          : '지금 내시는 보험료가 1년이면 <mark class="hl money">수백만 원</mark>, 20년이면 무려 <mark class="hl money">수천만 원</mark>이잖아요.';
+        return '<p>' + v.name + '님, 잠깐 계산해 보면 ' + money + ' 최소 20년, 갱신형이 섞여 있으면 평생 내야 하는 돈입니다.</p><p>혹시 지금 차 타고 다니세요?</p>';
+      },
+      buttons:[
+        { label:'🚗 “네, 타고 다녀요” (기본)', to:'s2_car_yes', kind:'primary' },
+        { label:'“차 없어요 / 안 타고 다녀요”', to:'s2_car_no', kind:'choice' }
+      ]
+    },
+
+    s2_amount: {
+      step:2, chip:'2단계 · 금액만 1줄', timing:'10초',
+      tips:['설명 금지 · 금액만 던지고 5단계로'],
+      html:function(v){
+        var money = v.has
+          ? '월 <mark class="hl money">' + v.m + '</mark>씩만 내셔도 1년이면 <mark class="hl money">' + v.y + '</mark>, 20년이면 무려 <mark class="hl money">' + v.t + '</mark>이잖아요.'
+          : '지금 내시는 보험료가 1년이면 <mark class="hl money">수백만 원</mark>, 20년이면 무려 <mark class="hl money">수천만 원</mark>이잖아요.';
+        return '<p>' + v.name + '님, 잠깐 계산해 보면 ' + money + ' 최소 20년, 갱신형이 섞여 있으면 평생 내야 하는 돈입니다.</p>';
+      },
+      buttons:[
+        { label:'바로 5단계 약속 2지선다 →', to:'s5_main', kind:'primary' },
+        { label:'차 비유까지 → 2단계', to:'s2_main', kind:'neutral' }
+      ]
+    },
+
+    s2_car_yes: {
+      step:2, chip:'2단계 · 차 있을 때',
+      tips:['질문 던지고 멈추기'],
+      html:function(v){
+        return '<p>차 가격에 상관없이 기름은 뭘 넣는지, 차의 연비라던지 기본적인 내 차에 대해서는 알고 타시잖아요?<br>그런데 차보다 큰 <mark class="hl money">' + v.big + '</mark>짜리 보험에서 <mark class="hl">암으로 1인실 입원하면 하루 얼마 나오는지, 항암치료비나 수술비는 얼마 나오는지</mark> 정확히 아세요?</p>';
+      },
+      buttons:[
+        { label:'“모르겠어요 / 가물가물해요” (기본)', to:'s2_dontknow', kind:'primary' },
+        { label:'“네, 대충 알아요 / 다 정리해 뒀어요”', to:'s2_know', kind:'choice' }
+      ]
+    },
+
+    s2_car_no: {
+      step:2, chip:'2단계 · 차 없을 때',
+      tips:['질문 던지고 멈추기'],
+      html:function(v){
+        return '<p>아, 대중교통 이용하시는구나! 그럼 휴대폰으로 예를 들어 볼게요. 휴대폰 요금제나 약정이 몇 년인지, 데이터 몇 기가 쓰시는지는 대충 알고 쓰시잖아요?<br>그런데 휴대폰보다 훨씬 큰 <mark class="hl money">' + v.big + '</mark>짜리 보험에서 <mark class="hl">암으로 1인실 입원하면 하루 얼마 나오는지, 항암치료비나 수술비는 얼마 나오는지</mark> 정확히 아세요?</p>';
+      },
+      buttons:[
+        { label:'“모르겠어요 / 가물가물해요” (기본)', to:'s2_dontknow', kind:'primary' },
+        { label:'“네, 대충 알아요 / 다 정리해 뒀어요”', to:'s2_know', kind:'choice' }
+      ]
+    },
+
+    s2_dontknow: {
+      step:2, chip:'2단계 · 보장을 모를 때 (기본)',
+      tips:['여기서 바로 3단계로 자연 연결'],
+      html:function(v){
+        return '<p>걱정 마세요, 대부분 다 모르세요. 그러니까 저 같은 전문가가 있는 거고요.<br>다만 이 큰돈을 계속 내시는데, <mark class="hl">엉뚱한 데 돈이 새거나 남들은 150만 원 받는데 나만 50만 원 받거나 못 받는 일</mark>은 없어야 하잖아요?</p>';
+      },
+      buttons:[
+        { label:'계속 → 3단계 핵심 질문', to:'s3_main', kind:'primary' }
+      ]
+    },
+
+    s2_know: {
+      step:2, chip:'2단계 · 다 안다고 할 때',
+      tips:['칭찬 먼저 · 확인 질문 1개'],
+      html:function(v){
+        return '<p>오, 꼼꼼하시네요! 진짜 잘 챙겨 두셨어요.<br>그럼 딱 하나만 여쭤볼게요 — 혹시 <mark class="hl">갱신형 특약이 나중에 얼마까지 오르는지</mark>, 그리고 <mark class="hl">표적항암이나 비급여 치료비</mark>가 최신 기준으로 들어가 있는지도 체크해 두셨나요? 그 부분만 같이 확인해 드려도 훨씬 안심되실 거예요.</p>';
+      },
+      buttons:[
+        { label:'계속 → 3단계 핵심 질문', to:'s3_main', kind:'primary' }
+      ]
+    },
+
+    /* ───── 3단계 ───── */
+    s3_main: {
+      step:3, chip:'3단계 · 핵심 질문 3개 — Q1', timing:'2~4분',
+      tips:['질문하고 멈추기 · 보충 설명 금지'],
+      html:function(v){
+        var q1 = v.has
+          ? '지금 보험료 <mark class="hl money">' + v.m + '</mark>이 부담되세요, 적당하다고 느끼세요?'
+          : '지금 내고 계신 보험료가 부담되세요, 적당하다고 느끼세요?';
+        return '<p class="lead">만나기 전에 제대로 준비해 가려고 <mark class="hl">딱 세 가지만</mark> 여쭤볼게요.</p><span class="q-label">Q1</span><p class="q">' + q1 + '</p>';
+      },
+      buttons:[
+        { label:'“부담돼요 / 비싸요”', to:'s3_q1_burden', kind:'choice' },
+        { label:'“적당해요 / 괜찮아요”', to:'s3_q1_ok', kind:'choice' },
+        { label:'“잘 모르겠어요 / 부모님이 내주세요”', to:'s3_q1_unknown', kind:'neutral' }
+      ]
+    },
+
+    s3_q1_burden: {
+      step:3, chip:'3단계 · Q1 답변 — 부담된다',
+      tips:['바로 Q2로'],
+      html:function(v){
+        return '<p>아, 역시 매달 나가다 보면 부담되시죠. 불필요한 중복 특약만 걷어 내도 <mark class="hl money">한 달에 2~3만 원, 20년이면 500~700만 원</mark>을 줄일 수 있는 경우가 꽤 있습니다.</p>';
+      },
+      buttons:[ { label:'→ Q2로', to:'s3_q2', kind:'primary' } ]
+    },
+
+    s3_q1_ok: {
+      step:3, chip:'3단계 · Q1 답변 — 적당하다',
+      tips:['바로 Q2로'],
+      html:function(v){
+        return '<p>다행이네요! 그럼 금액은 그대로 두더라도, <mark class="hl">그 돈 값어치만큼 제대로 보장되는지, 숨은 보험금은 없는지</mark>만 점검해 보시면 딱 좋겠네요.</p>';
+      },
+      buttons:[ { label:'→ Q2로', to:'s3_q2', kind:'primary' } ]
+    },
+
+    s3_q1_unknown: {
+      step:3, chip:'3단계 · Q1 답변 — 잘 모르겠다',
+      tips:['바로 Q2로'],
+      html:function(v){
+        return '<p>그럴 수 있어요! 그래서 더 한 번쯤 숫자로 정리해 두시면 앞으로 내 돈 나갈 때 헛돈 안 쓰십니다.</p>';
+      },
+      buttons:[ { label:'→ Q2로', to:'s3_q2', kind:'primary' } ]
+    },
+
+    s3_q2: {
+      step:3, chip:'3단계 · 핵심 질문 3개 — Q2',
+      tips:['답 들으면 “언제부터요?” 한 마디만'],
+      html:function(v){
+        return '<span class="q-label">Q2</span><p class="q">최근 병원 다녀오신 곳이나, 가족분들 중에 특별히 걱정되는 질환은 있으세요?</p>';
+      },
+      buttons:[
+        { label:'“허리 / 위 / 용종 / 혈압 등 있다”', to:'s3_q2_yes', kind:'choice' },
+        { label:'“아니요, 다 건강해요 / 병원 잘 안 가요”', to:'s3_q2_no', kind:'choice' }
+      ]
+    },
+
+    s3_q2_yes: {
+      step:3, chip:'3단계 · Q2 답변 — 있다',
+      tips:['“언제부터요?” 한 마디만 · 답 들으면 바로'],
+      html:function(v){
+        return '<p>아, 그러셨군요. <mark class="hl">언제부터 그러셨어요?</mark> <span class="aside">(응답 듣고)</span> 그건 꼭 <mark class="hl">청구 누락된 거 없는지</mark>랑, 앞으로 같은 부위로 치료받을 때 보장되는지 먼저 체크해 드릴게요!</p>';
+      },
+      buttons:[ { label:'→ Q3로', to:'s3_q3', kind:'primary' } ]
+    },
+
+    s3_q2_no: {
+      step:3, chip:'3단계 · Q2 답변 — 건강하다',
+      tips:['안심시키고 → Q3로'],
+      html:function(v){
+        return '<p>정말 다행이시네요! 사실 보험은 <mark class="hl">건강할 때 미리 점검해 둬야</mark> 나중에 필요할 때 억울한 일이 안 생기거든요. 잘 돼 있는지만 확인해 드릴게요.</p>';
+      },
+      buttons:[ { label:'→ Q3로', to:'s3_q3', kind:'primary' } ]
+    },
+
+    s3_q3: {
+      step:3, chip:'3단계 · 핵심 질문 3개 — Q3',
+      tips:['마지막 질문'],
+      html:function(v){
+        return '<span class="q-label">Q3</span><p class="q">보험 가입하실 때 전 보험사를 한 번에 비교해 보고 가입하신 적 있으세요?</p>';
+      },
+      buttons:[
+        { label:'“아니요 / 지인한테 한 곳만 들었어요”', to:'s3_q3_no', kind:'choice' },
+        { label:'“네, 예전에 비교해 봤어요”', to:'s3_q3_yes', kind:'choice' }
+      ]
+    },
+
+    s3_q3_no: {
+      step:3, chip:'3단계 · Q3 답변 — 비교 안 해 봤다',
+      tips:['→ 4단계로 바로'],
+      html:function(v){
+        return '<p>대부분 그러세요! 같은 보장을 넣어도 회사마다 보험료랑 지급 기준이 달라서, 이번에 <mark class="hl">전 보험사 기준으로 한 번만 싹 비교</mark>해 드리겠습니다.</p>';
+      },
+      buttons:[ { label:'계속 → 4단계 이유 3가지', to:'s4_main', kind:'primary' } ]
+    },
+
+    s3_q3_yes: {
+      step:3, chip:'3단계 · Q3 답변 — 비교해 봤다',
+      tips:['→ 4단계로 바로'],
+      html:function(v){
+        return '<p>잘하셨네요! 다만 <mark class="hl">2~3년만 지나도 의료기술이랑 약관 기준이 꽤 바뀌어서</mark>, 그때 기준이 지금도 유리한지 한 번만 최신 필터로 점검해 보시면 좋습니다.</p>';
+      },
+      buttons:[ { label:'계속 → 4단계 이유 3가지', to:'s4_main', kind:'primary' } ]
+    },
+
+    /* ───── 4단계 ───── */
+    s4_main: {
+      step:4, chip:'4단계 · 만나야 하는 이유 3가지', timing:'4~5분',
+      tips:['손가락 셋으로 하나씩','마지막 문장은 천천히'],
+      html:function(v){
+        var total = v.has ? '지금 내시는 총액 <mark class="hl money">' + v.m + '</mark>으로 언제 얼마 받는지 한눈에 정리' : '지금 내시는 보험료로 언제 얼마 받는지 한눈에 정리';
+        return '<p>말씀 들어 보니, 이번 기회에 딱 <mark class="hl">3가지</mark>는 꼭 챙겨 드리겠습니다.</p>' +
+          '<ol class="reasons">' +
+          '<li><span class="rnum">1</span><span><b>보장 시각화 정리표</b> — ' + total + '</span></li>' +
+          '<li><span class="rnum">2</span><span><b>전 보험사 비교 &amp; 누수 점검</b> — 한 달에 <mark class="hl">2~3만 원만 줄여도 20년이면 500~700만 원</mark> 절약</span></li>' +
+          '<li><span class="rnum">3</span><span><b>숨은 보험금 &amp; 청구 팁</b> — 놓친 미청구 보험금과 앞으로 제대로 받는 포인트까지 정리</span></li>' +
+          '</ol>' +
+          '<p>이미 잘 짜여 있으면 굳이 바꾸시라고 말씀 안 드립니다. 안심하실 수 있게 있는 그대로 보여 드릴게요.</p>';
+      },
+      buttons:[ { label:'계속 → 5단계 약속 확정', to:'s5_main', kind:'primary' } ]
+    },
+
+    /* ───── 5단계 ───── */
+    s5_main: {
+      step:5, chip:'5단계 · 약속 확정 + 노쇼 방지', timing:'5~6분',
+      tips:['2지선다만 · “언제가 더 편하세요?”'],
+      html:function(v){
+        return '<p>본인 확인이 들어가야 해서 전화나 카톡으로는 조회가 안 되고, 직접 뵙고 <mark class="hl">30분 정도</mark> 편하게 설명드려야 합니다.</p>' +
+          '<p>이번 주 <mark class="hl money">[○요일 오후 ○시]</mark>와 <mark class="hl money">[○요일 오후 ○시]</mark> 중에 언제가 더 편하세요?</p>';
+      },
+      buttons:[
+        { label:'날짜·시간 확정 (기본)', to:'s5_yes', kind:'primary' },
+        { label:'“그냥 카톡이나 문자로 보내 주세요”', to:'s5_kakao', kind:'reject' },
+        { label:'“이번 주 다 바빠요 / 나중에 연락할게요”', to:'s5_busy', kind:'reject' },
+        { label:'“가족이랑 상의해 보고 연락드릴게요”', to:'s5_family', kind:'choice' },
+        { label:'“이미 담당자 있어요 / 가입 부담스러워요”', to:'s5_manager', kind:'reject' }
+      ]
+    },
+
+    s5_yes: {
+      step:5, chip:'5단계 · 날짜 확정 (기본)',
+      tips:['카톡 ‘확인했습니다’ 회신까지 받기'],
+      html:function(v){
+        return '<p>좋습니다! 그럼 <mark class="hl money">[날짜/시간/장소]</mark>로 잡겠습니다. 커피는 제가 준비할게요.<br>달력에 <mark class="hl">\'[날짜 시간] 보험교통정리 박가람 전문가 미팅\'</mark> 꼭 적어 두시고, 잠시 후 보내 드리는 카톡에 <mark class="hl">\'확인했습니다\'</mark> 한 줄만 회신 부탁드립니다. ○○일에 뵙겠습니다!</p>';
+      },
+      buttons:[
+        { label:'✔ 약속 확정 완료 — 다음 고객 처음부터', to:'s1_main', kind:'done', reset:true }
+      ]
+    },
+
+    s5_kakao: {
+      step:5, chip:'5단계 · 카톡으로 보내 달라고 할 때',
+      tips:['안전 + 20년 차이 · 다시 2지선다'],
+      html:function(v){
+        return '<p>저도 카톡으로 끝나면 이동 안 해도 돼서 편한데요, 정확한 조회는 <mark class="hl">본인 인증·민감 정보</mark>가 들어가서 안전상 직접 뵙고 봐야 합니다. 30분만 안 보시면 <mark class="hl money">20년에 몇백만 원 차이</mark>가 날 수 있어요. 그럼 <mark class="hl">[○요일]</mark>이 나으세요, <mark class="hl">[○요일]</mark>이 나으세요?</p>';
+      },
+      buttons:[
+        { label:'날짜 잡힘 → 확정 대사', to:'s5_yes', kind:'primary' },
+        { label:'“이번 주 다 바빠요”', to:'s5_busy', kind:'reject' }
+      ]
+    },
+
+    s5_busy: {
+      step:5, chip:'5단계 · 이번 주 바쁠 때',
+      tips:['3년 지나면 소멸 · 다음 주 2지선다'],
+      html:function(v){
+        return '<p>많이 바쁘시죠! 그럼 다음 주 <mark class="hl money">[○요일 저녁 7시]</mark>랑 <mark class="hl money">[토요일 오전 11시]</mark> 중엔 어떠세요? <mark class="hl warn">병원비 청구는 3년 지나면 그냥 사라져서</mark>, 시간 나실 때 딱 30분만 비워 두시는 게 훨씬 이득입니다.</p>';
+      },
+      buttons:[
+        { label:'날짜 잡힘 → 확정 대사', to:'s5_yes', kind:'primary' },
+        { label:'“가족이랑 상의해 보고…”', to:'s5_family', kind:'choice' }
+      ]
+    },
+
+    s5_family: {
+      step:5, chip:'5단계 · 가족과 상의하겠다',
+      tips:['가족 동반으로 저녁·주말 제안'],
+      html:function(v){
+        return '<p>너무 좋죠! 혼자 보시는 것보다 가족분과 같이 보시는 게 훨씬 낫습니다. 혹시 <mark class="hl">가족분도 같이 편하신 저녁 시간이나 주말</mark>로 잡아서 두 분 다 속 시원하게 확인해 드릴까요?</p>';
+      },
+      buttons:[
+        { label:'날짜 잡힘 → 확정 대사', to:'s5_yes', kind:'primary' },
+        { label:'“이미 담당자 있어요 / 가입 부담스러워요”', to:'s5_manager', kind:'reject' }
+      ]
+    },
+
+    s5_manager: {
+      step:5, chip:'5단계 · 담당자 있음 / 가입 부담',
+      tips:['3자 필터 강조 · 다시 2지선다'],
+      html:function(v){
+        return '<p>잘 챙겨 두셨네요! 오늘 만남은 가입하러 오시는 자리가 아니라, <mark class="hl">내 돈 새는 구멍 없는지 제3자 필터 한 번만</mark> 거쳐 보는 겁니다. 문제없으면 담당자분께 잘하셨다고 박수 쳐 드리고 끝낼게요. <mark class="hl money">[○요일]</mark>이랑 <mark class="hl money">[○요일]</mark> 중 언제가 편하세요?</p>';
+      },
+      buttons:[
+        { label:'날짜 잡힘 → 확정 대사', to:'s5_yes', kind:'primary' },
+        { label:'“이번 주 다 바빠요”', to:'s5_busy', kind:'reject' }
+      ]
+    }
+  };
+
+  /* ══════════════ 긴급 거절 모달 (02-TA-거절처리-스크립트.md 8종) ══════════════ */
+  var REJECTS = [
+    {
+      no:'①', label:'왜 무료로 해 주는 거예요?', sub:'수상한데요?',
+      tips:['선제 거절처리 · 제휴 이벤트 + 100명 중 20명'],
+      html:function(v){
+        return '<p>맞습니다, 당연히 궁금하실 수 있죠!<br>사실 완전히 공짜는 아니고, 처음 안내받으신 것처럼 저희가 <mark class="hl">외부 제휴사와 파트너십을 맺고 소정의 컨설팅 비용을 이미 지원받고</mark> 있어서 ' + v.name + '님께는 별도 비용 부담 없이 무료로 진행해 드리는 겁니다.<br>회사 지원으로 진행하다 보니 모든 분께 다 해 드리진 못하고 <mark class="hl">100분 중 20분 정도만 선정</mark>해서 도와드리고 있는데, 이번에 잘 선정되셨습니다. 안심하셔도 돼요!</p>';
+      }
+    },
+    {
+      no:'②', label:'카톡이나 문자로 보내 주세요', sub:'꼭 직접 만나야 해요?',
+      tips:['개인정보·본인인증 안전 + 20년 총액 비유'],
+      html:function(v){
+        var money = v.has
+          ? '지금 월 <mark class="hl money">' + v.m + '</mark>씩이면 20년에 <mark class="hl money">' + v.t + '</mark>인데,'
+          : '지금 내시는 보험료도 20년이면 <mark class="hl money">수천만 원</mark>인데,';
+        return '<p>그렇게 생각하실 수 있죠! 저도 전화나 카톡으로 끝나면 이동 안 해도 되니 훨씬 편합니다.<br>그런데 정확한 보장 분석을 하려면 ' + v.name + '님 보험 내역을 열어야 하고, 거기엔 <mark class="hl">본인 인증과 민감한 개인정보</mark>가 들어가서 안전상 직접 뵙고 진행해야 합니다.<br>게다가 ' + v.name + '님, 마트에서 몇천 원짜리 물건 하나 살 때도 비교하고 따져 보시잖아요? ' + money + ' 한 달에 2~3만 원만 줄여도 20년에 수백만 원 차이가 납니다.<br>참고로 <mark class="hl">표적항암치료비나 치매 요양병원 입원비 하루에 얼마 나오시는지</mark> 혹시 알고 계세요? 이런 핵심 내용은 직접 보시면서 30분만 정확히 짚어 보시는 게 훨씬 이득입니다.</p>';
+      }
+    },
+    {
+      no:'③', label:'결국 보험 가입해야 하는 거 아니에요?', sub:'부담스러워요',
+      tips:['가입 강요 아님 + 용종 150만 vs 50만'],
+      html:function(v){
+        return '<p>아~ 보험 새로 들라고 할까 봐 부담스러우시죠? 충분히 이해합니다.<br>먼저 말씀드리면, 저희 만남의 가장 큰 목적은 <mark class="hl">현재 보장 정확히 확인</mark>입니다. 가입을 강요하는 자리가 절대 아니에요.</p>' +
+          '<p>다만 하나만 생각해 보시면, 만약 검진받아서 <mark class="hl">대장 용종을 떼셨는데</mark> 남들은 보험에서 <mark class="hl money">150만 원</mark>을 받는데 ' + v.name + '님만 <mark class="hl warn">50만 원 받거나 아예 못 받는 상황</mark>이 오면 너무 억울하시잖아요.<br>그래서 미리 잘 준비돼 있는지 확인만 해 드리는 거고요. <mark class="hl">이미 잘 짜여 있으면 제가 굳이 새로 권해 드릴 이유가 없습니다.</mark> 보시고 부족한 게 있으면 그때 최종 선택은 당연히 ' + v.name + '님이 하시는 거니 편하게 들어만 보세요!</p>';
+      }
+    },
+    {
+      no:'④', label:'시간 없어요 / 바빠요 / 나중에 할게요', sub:'바빠요',
+      tips:['앵무새 공감 + 놓칠 뻔한 보험금 50~60만 원'],
+      html:function(v){
+        return '<p>아, 많이 바쁘시군요! 혹시 <mark class="hl">퇴근 후 저녁 시간대</mark>에는 잠깐 여유가 있으실까요?<br>사실 지난주에도 바쁘다고 미루시다가 딱 만나 뵌 분이 계셨는데, <mark class="hl money">놓칠 뻔한 보험금 50~60만 원</mark>을 그대로 찾아 드려서 정말 고마워하셨어요.<br>' + v.name + '님, 똑같은 보험료를 내고 똑같이 용종을 떼는데 <mark class="hl">친구는 150만 원 받고 나만 50만 원 받거나 못 받으면</mark> 정말 화나시잖아요. 적어도 그런 일은 없어야 하니까, 바쁘실수록 딱 30분만 투자해서 확인해 두시는 게 맞습니다.</p>';
+      }
+    },
+    {
+      no:'⑤', label:'관심 없어요 / 보험 필요 없어요', sub:'관심 없어요',
+      tips:['“보험엔 관심 없어도 내 돈 손해는 싫으시죠?”'],
+      html:function(v){
+        var money = v.has
+          ? '지금 한 달에 <mark class="hl money">' + v.m + '</mark>씩 20년이면 <mark class="hl money">' + v.t + '</mark>인데,'
+          : '지금 내시는 보험료가 20년이면 <mark class="hl money">수천만 원</mark>인데,';
+        return '<p>네, 맞습니다! 솔직히 평소에 보험에 관심 있으신 분이 얼마나 되겠어요. 저도 마찬가지예요.<br>그런데 ' + v.name + '님, <mark class="hl">보험에는 관심 없으셔도 \'내 돈 손해 보는 것\'은 정말 싫으시잖아요?</mark> 대한민국 사람 누구나 그렇거든요.<br>' + money + ' 내가 낸 돈 제대로 받을 수 있는지 확인만 해 보시라는 겁니다. 잘 돼 있으면 <mark class="hl">\'아주 잘 돼 있습니다\'</mark> 하고 바로 끝낼게요!</p>';
+      }
+    },
+    {
+      no:'⑥', label:'이미 담당자 있어요', sub:'최근에 지인한테 리모델링했어요',
+      tips:['칭찬 + 제3자 필터 + 전문성 질문 1개'],
+      html:function(v){
+        return '<p>아! 지인분께 최근에 잘 챙겨 받으셨군요! 정말 잘하셨습니다.</p>' +
+          '<p>그런데 제가 현장에서 상담해 보면, 지인분께 최근에 하셨는데도 <mark class="hl">부족한 부분이나 의외로 잘못 설계된 특약</mark>이 나오는 경우가 꽤 있더라고요. 물론 ' + v.name + '님께 꼭 그렇다는 건 아니지만, <mark class="hl">\'혹시나\' 하는 건 한 번쯤 객관적으로 점검해 볼 만하잖아요.</mark><br>제가 <mark class="hl">전 보험사 특약을 1원 단위까지 비교</mark>해서 <mark class="hl">\'필터(검증)\' 역할만</mark> 해 드릴게요. 딱 10분~30분만 보시고 문제없으면 지인분께 정말 잘하셨다고 제가 오히려 박수 쳐 드리겠습니다.<br>한 가지만 여쭤볼게요 — 지금 실비로 <mark class="hl">백내장 렌즈 삽입술</mark> 보장 정확히 되는지, 혹시 체크해 두셨을까요? 이런 걸 꼼꼼히 챙겨 줄 수 있는 사람한테 한 번 더 검증받으시면 100%, 200% 속 시원하실 거예요.</p>';
+      }
+    },
+    {
+      no:'⑦', label:'저 안 신청했는데요? / 기억이 안 나는데요?', sub:'기억 안 나요',
+      tips:['절대 “녹취록 있는데요!” 따지지 말 것 — 불신만 커짐'],
+      html:function(v){
+        var money = v.has
+          ? '요즘 월 보험료 <mark class="hl money">' + v.m + '</mark> 내시는 분들 중에서'
+          : '요즘 보험료 내시는 분들 중에서';
+        return '<p>아, 요즘 워낙 전화나 광고가 많아서 기억 안 나실 수 있어요!<br><mark class="hl">○월 ○일경</mark>에 <mark class="hl">[보장분석]</mark> 쪽으로 접수된 내역이 있어서 안내차 연락드렸습니다.<br>부담스러우시면 그냥 지금 확인만 해 드릴게요 — ' + money + ' <mark class="hl">중복으로 새는 돈</mark>이 많아서…</p>';
+      }
+    },
+    {
+      no:'⑧', label:'나중에 다시 연락 주세요', sub:'나중에 연락할게요',
+      tips:['끊지 말고 즉시 2지선다 · “오늘 8시 vs 내일 7시”'],
+      html:function(v){
+        var money = v.has
+          ? '현재 월 <mark class="hl money">' + v.m + '</mark> 내고 계시면…'
+          : '지금 내고 계신 보험료가 20년이면 <mark class="hl money">수천만 원</mark>인데…';
+        return '<p>네, 알겠습니다! 그럼 ' + v.name + '님께서 편하신 시간이 <mark class="hl money">오늘 저녁 8시</mark>가 나으세요, 아니면 <mark class="hl money">내일 저녁 7시</mark>가 나으세요?</p>' +
+          '<p><span class="aside">(어물쩍 넘어가면)</span> 제가 일정이 빨리 차서 다시 전화드려도 연결이 잘 안 되는 경우가 많거든요. 그냥 지금 <mark class="hl">30초만</mark> 딱 핵심 말씀드리고 끊을게요 — ' + money + '</p>';
+      }
+    }
+  ];
+
+  /* ══════════════ DOM ══════════════ */
+  var $ = function(id){ return document.getElementById(id); };
+  var stage = $('stage'), stepper = $('stepper'), prevBtn = $('prevBtn'), resetBtn = $('resetBtn');
+  var stepNow = $('stepNow'), panel = $('panel'), panelToggle = $('panelToggle');
+  var inName = $('inName'), inPremium = $('inPremium');
+  var fab = $('fab'), modal = $('modal'), modalBody = $('modalBody'), modalFoot = $('modalFoot'), modalX = $('modalX');
+  var modalOpen = false, modalItem = null;
+
+  /* ══════════════ 저장/복원 ══════════════ */
+  var STORE_KEY = 'bohum-ta-callboard-v1';
+  function save(){
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify({ name: state.name, premiumRaw: state.premiumRaw })); }catch(e){}
+  }
+  function load(){
+    try{
+      var raw = localStorage.getItem(STORE_KEY);
+      if(!raw) return;
+      var o = JSON.parse(raw);
+      if(typeof o.name === 'string') state.name = o.name;
+      if(typeof o.premiumRaw === 'string') state.premiumRaw = o.premiumRaw;
+    }catch(e){}
+  }
+
+  /* ══════════════ 스테퍼 ══════════════ */
+  function buildStepper(){
+    stepper.innerHTML = STEPS.map(function(s){
+      return '<button type="button" class="st" data-step="' + s.n + '" data-to="' + s.to + '"><span class="n">' + s.n + '</span><span class="long">' + s.label + '</span><span class="short">' + s.short + '</span></button>';
+    }).join('');
+    stepper.querySelectorAll('.st').forEach(function(b){
+      b.addEventListener('click', function(){ go(b.dataset.to); });
+    });
+  }
+  function paintStepper(step){
+    stepper.querySelectorAll('.st').forEach(function(b){
+      var n = +b.dataset.step;
+      b.classList.toggle('active', n === step);
+      b.classList.toggle('passed', n < step);
+      if(n === step) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
+  }
+
+  /* ══════════════ 렌더 ══════════════ */
+  function btnHtml(b, i, wide){
+    var cls = 'btn ' + (b.kind || 'neutral') + (wide ? ' wide' : '');
+    return '<button type="button" class="' + cls + '" data-to="' + b.to + '"' + (b.reset ? ' data-reset="1"' : '') + '>' +
+      '<span class="k">' + (i + 1) + '</span><span class="lbl">' + b.label + '</span></button>';
+  }
+
+  function render(animate){
+    var s = SCREENS[state.screen];
+    if(!s){ state.screen = 's1_main'; s = SCREENS.s1_main; }
+    var v = vars();
+
+    paintStepper(s.step);
+    stepNow.textContent = s.step + ' / 5단계';
+    prevBtn.disabled = hist.length === 0;
+
+    var tips = (s.tips || []).map(function(t){ return '<span class="tip">💡 ' + t + '</span>'; }).join('');
+    var branchIdx = [];
+    s.buttons.forEach(function(b, i){ if(b.kind !== 'primary' && b.kind !== 'done') branchIdx.push(i); });
+    var wideIdx = (branchIdx.length % 2 === 1) ? branchIdx[branchIdx.length - 1] : -1;
+    stage.innerHTML =
+      '<div class="meta">' +
+        '<span class="chip">' + s.chip + '</span>' +
+        (s.timing ? '<span class="timing">⏱ ' + s.timing + '</span>' : '') +
+        tips +
+      '</div>' +
+      '<div class="script">' + s.html(v) + '</div>' +
+      '<div class="prompt"><span>고객이 이렇게 말했어요</span><em>👇</em></div>' +
+      '<div class="btns">' + s.buttons.map(function(b, i){ return btnHtml(b, i, i === wideIdx); }).join('') + '</div>';
+
+    stage.querySelectorAll('.btns .btn').forEach(function(el){
+      el.addEventListener('click', function(){
+        go(el.dataset.to, { reset: el.dataset.reset === '1' });
+      });
+    });
+
+    if(animate !== false){
+      stage.classList.remove('swap');
+      void stage.offsetWidth;
+      stage.classList.add('swap');
+    }
+  }
+
+  function go(id, opts){
+    opts = opts || {};
+    if(!SCREENS[id]) return;
+    if(opts.reset){
+      hist = [];
+    }else if(id !== state.screen){
+      hist.push(state.screen);
+      if(hist.length > 60) hist.shift();
+    }
+    state.screen = id;
+    render(true);
+    window.scrollTo(0, 0);
+  }
+
+  function prev(){
+    if(!hist.length) return;
+    state.screen = hist.pop();
+    render(true);
+    window.scrollTo(0, 0);
+  }
+
+  /* ══════════════ 모달 ══════════════ */
+  function openModal(){
+    modalOpen = true;
+    modalItem = null;
+    renderModal();
+    modal.hidden = false;
+    fab.hidden = true;
+    document.body.classList.add('lock');
+  }
+  function closeModal(){
+    modalOpen = false;
+    modal.hidden = true;
+    fab.hidden = false;
+    document.body.classList.remove('lock');
+  }
+  function renderModal(){
+    var v = vars();
+    if(modalItem === null){
+      modalBody.innerHTML =
+        '<p class="modal-hint">고객이 갑자기 거절하면 해당 버튼 1탭 → 바로 읽을 반박 대사가 큽니다.</p>' +
+        '<div class="rlist">' +
+          REJECTS.map(function(r, i){
+            return '<button type="button" class="rbtn" data-ri="' + i + '"><span class="rno">' + r.no + '</span><span><b>' + r.label + '</b><small>' + r.sub + '</small></span></button>';
+          }).join('') +
+        '</div>';
+      modalFoot.innerHTML = '<button type="button" class="mbtn neutral" data-mclose="1">닫기</button>';
+    }else{
+      var r = REJECTS[modalItem];
+      modalBody.innerHTML =
+        '<button type="button" class="rback" data-rback="1">← 다른 거절 보기</button>' +
+        '<div class="rdetail-title"><span class="rno">' + r.no + '</span><h3>' + r.label + '</h3></div>' +
+        '<div class="rdetail-tips">' + r.tips.map(function(t){ return '<span class="tip">💡 ' + t + '</span>'; }).join('') + '</div>' +
+        '<div class="script">' + r.html(v) + '</div>';
+      modalFoot.innerHTML =
+        '<button type="button" class="mbtn neutral" data-rback="1">← 다른 거절 보기</button>' +
+        '<button type="button" class="mbtn primary" data-goS5="1">약속 잡기(5단계)로 이동 →</button>';
+    }
+  }
+
+  modalBody.addEventListener('click', function(e){
+    var t = e.target.closest('[data-ri],[data-rback]');
+    if(!t) return;
+    if(t.hasAttribute('data-rback')){
+      modalItem = null;
+    }else{
+      modalItem = +t.dataset.ri;
+    }
+    renderModal();
+    modalBody.scrollTop = 0;
+  });
+  modalFoot.addEventListener('click', function(e){
+    var t = e.target.closest('[data-mclose],[data-rback],[data-goS5]');
+    if(!t) return;
+    if(t.hasAttribute('data-mclose')){ closeModal(); return; }
+    if(t.hasAttribute('data-rback')){ modalItem = null; renderModal(); return; }
+    if(t.hasAttribute('data-goS5')){
+      closeModal();
+      if(SCREENS[state.screen] && state.screen !== 's5_main'){ hist.push(state.screen); }
+      state.screen = 's5_main';
+      render(true);
+      window.scrollTo(0, 0);
+    }
+  });
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  modalX.addEventListener('click', closeModal);
+
+  /* ══════════════ 입력 ══════════════ */
+  function onInput(){
+    state.name = inName.value;
+    state.premiumRaw = inPremium.value;
+    save();
+    render(false);
+  }
+  inName.addEventListener('input', onInput);
+  inPremium.addEventListener('input', onInput);
+
+  function setPanel(open){
+    panel.hidden = !open;
+    panelToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    panelToggle.textContent = open ? '👤 고객 정보 ▴' : '👤 고객 정보 ▾';
+  }
+  panelToggle.addEventListener('click', function(){ setPanel(panel.hidden); });
+
+  prevBtn.addEventListener('click', prev);
+  resetBtn.addEventListener('click', function(){ go('s1_main', { reset: true }); });
+  fab.addEventListener('click', openModal);
+
+  /* ══════════════ 키보드 단축키 ══════════════ */
+  document.addEventListener('keydown', function(e){
+    if(e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if(e.key === 'Escape'){ if(modalOpen) closeModal(); return; }
+    if(modalOpen){
+      if(modalItem === null && /^[1-8]$/.test(e.key)){
+        var rb = modalBody.querySelectorAll('.rbtn')[+e.key - 1];
+        if(rb) rb.click();
+      }
+      return;
+    }
+    if(/^[1-9]$/.test(e.key)){
+      var b = stage.querySelectorAll('.btns .btn')[+e.key - 1];
+      if(b) b.click();
+    }else if(e.key === 'ArrowLeft' || e.key === 'Backspace'){
+      if(!prevBtn.disabled){ e.preventDefault(); prev(); }
+    }
+  });
+
+  /* ══════════════ 초기화 ══════════════ */
+  load();
+  inName.value = state.name || '';
+  inPremium.value = state.premiumRaw;
+  buildStepper();
+  setPanel(window.innerWidth >= 760);
+  render(false);
+
+  // 테스트/검증용 훅(노출 최소)
+  window.__callboard = {
+    go: go, prev: prev, openModal: openModal, closeModal: closeModal,
+    selectReject: function(i){ modalItem = i; renderModal(); },
+    state: state,
+    screens: SCREENS, rejects: REJECTS
+  };
+})();
+</script>
+</body>
+</html>

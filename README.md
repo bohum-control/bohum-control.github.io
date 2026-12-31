@@ -12,6 +12,8 @@
 | `assets/guidebook/page-01.png` ~ `page-12.png` | 가이드북 12장 이미지 (인쇄·카톡용 PDF를 180dpi로 렌더) |
 | `certificate.html` | 증권지 자동생성기 (P1·P2·P3) — `보험교통정리_PC용_증권지_자동생성기.html` 원본 + 인쇄 시 숨겨지는 `← 자료실로` 링크 |
 | `disclosure.html` | 고지사항 확인 증서 자동생성기 (P11) — `보험교통정리_PC용_고지확인서_자동생성기.html` 원본 + 인쇄 시 숨겨지는 `← 자료실로` 링크 |
+| `analyzer.html` | 보장분석 PDF 해석기 — PDF를 Gemini API(본인 키, 브라우저에만 저장)로 읽어 계약 요약·44개 표준 담보·잘린 특약 풀네임·약관 지급조건 정리. `샘플 보기`로 API 키 없이 화면 확인 가능. |
+| `ta.html` | TA 실전 콜보드 — `downloads/ta-scripts/보험교통정리_TA_실전_콜보드.html` 원본 + 헤더 `← 자료실` 링크 |
 | `files/보험교통정리_증권가이드북_12p_인쇄카톡용.pdf` | 인쇄·카톡용 PDF (A4 12쪽 · 300dpi) |
 | `files/보험교통정리_증권가이드북_12p_입력용.pdf` | PC 입력용 PDF (AcroForm 입력칸 142개) |
 | `files/보험교통정리_증권가이드북_12p_편집용.pptx` | 편집용 PPTX (12슬라이드) |
