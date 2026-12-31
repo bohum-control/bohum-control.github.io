@@ -268,6 +268,21 @@
   .ci-v{font-size:13px;font-weight:700;color:var(--body);line-height:1.4}
   .ci-v.strong{color:var(--navy);font-weight:800;font-size:14.5px}
   .c-note{margin-top:8px;font-size:12px;color:var(--muted);font-weight:700}
+  .c-disc{display:inline-flex;align-items:center;gap:5px;margin-top:9px;font-size:12.5px;font-weight:800;color:#1C4BD4;text-decoration:none;background:var(--sky-soft);border:1px solid var(--sky-line);border-radius:10px;padding:6px 10px;line-height:1.4}
+  .c-disc:hover{background:#D8E7FF}
+  .c-disc-tip{margin-top:4px;font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
+
+  /* 공시실 바로가기 */
+  .disc-box{margin-top:14px;border:1px solid var(--line);border-radius:14px;background:#F8FBFF;padding:0 14px}
+  .disc-box summary{cursor:pointer;font-size:13.5px;font-weight:800;color:var(--navy);padding:11px 0;list-style:none}
+  .disc-box summary::-webkit-details-marker{display:none}
+  .disc-box summary::before{content:'▸ ';color:var(--sky)}
+  .disc-box[open] summary::before{content:'▾ '}
+  .disc-note{margin:0 0 8px;font-size:12px;font-weight:700;color:var(--muted);line-height:1.55}
+  .disc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding-bottom:12px}
+  .disc-link{display:flex;flex-direction:column;gap:1px;min-width:0;text-decoration:none;border:1px solid var(--sky-line);border-radius:10px;background:#fff;padding:6px 9px;font-size:12.5px;font-weight:800;color:var(--navy)}
+  .disc-link span{font-size:10.5px;font-weight:700;color:var(--faint);overflow-wrap:anywhere}
+  .disc-link:hover{border-color:var(--sky);background:var(--sky-soft)}
 
   .badge{
     display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;
@@ -313,9 +328,14 @@
     font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:13px;font-weight:700;
     color:#4A5772;background:#F1F4FA;border:1px solid #E3E9F3;border-radius:8px;padding:3px 8px;word-break:break-all;
   }
-  .cl-name{display:flex;align-items:baseline;gap:8px;margin-top:8px}
+  .cl-name{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
   .cl-arrow{color:var(--sky2);font-weight:800;flex:none}
-  .cl-full{font-size:16.5px;font-weight:800;color:var(--navy);letter-spacing:-.2px;line-height:1.35}
+  .cl-full{font-size:16.5px;font-weight:800;color:var(--navy);letter-spacing:-.2px;line-height:1.35;min-width:0}
+  .cl-amt{
+    flex:none;display:inline-block;font-size:14px;font-weight:800;color:#1C4BD4;
+    background:var(--sky-soft);border:1px solid var(--sky-line);border-radius:8px;
+    padding:2px 9px;line-height:1.4;font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
   .cl-body{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
   .cl-block{background:#F6F9FF;border:1px solid var(--sky-line);border-radius:12px;padding:10px 12px;min-width:0}
   .cl-block.warn{background:#FFF7F5;border-color:#FFD6CE}
@@ -339,7 +359,13 @@
   .cl-stats b{color:var(--navy)}
   .cl-stats .st-warn{color:#8A5200}
   .cl-stats .st-warn b{color:#8A5200}
-  .cl-filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+  .cl-filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+  .cl-sel{
+    font-family:inherit;font-size:13px;font-weight:800;color:var(--body);
+    background:#fff;border:1.5px solid var(--line);border-radius:999px;
+    padding:6px 12px;min-height:38px;max-width:100%;cursor:pointer;
+  }
+  .cl-sel:focus-visible{outline:3px solid rgba(58,134,255,.45);outline-offset:2px}
   .cl-pill{
     font-family:inherit;font-size:13px;font-weight:800;color:var(--body);
     background:#fff;border:1.5px solid var(--line);border-radius:999px;
@@ -356,12 +382,20 @@
     box-shadow:0 4px 12px rgba(47,111,237,.25);
   }
   .clause.filt-out{display:none}
+  .cl-tags{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px}
   .cl-contract{
-    display:inline-flex;align-items:center;gap:5px;margin-top:6px;max-width:100%;
+    display:inline-flex;align-items:center;gap:5px;max-width:100%;
     font-size:12px;font-weight:800;color:var(--body);background:#F1F6FF;
     border:1px solid var(--sky-line);border-radius:8px;padding:3px 8px;line-height:1.45;
   }
   .cl-contract span{min-width:0;overflow-wrap:anywhere}
+  .cl-ver{
+    display:inline-flex;align-items:center;gap:5px;max-width:100%;
+    font-size:12px;font-weight:800;color:#6B5200;background:#FFF8E1;
+    border:1px solid var(--amber-line);border-radius:8px;padding:3px 8px;line-height:1.45;
+  }
+  .cl-ver span{min-width:0;overflow-wrap:anywhere}
+  .cl-ver b{color:#8A5200}
 
   /* 일반 보장분석지에 안 나오는 상담 핵심 포인트 */
   .cpts{display:flex;flex-direction:column;gap:10px}
@@ -399,6 +433,17 @@
   .notes{margin-top:14px}
   .notes .sub-h{margin-top:6px}
   .notes ul{margin:0;padding-left:18px;font-size:13.5px;font-weight:600;color:var(--body);line-height:1.7}
+  .rsch-list{display:flex;flex-direction:column;gap:8px}
+  .rsch{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#FAFCFF}
+  .rsch.ok{border-left:4px solid var(--green);background:#F4FCF8}
+  .rsch.need{border-left:4px solid #E2A93B}
+  .rsch-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13px}
+  .rsch-top b{color:var(--navy);font-weight:800;min-width:0;overflow-wrap:anywhere}
+  .rsch-meta{margin-top:4px;font-size:11.5px;font-weight:700;color:var(--muted)}
+  .rsch-line{margin-top:3px;font-size:12.5px;font-weight:600;color:var(--body);line-height:1.55;overflow-wrap:anywhere}
+  .rsch-line.note{color:var(--muted)}
+  .rsch-line a{color:var(--sky);font-weight:800;text-decoration:none}
+  .rsch-line a:hover{text-decoration:underline}
   .empty-box{background:#F8FAFE;border:1px dashed #C8D4E6;border-radius:14px;padding:16px;text-align:center;font-size:13.5px;font-weight:700;color:var(--muted)}
   .raw-text{
     margin:0;background:#F8FAFE;border:1px solid var(--line);border-radius:14px;padding:14px;
@@ -429,6 +474,10 @@
     .cl-top .badge{align-self:flex-start}
     .cl-stats{font-size:12.5px;padding:8px 11px}
     .cl-pill{font-size:12.5px;padding:6px 11px}
+    .cl-amt{font-size:13px;padding:2px 7px}
+    .cl-sel{width:100%;font-size:12.5px}
+    .disc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .disc-link span{display:none}
     .cpt{padding:11px 12px}
   }
   @media (max-width:380px){
@@ -538,7 +587,7 @@
         <div class="opt toggle-opt">
           <div>
             <div class="flabel" style="margin-bottom:0">Google 검색 연동</div>
-            <div class="hint tight">켜면 판매시기별 공식 약관·공시를 검색해 가입 특약 전체를 확인합니다. (기본 ON)</div>
+            <div class="hint tight">켜면 <b>가입 시점·상품 버전별 공시실 약관</b>을 Google 검색(필요 시 공식 페이지 직접 열람)으로 찾아 가입 특약 전체를 확인합니다. (기본 ON — 약관 확인에 필요)</div>
           </div>
           <button id="groundToggle" class="switch" type="button" role="switch" aria-checked="true" aria-label="Google 검색 연동"><span></span></button>
         </div>
@@ -556,7 +605,8 @@
       </div>
     </div>
 
-    <p class="hint" style="margin:12px 0 0">PDF에 보이는 <b>가입 특약 전체</b>를 공식 약관과 대조하고, <b>일반 보장분석지에 안 나오는 상담 핵심 포인트</b>까지 정리합니다.</p>
+    <p class="hint" style="margin:12px 0 0">PDF에 보이는 <b>가입 특약 전체</b>를 <b>각 계약의 가입 시점·상품 버전(예: Hi2301 = 2023년 1월 판매본) 약관</b>과 대조하고, <b>일반 보장분석지에 안 나오는 상담 핵심 포인트</b>까지 정리합니다.</p>
+    <p class="hint"><b>가입 시점 약관 원칙</b> — 상품명의 버전코드(Hx2301·(2301)·2101 등 YYMM)와 가입일을 읽어 그 시점에 판매된 버전의 약관을 보험사 공시실·협회 공시실에서 찾아 대조합니다. 지금 판매 중인 최신 버전 약관으로 대신 판정하지 않으며, 그 시점 약관을 확인하지 못한 특약은 <b>⚠️ 증권 확인 필요</b>로 남깁니다.</p>
 
     <div class="drop" id="drop" role="button" tabindex="0" aria-label="PDF 파일 선택 또는 끌어다 놓기">
       <input id="fileInput" type="file" accept="application/pdf,.pdf" hidden>
@@ -587,6 +637,12 @@
       </ol>
       <div class="progress-note"><span id="progressNote">대기 중</span><span class="elapsed" id="elapsed"></span></div>
     </div>
+
+    <details class="disc-box" id="discBox">
+      <summary>🏢 보험사 공시실 바로가기 — 가입 시점 약관 원문 찾기</summary>
+      <p class="disc-note">각 보험사 공식 상품공시실(판매상품·판매중지상품)로 바로 갑니다. 계약 카드의 <b>공시실에서 약관 찾기</b> 버튼은 그 계약의 보험사로 연결되며, 공시실에서 <b>상품명과 가입일(판매기간)</b>을 대조해 그 시점 약관을 고르세요.</p>
+      <div class="disc-grid" id="discGrid"></div>
+    </details>
 
     <p class="hint">개인정보는 브라우저에서 Google Gemini API로 직접 전송됩니다. 타인 공유 시 주의하세요.</p>
   </section>
@@ -690,6 +746,58 @@
   const P3_BY_ID = {};
   P3_ALL.forEach(function(r){ P3_BY_ID[r.id] = r; });
 
+  /* ══════════════ 보험사 공시실 바로가기 (공식 상품공시실 URL) ══════════════ */
+  const DISCLOSURE_ROOMS = [
+    { name:'현대해상', alias:['현대해상'], url:'https://www.hi.co.kr/serviceAction.do?menuId=100932' },
+    { name:'삼성화재', alias:['삼성화재'], url:'https://www.samsungfire.com/page/VH.REIF0011.do?main_area=PC_M1_7' },
+    { name:'DB손해보험', alias:['DB손해보험','DB손보','동부화재'], url:'https://www.idbins.com/FWMAIV1534.do' },
+    { name:'KB손해보험', alias:['KB손해보험','KB손보'], url:'https://www.kbinsure.co.kr/CG802030001.ec' },
+    { name:'메리츠화재', alias:['메리츠화재','메리츠'], url:'https://www.meritzfire.com/disclosure/product-announcement/product-list.do' },
+    { name:'한화손해보험', alias:['한화손해보험','한화손보'], url:'https://www.hwgeneralins.com/notice/ir/product-ing01.do' },
+    { name:'흥국화재', alias:['흥국화재'], url:'https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do' },
+    { name:'롯데손해보험', alias:['롯데손해보험','롯데손보'], url:'https://www.lotteins.co.kr/web/C/D/H/cdh190.jsp' },
+    { name:'하나손해보험', alias:['하나손해보험','하나손보'], url:'https://www.hanainsure.co.kr/w/disclosure/product/saleProduct' },
+    { name:'캐롯손해보험', alias:['캐롯손해보험','캐롯'], url:'https://www.carrotins.com/desktop/disclosure/sale/' },
+    { name:'MG손해보험', alias:['MG손해보험','MG손보'], url:'https://www.mggeneralins.com/PB031210DM.scp?menuId=MN0803006' },
+    { name:'삼성생명', alias:['삼성생명'], url:'https://www.samsunglife.com/individual/products/disclosure/sales/PDO-PRPRI010110M' },
+    { name:'한화생명', alias:['한화생명'], url:'https://www.hanwhalife.com/main/disclosure/goods/disclosurenotice/DF_GDDN000_P10000.do?MENU_ID1=DF_GDGL000' },
+    { name:'교보생명', alias:['교보생명'], url:'https://www.kyobo.com/dgt/web/product-official/all-product/search' },
+    { name:'신한라이프', alias:['신한라이프','신한생명'], url:'https://www.shinhanlife.co.kr/hp/cdhi0030.do' },
+    { name:'DB생명', alias:['DB생명','동부생명'], url:'https://www.idblife.com/notice/product/sale' },
+    { name:'KB라이프생명', alias:['KB라이프','KB생명'], url:'https://www.kblife.co.kr/customer-common/productList.do' },
+    { name:'IM라이프생명', alias:['IM라이프','iM라이프','DGB생명'], url:'https://www.imlifeins.co.kr/BA/BA_A020.do' },
+    { name:'흥국생명', alias:['흥국생명'], url:'https://www.heungkuklife.co.kr/front/public/saleProduct.do?searchFlgSale=Y' },
+    { name:'농협생명', alias:['농협생명','NH농협생명'], url:'https://www.nhlife.co.kr/ho/on/HOON0004M00.nhl' },
+    { name:'라이나생명', alias:['라이나생명','라이나'], url:'https://www.lina.co.kr/disclosure/product-public-announcement/product-on-sales?key=0' },
+    { name:'미래에셋생명', alias:['미래에셋생명','미래에셋'], url:'https://life.miraeasset.com/micro/disclosure/product/PC-HO-080301-000000.do' },
+    { name:'동양생명', alias:['동양생명'], url:'https://www.myangel.co.kr/paging/WE_AC_WEPAAP020100L' },
+    { name:'ABL생명', alias:['ABL생명'], url:'https://www.abllife.co.kr/st/pban/prdtPban/whlPrdt/whlPrdt1/whlPrdt11?page=index' },
+    { name:'메트라이프생명', alias:['메트라이프'], url:'https://brand.metlife.co.kr/pn/mcvrgProd/retrieveMcvrgProdMain.do' },
+    { name:'처브라이프', alias:['처브라이프','처브'], url:'https://www.chubblife.co.kr/front/official/sale/listSale.do' },
+    { name:'하나생명', alias:['하나생명'], url:'https://hanalife.co.kr/anm/product/allProduct.do?status=on' },
+    { name:'KDB생명', alias:['KDB생명'], url:'https://www.kdblife.co.kr/ajax.do?scrId=HDLMA002M02P' },
+    { name:'AIA생명', alias:['AIA생명','AIA'], url:'https://www.aia.co.kr/ko/disclosure/our-products/disclosing-process.html' },
+    { name:'푸본현대생명', alias:['푸본현대'], url:'https://www.fubonhyundai.com/#CUSI150102010101' }
+  ];
+  function findDisclosureRoom(insurer){
+    var q = str(insurer).replace(/\s+/g, '');
+    if (!q) return null;
+    var best = null, bestLen = 0;
+    DISCLOSURE_ROOMS.forEach(function(r){
+      r.alias.forEach(function(a){
+        if (a && q.indexOf(a) >= 0 && a.length > bestLen){ best = r; bestLen = a.length; }
+      });
+    });
+    return best;
+  }
+  function initDisclosureBox(){
+    var g = $('discGrid');
+    if (!g) return;
+    g.innerHTML = DISCLOSURE_ROOMS.map(function(r){
+      return '<a class="disc-link" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.name) + '<span>' + esc(domainOf(r.url)) + '</span></a>';
+    }).join('');
+  }
+
   /* ══════════════ 작은 도구들 ══════════════ */
   const $ = function(id){ return document.getElementById(id); };
   const ESC_MAP = { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' };
@@ -721,6 +829,26 @@
     return rounded.toLocaleString('ko-KR') + '만원';
   }
   function amtOf(v){ var n = Number(v); return (isFinite(n) && n > 0) ? n : null; }
+  function clip(s, n){ s = str(s); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+
+  /* ══════════════ 표기 정리 (9999세 → 종신, 0년 → 갱신형(전기납)) ══════════════ */
+  function isRenewalContract(c){
+    c = c || {};
+    return /갱신/.test(c.renewal || '') || /갱신형|실손/.test(c.product || '') || /갱신형|실손/.test(c.note || '');
+  }
+  function normMaturity(v){
+    var s = str(v);
+    if (!s) return '';
+    if (/9999/.test(s)) return '종신';
+    return s;
+  }
+  function normPayPeriod(v, c){
+    var s = str(v);
+    var flat = s.replace(/\s+/g, '');
+    if (!flat) return isRenewalContract(c) ? '갱신형(전기납)' : '';
+    if (/^(0년(납)?|0|없음|-)$/.test(flat)) return isRenewalContract(c) ? '갱신형(전기납)' : '전기납';
+    return s;
+  }
 
   /* ══════════════ localStorage (브라우저에만 저장) ══════════════ */
   const LS_KEY = 'bohum_gemini_api_key_v1';
@@ -897,49 +1025,84 @@
     }).join('\n');
 
     var lines = [
-      '당신은 대한민국 보험설계사를 돕는 보장분석 전문가입니다. 첨부한 보장분석 PDF(증권·보장내역서)의 모든 페이지를 읽고, 아래 형식의 JSON 객체 하나만 ```json 코드블록에 담아 출력하세요. 코드블록 밖에는 아무 설명도 쓰지 마세요.',
+      '당신은 대한민국 보험설계사를 돕는 보장분석 전문가입니다. 첨부한 보장분석 PDF(보험사 공시 기준 보장분석서, KB·신정원 양식 등)의 모든 페이지를 읽고, 아래 형식의 JSON 객체 하나만 ```json 코드블록에 담아 출력하세요. 코드블록 밖에는 아무 설명도 쓰지 마세요.',
+      '',
+      '[먼저 PDF 구조를 파악하세요 — KB·신정원 보장분석 PDF의 전형적 구성]',
+      '- 2쪽: 전체 계약리스트 — 유지 중인 계약 N건, 월 보험료 합계. 계약별 보험사·상품명·가입일·납입기간·만기·월 보험료.',
+      '- 3~4쪽: 상품별 가입현황 — 계약별 × 표준 담보 매트릭스. 각 담보의 첫 숫자 열은 전체 합계, 뒤에는 계약별 금액.',
+      '- 5~11쪽: 상품별 가입담보상세 — 계약별 "가입담보상세" 표. 번호(1,2,3…), 구분(정액/실손), 담보명, 지급사유, 가입금액의 각 행.',
+      '- 12쪽: 실효/해지계약현황 — 이미 해지된 계약 목록과 월 보험료 합계. (이번 분석에서 완전히 제외)',
+      '- 13쪽: 전체 담보 진단 현황 — 표준 담보별 권장금액 / 가입금액 / 차이 / 판정(충분·부족·미가입).',
+      'PDF마다 쪽 구성이나 표 제목은 다를 수 있으니 제목을 보고 같은 섹션을 찾으세요.',
       '',
       '[작성 규칙]',
-      '1. PDF에 실제로 적힌 내용만 사용하세요. 추측으로 금액을 만들지 말고, 확인할 수 없는 값은 null로 두세요.',
-      '2. contracts: 계약(증권)별 배열. 필드: insurer(보험회사), product(상품명), policyNo(증권번호, 없으면 ""), startDate(가입일, YYYY-MM-DD), payPeriod(납입기간·납입완료 여부), maturity(만기일 또는 만기나이), premium(월 보험료, 원 단위 숫자), renewal(갱신형 여부 — PDF에 적힌 표현 그대로, 예: "갱신형"/"비갱신형"/"일부 갱신형"), type(보장성/저축성 등), note(기타 메모).',
-      '3. totalMonthlyPremium: contracts의 premium 합계(원 단위 숫자). 확인 불가하면 null.',
-      '4. coverages: 아래 44개 표준 담보 키마다 "만원" 단위 숫자 하나. 3,000만원 → 3000, 1억원 → 10000, 1일당 3만원 → 3. 유지 중인 담보만(해지·소멸 제외), 같은 담보가 여러 계약에 있으면 합산. 없거나 확인 불가하면 null. 44개 키:',
+      '1. PDF에 실제로 적힌 내용만 사용하세요. 추측으로 금액·날짜를 만들지 말고 확인할 수 없는 값은 null로 두세요.',
+      '2. contracts: "유지 중인 계약"만 계약(증권)별 배열로. "실효/해지계약현황"의 해지 계약은 절대 넣지 마세요. 필드: insurer(보험회사), product(상품명 — 상품명 안의 버전코드까지 그대로), version(상품명에서 읽은 판매시점 버전. 예: "Hi2301 → 2023년 1월 판매본", "(2301)·2101 처럼 YYMM 4자리 코드를 해석. 확실치 않으면 빈 문자열), policyNo(증권번호, PDF에 없으면 ""), startDate(가입일 YYYY-MM-DD), payPeriod(납입기간: "20년납"처럼. 납입기간이 "0년"이거나 비어 있는 갱신형·실손 계약은 "갱신형(전기납)"), maturity("57세", "100세", "42세(2028-01-03)"처럼. "9999세 만기"·"9999-12-31" 같은 표기는 반드시 "종신"으로), premium(월 보험료 원 단위 숫자. "보험료미제공"이면 null), renewal("갱신형"/"비갱신형"/"일부 갱신형" — 상품명에 "(갱신형)"이 있거나 실손처럼 매년 갱신 구조면 "갱신형", 상품명에 세만기형·종신처럼 만기까지 보험료가 유지되는 구조면 "비갱신형"), type(보장성/저축성(연금·종신 등)), note(기타 메모: 예 "실손 보험료 미제공 = 4세대 실손").',
+      '3. totalMonthlyPremium: 유지 중인 계약(contracts)의 월 보험료 합계(원 단위 숫자). 해지 계약은 제외하고, "보험료미제공" 계약은 0으로 보고 합산하세요. 확인 불가하면 null.',
+      '4. coverages (★가장 중요 — 중복 합산 금지★): 아래 44개 표준 담보 키마다 "만원" 단위 숫자 하나. 3,000만원 → 3000, 1억원 → 10000, 2억 1,000만 → 21000, 1일당 3만원 → 3. 없거나 미가입(0·"-")이면 null.',
+      '   [중복 합산 금지 규칙] 이 PDF는 같은 담보 금액을 세 곳에 겹쳐 보여줍니다: ① 상품별 가입현황(계약별 매트릭스와 합계 열) ② 상품별 가입담보상세(계약별 개별 담보 행) ③ 전체 담보 진단 현황(표준 담보별 가입금액 열). 세 곳은 같은 보장을 다르게 보여준 화면일 뿐이므로 절대 서로 더하지 마세요. (이전 실수: 진단 현황의 7,300만을 매트릭스·상세표 값과 또 더해 두 배로 부풀림.)',
+      '   [올바른 계산] ① "전체 담보 진단 현황" 표가 있으면 각 담보의 "가입금액" 열 값을 그대로 44개 키에 옮기세요(이미 전체 계약 합산값). ② "상품별 가입현황"의 합계(첫 숫자) 열과 일치하는지 교차 확인만 하세요. 두 값이 다르면 "전체 담보 진단 현황" 값을 쓰세요. ③ 그 표가 없는 PDF일 때만 "상품별 가입현황" 합계 열 → 그것도 없으면 "상품별 가입담보상세"의 행을 한 번씩만 더하세요.',
+      '   [44개 키 ↔ PDF 표준 담보명 대응표] PDF의 진단 현황에 쓰인 이름 그대로 찾으세요:',
+      '   death_acc←상해사망 / death_gen←질병사망 / dis_acc←상해80%미만후유장해 / dis_ill←질병80%미만후유장해 / ltc←장기요양간병비 / caregiver←간병인·간호간병 상해일당·질병일당(둘 중 큰 값) / cancer_gen←일반암 / cancer_minor←유사암 / cancer_high←고액암 / cancer_target←고액(표적)항암치료비 / brain_vasc←뇌혈관질환 / stroke←뇌졸중 / hemorr←뇌출혈 / ihd←허혈성심장질환 / ami←급성심근경색증 / silson_pay←실손 급여(상해입원의료비·질병입원의료비 중 같은 값 또는 큰 쪽 한도) / silson_non←3대비급여실손(비급여 한도) / surg_acc←상해수술비 / surg_dis←질병수술비 / cancer_surg←암수술비 / brain_surg←뇌혈관질환수술비 / heart_surg←허혈성심장질환수술비 / hosp_acc←상해입원일당 / hosp_dis←질병입원일당 / fine←벌금(대인/스쿨존/대물) / traffic←교통사고처리지원금 / lawyer←변호사선임비용 / jabusang←자동차사고부상 / fracture←골절진단비 / liability←가족/일상/자녀배상',
+      '   [진단 현황 표에 없는 키] 암주요치료비(급여)·암주요치료비(비급여)·항암약물치료비·항암방사선치료비·심장특정질환·1~5종 수술비·화상진단비·간병인사용일당은 진단 현황 표에 따로 이름이 없을 수 있습니다. 이 경우에만 "상품별 가입담보상세"에서 그 키에 이름이 정확히 대응하는 담보가 있을 때만 채우고, 불확실하면 억지로 넣지 말고 null 또는 coverageExtra로 두세요.',
+      '   - "질병수술Ⅱ(1-5종)(5종)담보" 같은 종수술 담보는 질병수술비(surg_dis)에 넣지 마세요. 질병수술비·상해수술비는 진단 현황의 질병수술비·상해수술비 금액을 그대로 씁니다.',
+      '   - 진단 현황 표에 이름이 있는 담보(예: 암수술비, 일반암, 유사암, 고액(표적)항암치료비, 상해사망, 질병사망, 상해80%미만후유장해, 뇌혈관질환, 뇌졸중, 허혈성심장질환, 급성심근경색증, 상해수술비, 질병수술비, 상해입원일당, 질병입원일당, 골절진단비, 벌금, 교통사고처리지원금, 변호사선임비용, 자동차사고부상, 가족/일상/자녀배상, 3대비급여실손 등)은 예외 없이 그 "가입금액"을 해당 키 하나에만 그대로 옮기세요. 다른 키에 옮겨 적거나 빠트리지 마세요.',
+      '   - 이름이 "항암방사선약물치료비"처럼 여러 치료가 섞인 담보는 cancer_drug 또는 cancer_radio 중 하나에만 넣고 둘 다에 넣지 마세요. 어느 키인지 불확실하면 억지로 넣지 말고 coverageExtra에 넣으세요.',
+      '   - 같은 행을 두 키에 중복 기재하지 마세요(예: "혈전용해치료비(급성심근경색증,I21)" → heart_thrombo, "혈전용해치료비(뇌경색증,I63)" → brain_thrombo 로 구분하고, 둘을 합치거나 양쪽에 넣지 말 것).',
+      '   [해지 제외] 실효/해지계약현황 표의 계약·담보·보험료는 coverages·contracts·totalMonthlyPremium 어디에도 넣지 마세요.',
+      '   - 44개 키에 없는 담보(예: 화재벌금, 보철치료비, 경증치매진단, 중대골절진단, 다빈치로봇암수술, 특정질환진단 등)는 coverageExtra 배열에 {"name":"담보명","amount":"금액(예: 100만원)","note":"메모"}로 최대 20개까지 넣으세요.',
+      '   - 44개 키 전체 목록(키=담보명):',
       covList,
-      '   - 44개 키에 없는 담보는 coverageExtra 배열에 {"name":"담보명","amount":"금액(예: 100만원)","note":"메모"}로 넣으세요.',
-      '5. clauses: PDF에 보이는 가입 특약·담보를 누락 없이 전부 배열로 넣으세요. 이름이 잘리거나 축약된 표기(끝이 "…", "(", "·", "외" 등으로 끊긴 것)와 그렇지 않은 일반 가입 특약을 모두 포함하고, 잘렸으면 isTruncated=true로 두고 fullName을 복원하세요. 항목당 payout·exclusions는 1~2문장으로 간결하게 쓰세요. 없으면 []. 각 항목 필드:',
-      '   - raw: PDF에 보이는 원본 표기 그대로',
-      '   - fullName: 정식 특약명 (잘린 경우 복원, 안 잘린 경우 원명 또는 공식명)',
-      '   - contractLabel: 소속 보험사·상품명 (있으면, 예: "하늘생명 · 무배당 하늘 암보험 Plus")',
-      '   - isTruncated: true 또는 false (잘리거나 축약돼 이름을 복원한 특약이면 true, 일반 가입 특약이면 false)',
-      '   - payout: 핵심 지급 조건 (쉬운 한국어 1~2문장, 간결하게)',
-      '   - exclusions: 면책·감액·주의점 (90일 면책, 감액기간, 유사암 제외, 비수술적 처치 제외, 중대한 조건·선지급 차감, 구실손 동반 소멸 위험, 자기부담률, 갱신 시 보험료 인상 등 해당 특약에 실제로 있는 내용만 1~2문장)',
-      '   - confidence: "verified" 또는 "check_policy"',
-      '   - confidenceReason: 판정 이유. check_policy면 증권에서 무엇을 확인해야 하는지 구체적으로',
-      '   - sourceTitle: 근거 문서명, sourceUrl: 근거 URL',
-      '   Google 검색으로 보험사 공식 약관·공시·상품 판매 약관을 확인해 특약명과 지급조건이 일치할 때만 "verified"로 표시하세요. 가입 시기·선택 특약·버전 차이로 확정할 수 없으면 반드시 "check_policy"로 두세요.',
-      '6. consultingPoints: 일반 보장분석지에는 안 나오지만 고객 상담 때 반드시 짚어야 할 핵심 포인트 배열. 위 clauses·계약 내용에서 실제로 확인되는 것만 쓰고, 없으면 []. 각 항목 필드:',
-      '   - severity: "high" | "medium" | "info"',
-      '   - tag: 짧은 분류 태그 (예: "해지 주의", "지급 함정", "면책·제외", "청구 체크", "갱신·보험료", "중복·공백")',
-      '   - title: 한 줄 핵심 제목',
-      '   - detail: 고객에게 바로 설명할 수 있는 구체적 내용 (계약·특약 근거 포함)',
-      '7. sources: 검색·확인에 사용한 실제 URL 목록 [{"title","url"}]. 없으면 [].',
-      '8. notes: PDF에서 애매하거나 추가 확인이 필요한 점 배열.',
-      '9. summary: 전체 한 줄 요약(계약 건수·월 보험료 합계·가입 담보 수·가입 특약 N건(잘림 복원 M건)·약관 확인/증권 확인 필요 건수 포함).',
+      '5. clauses (★가입 특약 전체 — 계약명으로 묶지 마세요★): "상품별 가입담보상세" 표의 각 행(번호 1, 2, 3 …)이 clauses 1건입니다. 상품명(계약명)이나 계약 건수(예: 6건)를 clauses에 넣지 마세요. 표의 전체 행 수(계약별 번호 최댓값의 합)와 clauses 길이가 같아야 합니다. 이름과 금액이 똑같은 행이 두 번 나와도(실손 입원·통원 등) 합치지 말고 행 번호대로 각각 넣으세요. 출력 전에 행 수를 세어 빠진 행이 없는지 확인하세요. 없으면 []. 항목당 payout·exclusions는 각각 짧은 1문장(40~70자)으로 쓰세요. 각 항목 필드:',
+      '   - raw: PDF 상세표의 담보명 표기 그대로 (예: "자동차사고부상Ⅱ(운전자)(5-14급)담보")',
+      '   - fullName: 정식 특약명. PDF에서 이름이 잘려(끝이 "…", ")", "(" 등으로 끊겨) 복원한 경우만 다르게 쓰고, 안 잘렸으면 raw와 같은 이름',
+      '   - amount: 그 행의 가입금액 표기 그대로 (예: "5,000만", "3만", "1억", "4,000만")',
+      '   - contractLabel: 소속 계약. contracts 배열의 insurer + " · " + product 와 정확히 같은 문자열로, 같은 계약의 모든 행에 똑같이 쓰세요 (예: "현대해상 · 무배당퍼펙트플러스종합보험(세만기형)(Hi2301)2종(납입면제형)")',
+      '   - isTruncated: 이름이 잘려 복원했으면 true, 일반 가입 담보면 false',
+      '   - payout: 핵심 지급 사유 1문장. 담보명과 상세표의 지급사유 열을 근거로 "무엇을 하면 얼마를 지급하는지"만 (예: "질병으로 1~5종 수술분류표의 5종 수술을 받으면 500만원 지급.")',
+      '   - exclusions: 실제 면책·감액·제외·조건 1문장. 담보명에 들어 있는 제외 문구를 우선 그대로 살리세요(예: "백내장 및 대장용종 제외", "특정암 제외", "6주 미만 진단 조건", "연간 1회한", "급여 한정"). 이름에 없으면 그 담보의 대표 면책 1개만(예: "가입 후 90일 이내 질병 면책", "4세대 실손 비급여 자기부담 30%·비급여 사용 할증"). 지급조건을 반복하지 마세요.',
+      '   - confidence: "verified" 또는 "check_policy". verified는 Google 검색(필요 시 공식 페이지 열람)으로 "그 계약의 가입 시점에 판매된 그 상품 버전"의 공식 약관·상품공시에서 이 담보의 지급조건을 실제로 확인했을 때만. 확인하지 못했으면 반드시 "check_policy". 확인 못 한 것을 verified로 올리면 안 됩니다.',
+      '   - policyVersion: 이 담보 판정의 기준이 된 약관 버전 한 줄 (예: "현대해상 Hi2301 · 2023년 1월 판매본", "DB생명 2301 · 2023년 1월 판매본"). 확인 못 했으면 "가입 2023-01-03 · 현대해상 Hi2301 약관 미확인"처럼.',
+      '   - confidenceReason: verified면 "어느 약관(문서명·버전·판매시점)에서 확인했는지" 한 줄. check_policy면 "어떤 시점·버전의 어느 약관 원문을 증권으로 확인해야 하는지" 구체적으로(예: "2023-01 판매본 현대해상 Hi2301 약관 원문 확인 필요").',
+      '   - sourceTitle: 근거 문서명(예: "현대해상 상품공시실 Hi2301 약관"), sourceUrl: 실제로 연 URL. 없으면 빈 문자열.',
+      '',
+      '6. ★가입 시점 약관(판매시점 버전) 조회 — 반드시 지킬 것★',
+      '   - 모든 계약의 startDate(가입일)와 상품명의 버전코드를 먼저 뽑으세요. 버전코드는 숫자 4자리 YYMM 형식입니다: Hi2301 → 2023년 1월 판매본, (2301) → 2023년 1월 판매본, 2101 → 2021년 1~3월 판매본, 1904 → 2019년 4월 판매본. 가입일과 코드 연도가 맞는지 확인하고 contracts[].version에 적으세요.',
+      '   - 그다음 Google 검색으로 "그 가입 시점에 판매되던 버전"의 공식 약관을 찾으세요. 검색어 예시(그대로 써도 됩니다):',
+      '       "{보험사} {상품명} {버전코드} 약관" / "{보험사} {상품명} {가입연월} 약관 PDF" / "{보험사} 공시실 {상품명} {버전코드}" / "{보험사} 공시실 {상품명} {가입연도} 약관" / "{보험사} 판매중지상품 {상품명} 약관" / "{보험사} 상품공시실 {상품명} {판매시점} 판매약관" / "생명보험협회 공시실 {보험사} {상품명}" / "손해보험협회 공시실 {보험사} {상품명}".',
+      '   - 검색 결과에서 보험사 공식 공시실·약관 PDF 페이지의 URL을 찾으면 url_context(페이지 열람)로 그 페이지를 직접 열어 내용을 확인하세요. 열람에 성공해 그 안에서 이 담보의 지급조건을 실제로 확인했을 때만 verified입니다. 열람하지 못했거나 열어도 해당 내용이 없으면 check_policy로 두세요.',
+      '   - 약관은 보험사 공식 공시실(상품공시실·판매중지상품·과거상품 아카이브)이나 생명보험협회·손해보험협회 공시실에 있습니다. "공시실에 다 있다"는 전제로, 블로그·뉴스·비교사이트 요약에서 멈추지 말고 공식 공시실 페이지까지 검색하고(검색 결과에 공식 페이지가 보이면 열람해서 확인), 판매중지·과거상품·구버전 목록도 찾아보세요.',
+      '   - 지금 판매 중인 최신 버전 약관이나 다른 연도의 버전을 가입 시점 약관 대신 쓰지 마세요. 검색 결과가 최신 버전뿐이면 "그 가입 시점 버전은 확인 못 함"으로 보고 check_policy로 두세요.',
+      '   - 검색은 상품(계약) 단위로 1~2회씩, 총 6~12회 안에서 하세요. 특약마다 검색하지 말고, 한 상품의 약관·공시 문서를 찾으면 그 안에서 여러 담보를 함께 확인한 뒤 담보별 sourceUrl·policyVersion을 채우세요.',
+      '   - 끝까지 찾아도 그 시점 버전의 공식 약관을 확인할 수 없을 때만 check_policy로 두고, confidenceReason에 "어느 시점·버전의 어느 약관이 필요한지"를 적으세요.',
+      '   - 이 응답을 쓰는 동안 검색 도구를 실제로 호출하지 않았거나 검색 결과를 보지 못했다면, 확인하지 못한 것이므로 모든 담보를 check_policy로 두세요(verified로 올리지 마세요). 약관 검색은 이어지는 별도 단계에서도 다시 수행됩니다.',
+      '',
+      '7. consultingPoints: 일반 보장분석지에는 안 나오지만 고객 상담 때 반드시 짚어야 할 핵심 포인트를 5~10개. 반드시 이 PDF의 실제 특약명·금액·날짜·버전을 인용한 구체적 내용만 쓰고, "뇌/심장 보장이 부족합니다" 같은 뻔한 문장·일반론은 쓰지 마세요. 다음 중 이 PDF에서 실제로 확인되는 것을 골라 쓰세요:',
+      '   - 특약명 속에 숨은 제외 조건 (예: 질병수술(백내장및대장용종제외), 다빈치로봇암(특정암제외), 6주미만 진단, 연간 1회한)',
+      '   - 실손 세대·갱신 함정 (가입일 2023년 = 4세대 실손 여부, 급여 20%/비급여 30% 자기부담률, 비급여 사용 할증, 갱신 주기·재가입, 보험료 미제공 계약)',
+      '   - 납입·자산 구조 (7년납 단기납 종신, 변액연금의 사업비·최저보증·해지환급률, 납입면제 특약)',
+      '   - 실제 공백·중복 (예: 뇌출혈 0인데 뇌혈관 1,000만, 뇌/심장 수술비 0, 치매·간병·질병후유장해 0, 암주요치료비 0, I21·I63 혈전용해치료비가 각각 있는데 허혈성심장질환·뇌졸중 진단비와 어떻게 겹치는지)',
+      '   - 실효/해지계약현황이 있으면 "과거 해지 계약 N건·월 O원" 사실과 그로 인한 공백',
+      '   - 가입 시점 약관 버전을 확인하지 못한 경우, 상담 전에 공시실에서 확인해야 할 버전',
+      '   각 항목 필드: severity("high"|"medium"|"info"), tag(예: "해지 주의","지급 함정","면책·제외","청구 체크","갱신·보험료","중복·공백","약관 버전"), title(한 줄 핵심 제목), detail(2~3문장, 계약·특약명·금액·날짜 근거 포함).',
+      '8. sources: Google 검색에서 실제로 확인한 공식 페이지 URL만 [{"title":"문서명(버전·판매시점 포함)","url":"https://..."}]. 지어낸 URL·검색에 없던 URL은 절대 넣지 마세요. 없으면 [].',
+      '9. notes: PDF에서 애매하거나 추가 확인이 필요한 점 배열(예: 가입 시점 약관 확인 필요 상품 목록).',
+      '10. summary: 한 줄 요약 — 유지 계약 N건 · 월 보험료 합계 · 가입 특약 N건(잘림 복원 M건) · 약관 확인 X건/증권 확인 필요 Y건 · 해지 계약 Z건(있으면).',
       '',
       '[출력 JSON 스키마]',
       '{',
       '  "summary": "",',
-      '  "contracts": [{"insurer":"","product":"","policyNo":"","startDate":"","payPeriod":"","maturity":"","premium":0,"renewal":"","type":"","note":""}],',
+      '  "contracts": [{"insurer":"","product":"","version":"","policyNo":"","startDate":"","payPeriod":"","maturity":"","premium":0,"renewal":"","type":"","note":""}],',
       '  "totalMonthlyPremium": 0,',
       '  "coverages": {"silson_pay": null, "silson_non": null, "... 44개 키": null},',
       '  "coverageExtra": [{"name":"","amount":"","note":""}],',
-      '  "clauses": [{"raw":"","fullName":"","contractLabel":"","isTruncated":false,"payout":"","exclusions":"","confidence":"verified|check_policy","confidenceReason":"","sourceTitle":"","sourceUrl":""}],',
+      '  "clauses": [{"raw":"","fullName":"","amount":"","contractLabel":"","isTruncated":false,"payout":"","exclusions":"","confidence":"verified|check_policy","policyVersion":"","confidenceReason":"","sourceTitle":"","sourceUrl":""}],',
       '  "consultingPoints": [{"severity":"high|medium|info","tag":"","title":"","detail":""}],',
-      '  "sources": [{"title":"","url":""}],',
+      '  "sources": [{"title":"","url":"https://..."}],',
       '  "notes": []',
       '}',
       '',
-      '모든 가입 특약을 clauses에 빠짐없이 담되 항목당 payout/exclusions는 1~2문장으로 간결히 쓰세요. 숫자는 쉼표·단위 없이 숫자로만 적으세요. JSON 키 이름은 반드시 위 스키마 그대로 사용하세요.'
+      '숫자는 쉼표·단위 없이 숫자로만(coverages·premium·totalMonthlyPremium). JSON 키 이름은 반드시 위 스키마 그대로 사용하세요. clauses는 상세표의 모든 행을 빠짐없이 담고, 항목당 payout·exclusions는 짧은 1문장으로 쓰세요.'
     ];
     return lines.join('\n');
   }
@@ -1011,7 +1174,10 @@
           maxOutputTokens: /^gemini-2\.0/.test(model) ? 8192 : 65536
         }
       };
-      if (groundingOn) payload.tools = [{ google_search: {} }];
+      if (groundingOn){
+        // 2.5 모델은 google_search(검색) + url_context(검색으로 찾은 공식 공시실·약관 페이지 직접 열람)를 함께 지원
+        payload.tools = /^gemini-2\.5/.test(model) ? [{ google_search: {} }, { url_context: {} }] : [{ google_search: {} }];
+      }
 
       var res;
       try{
@@ -1042,10 +1208,23 @@
       }
 
       setStep(3);
-      var meta = { demo:false, model:model, groundingOn:groundingOn, grounding:grounding };
+      var meta = { demo:false, model:model, groundingOn:groundingOn, grounding:grounding, research:null, researchSearched:false };
       var parsed = extractJson(text);
       if (parsed && looksLikeResult(parsed)){
-        renderResult(normalizeResult(parsed), meta);
+        var normalized = normalizeResult(parsed);
+        if (groundingOn && normalized.contracts.length){
+          // 2단계: 계약 목록으로 가입 시점 약관을 Google 검색(+공식 페이지 열람)으로 조사
+          try{
+            $('progressNote').textContent = '가입 시점 약관을 Google 검색으로 조사하는 중…';
+            var rsch = await researchPolicies(apiKey, model, normalized.contracts);
+            meta.research = rsch.items;
+            meta.researchSearched = rsch.searched;
+            meta.grounding = mergeGrounding(grounding, rsch.grounding);
+          }catch(e2){
+            meta.researchError = (e2 && e2.message) ? e2.message : String(e2);
+          }
+        }
+        renderResult(normalized, meta);
         if (cand.finishReason === 'MAX_TOKENS') showMsg('err', '응답이 일부 잘렸을 수 있습니다(MAX_TOKENS). 결과를 확인하고, 빠진 부분이 있으면 gemini-2.5-flash로 다시 분석해 보세요.');
       } else if (parsed){
         renderRawFallback(text, meta, '응답 JSON에 계약·담보·특약 항목이 없어 원문을 그대로 표시합니다.');
@@ -1139,9 +1318,10 @@
       var prem = c.premium != null ? c.premium : (c.monthlyPremium != null ? c.monthlyPremium : (c.monthly_premium != null ? c.monthly_premium : c.월보험료));
       var pn = toNum(prem);
       if (pn != null && typeof prem === 'string' && /만원/.test(prem)) pn = pn * 10000;
-      return {
+      var base = {
         insurer: str(c.insurer || c.company || c.보험회사 || c.보험사),
         product: str(c.product || c.productName || c.상품명),
+        version: str(c.version || c.versionCode || c.productVersion || c.버전),
         policyNo: str(c.policyNo || c.policy_no || c.증권번호),
         startDate: str(c.startDate || c.start_date || c.가입일),
         payPeriod: str(c.payPeriod || c.pay_period || c.납입기간),
@@ -1151,6 +1331,10 @@
         type: str(c.type || c.종류),
         note: str(c.note || c.메모)
       };
+      // 표기 정리: 9999세·9999-12-31 → 종신, 0년(갱신형·실손) → 갱신형(전기납)
+      base.maturity = normMaturity(base.maturity);
+      base.payPeriod = normPayPeriod(base.payPeriod, base);
+      return base;
     });
   }
   function normConf(v){
@@ -1171,11 +1355,13 @@
     return {
       raw: str(c.raw || c.원본 || c.원본표기),
       fullName: str(c.fullName || c.full_name || c.정식명 || c.name || c.특약명),
+      amount: str(c.amount || c.sum || c.sumInsured || c.가입금액 || c.금액),
       contractLabel: str(c.contractLabel || c.contract_label || c.contract || c.소속 || c.계약),
       isTruncated: forceTruncated ? true : toBool(c.isTruncated != null ? c.isTruncated : c.is_truncated),
       payout: str(c.payout || c.condition || c.지급조건),
       exclusions: str(c.exclusions || c.cautions || c.면책),
       confidence: normConf(c.confidence || c.status || c.신뢰도),
+      policyVersion: str(c.policyVersion || c.policy_version || c.약관버전),
       confidenceReason: str(c.confidenceReason || c.reason || c.판정이유),
       sourceTitle: str(c.sourceTitle || c.source_title || c.출처명),
       sourceUrl: str(c.sourceUrl || c.source_url || c.url || c.출처)
@@ -1227,19 +1413,24 @@
     if (Array.isArray(o.coverageExtra)){
       o.coverageExtra.forEach(function(x){
         if (!x) return;
-        if (typeof x === 'string'){ coverageExtra.push({ name:x, amount:'', note:'' }); return; }
-        coverageExtra.push({ name: str(x.name || x.담보명), amount: str(x.amount || x.금액), note: str(x.note || x.메모) });
+        if (typeof x === 'string'){ var s0 = str(x); if (s0) coverageExtra.push({ name:s0, amount:'', note:'' }); return; }
+        var nm = str(x.name || x.담보명);
+        var am = str(x.amount || x.금액);
+        if (!nm) return;
+        // 미가입(0원) 항목은 표시하지 않음
+        if (/^(0|0원|0만원|없음|미가입|-|—)$/.test(am.replace(/\s+/g, '')) || /미가입/.test(am)) return;
+        coverageExtra.push({ name: nm, amount: am, note: str(x.note || x.메모) });
       });
     }
     var clauses = [];
     var seenClause = {};
     if (Array.isArray(o.clauses)){
+      // 상세표에 이름·금액이 같은 행이 실제로 두 번 나오는 경우(실손 입원·통원 등)가 있으므로 임의로 중복 제거하지 않는다.
       o.clauses.forEach(function(c){
         if (!c || typeof c !== 'object') return;
         var nc = normalizeClause(c, false);
-        var key = nc.raw + '|' + nc.fullName;
-        if (seenClause[key]) return;
-        seenClause[key] = 1;
+        if (!nc.raw && !nc.fullName) return;
+        seenClause[nc.raw + '|' + nc.fullName] = 1;
         clauses.push(nc);
       });
     }
@@ -1254,12 +1445,29 @@
         clauses.push(nc);
       });
     }
+    // contractLabel을 contracts의 "보험사 · 상품명"과 같은 문자열로 맞춘다 (계약별 필터가 정확히 묶이도록)
+    if (contracts.length && clauses.length){
+      var canon = contracts.map(function(c){
+        return { product:c.product, label:[c.insurer, c.product].filter(Boolean).join(' · ') };
+      }).filter(function(x){ return x.label; });
+      clauses.forEach(function(cl){
+        var lab = cl.contractLabel;
+        if (!lab) return;
+        for (var i = 0; i < canon.length; i++){ if (canon[i].label === lab){ cl.contractLabel = canon[i].label; return; } }
+        var nlab = lab.replace(/\s+/g, '');
+        var hits = canon.filter(function(x){
+          var p = x.product.replace(/\s+/g, '');
+          return p && (nlab.indexOf(p) >= 0 || p.indexOf(nlab) >= 0);
+        });
+        if (hits.length === 1) cl.contractLabel = hits[0].label;
+      });
+    }
     var consultingPoints = normalizeConsulting(o.consultingPoints || o.consulting_points || o.상담포인트);
     var notes = [];
     if (Array.isArray(o.notes)) notes = o.notes.map(str).filter(Boolean);
     else if (o.notes) notes = [str(o.notes)];
     return {
-      summary: str(o.summary),
+      summary: fixSummaryCounts(str(o.summary), clauses),
       contracts: contracts,
       totalMonthlyPremium: monthly != null ? Math.round(monthly) : null,
       coverages: coverages,
@@ -1269,6 +1477,20 @@
       sources: normalizeSources(o.sources),
       notes: notes
     };
+  }
+  // 모델이 요약문에 적은 특약 건수·약관 확인 건수를 실제 배열 기준 숫자로 교체(모델이 엉뚱한 숫자를 쓰는 경우 방지)
+  function fixSummaryCounts(s, clauses){
+    s = str(s);
+    if (!s) return s;
+    clauses = clauses || [];
+    var trunc = 0, verified = 0;
+    clauses.forEach(function(c){ if (c.isTruncated) trunc++; if (c.confidence === 'verified') verified++; });
+    var check = clauses.length - verified;
+    s = s.replace(/가입\s*특약\s*\d+\s*건/g, '가입 특약 ' + clauses.length + '건');
+    s = s.replace(/잘림\s*복원\s*\d+\s*건/g, '잘림 복원 ' + trunc + '건');
+    s = s.replace(/약관\s*확인\s*\d+\s*건/g, '약관 확인 ' + verified + '건');
+    s = s.replace(/증권\s*확인\s*필요\s*\d+\s*건/g, '증권 확인 필요 ' + check + '건');
+    return s;
   }
 
   /* ══════════════ Google 검색 grounding 메타 ══════════════ */
@@ -1318,6 +1540,97 @@
     return out;
   }
 
+  /* ══════════════ 2단계: 가입 시점 약관 Google 검색 조사 ══════════════ */
+  function researchPrompt(contracts){
+    var list = contracts.map(function(c){
+      return { insurer: c.insurer, product: c.product, version: c.version || '', startDate: c.startDate || '' };
+    });
+    return [
+      '구글 검색을 사용해서 아래 보험 상품들의 "가입 시점에 팔던 버전" 공식 약관을 찾아줘. 각 상품마다 "{보험사} {상품명} {버전코드} 약관", "{보험사} 공시실 {상품명} 판매중지", "{보험사} {상품명} {가입연도} 약관 PDF" 같은 검색어로 검색하고, 공식 공시실(상품공시실·판매중지상품·과거상품) 페이지가 나오면 열어서 확인해. 블로그·뉴스·비교사이트 글만 있으면 확인된 게 아니야. 지금 파는 최신 버전 약관으로 대신하지 마.',
+      '공식 약관 문서를 실제로 찾아 내용을 확인했을 때만 verdict를 "verified"로 두고, 공식 홈페이지 첫 화면만 찾았거나 일반 안내페이지만 있으면 "check_policy"로 두고 note에 무엇을 확인해야 하는지 적어. officialUrl에는 검색 결과에서 본 실제 공식 페이지 URL을 적어(없으면 빈 문자열).',
+      '결과는 아래 JSON 하나만 ```json 코드블록으로 출력해.',
+      '{"policyResearch":[{"insurer":"","product":"","versionCode":"","startDate":"","searchQueries":[""],"officialUrlFound":false,"officialUrl":"","docTitle":"","isEnrollmentDateVersion":false,"verdict":"verified|check_policy","confirmedSummary":"약관에서 실제로 확인한 내용. 확인 못 했으면 빈 문자열","note":"확인 못 한 경우 무엇을 확인해야 하는지"}]}',
+      '',
+      '[계약 목록]',
+      JSON.stringify(list)
+    ].join('\n');
+  }
+  function mergeGrounding(g1, g2){
+    if (!g1) g1 = { chunks:[], supports:[], queries:[] };
+    if (!g2) return g1;
+    var seen = {};
+    var chunks = (g1.chunks || []).concat(g2.chunks || []).filter(function(c){
+      var u = c && c.uri; if (!u || seen[u]) return false; seen[u] = 1; return true;
+    });
+    return { chunks: chunks, supports: (g1.supports || []).concat(g2.supports || []), queries: (g1.queries || []).concat(g2.queries || []) };
+  }
+  function isRootUrl(u){
+    try{ var x = new URL(u); return (x.pathname === '/' || x.pathname === '') && !x.search; }catch(e){ return true; }
+  }
+  function normalizeResearch(arr, grounding){
+    var anySearch = !!(grounding && grounding.chunks && grounding.chunks.length);
+    var out = [];
+    (arr || []).forEach(function(it){
+      if (!it || typeof it !== 'object') return;
+      var officialUrl = safeUrl(it.officialUrl || it.official_url || it.url);
+      var docTitle = str(it.docTitle || it.doc_title || it.documentTitle);
+      var verdictRaw = str(it.verdict || it.status || '').toLowerCase();
+      var saidVerified = /verified|matched|ok|확인됨|일치/.test(verdictRaw) && !/check|필요|미확인/.test(verdictRaw);
+      var urlOk = !!officialUrl && !isRootUrl(officialUrl);
+      var verified = saidVerified && urlOk && anySearch;
+      var note = str(it.note || it.메모);
+      if (saidVerified && !verified){
+        note = ((anySearch ? (urlOk ? '' : '공식 문서가 아닌 홈페이지 주소만 확인되어 ') : 'Google 검색 결과가 없어 ') + '자동 확인됨으로 처리하지 않았습니다. ' + note).trim();
+      }
+      var sq = it.searchQueries || it.search_queries;
+      out.push({
+        insurer: str(it.insurer), product: str(it.product),
+        versionCode: str(it.versionCode || it.version_code || it.version),
+        startDate: str(it.startDate || it.start_date),
+        searchQueries: Array.isArray(sq) ? sq.map(str).filter(Boolean) : (sq ? [str(sq)] : []),
+        officialUrl: officialUrl, docTitle: docTitle,
+        isEnrollmentDateVersion: toBool(it.isEnrollmentDateVersion != null ? it.isEnrollmentDateVersion : it.is_enrollment_date_version),
+        verdict: verified ? 'verified' : 'check_policy',
+        confirmedSummary: str(it.confirmedSummary || it.confirmed_summary || it.summary),
+        note: note
+      });
+    });
+    return out;
+  }
+  async function callResearchOnce(apiKey, model, promptText){
+    var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(apiKey);
+    var is25 = /^gemini-2\.5/.test(model);
+    var payload = {
+      contents: [{ role:'user', parts: [{ text: promptText }] }],
+      generationConfig: { temperature: 0.1, maxOutputTokens: is25 ? 8192 : 4096 },
+      tools: is25 ? [{ google_search: {} }, { url_context: {} }] : [{ google_search: {} }]
+    };
+    var res = await fetch(url, { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(payload) });
+    var data = null; try{ data = await res.json(); }catch(e){ data = null; }
+    if (!res.ok) throw new Error(describeApiError(res.status, data));
+    var cand = data && data.candidates && data.candidates[0];
+    if (!cand) throw new Error('약관 검색 응답이 없습니다.');
+    var parts = (cand.content && cand.content.parts) || [];
+    var text = parts.filter(function(p){ return p && typeof p.text === 'string' && !p.thought; }).map(function(p){ return p.text; }).join('').trim();
+    return { text: text, grounding: parseGrounding(cand) };
+  }
+  async function researchPolicies(apiKey, model, contracts){
+    var base = researchPrompt(contracts);
+    var out = null;
+    // 검색 도구를 안 쓰고 지나가는 경우가 있어, 지면(검색 결과 0) 한 번 더 강한 문구로 재시도
+    for (var a = 0; a < 2; a++){
+      var promptText = (a === 0) ? base : (base + '\n\n※ 반드시 google_search 도구를 호출해서 위 상품들의 가입 시점 약관을 검색한 뒤, 검색 결과를 근거로 답하세요. 검색을 호출하지 않으면 답이 틀린 것입니다.');
+      var r = await callResearchOnce(apiKey, model, promptText);
+      var searched = !!(r.grounding && r.grounding.chunks && r.grounding.chunks.length);
+      var parsed = extractJson(r.text) || {};
+      var arr = parsed.policyResearch || parsed.research || parsed.policies || [];
+      if (!Array.isArray(arr)) arr = [];
+      out = { items: normalizeResearch(arr, r.grounding), grounding: r.grounding, searched: searched };
+      if (searched) break;
+    }
+    return out;
+  }
+
   /* ══════════════ 화면 렌더 ══════════════ */
   function nowLabel(){
     var d = new Date();
@@ -1325,12 +1638,14 @@
   }
 
   var clauseFilter = 'all';
+  var clauseContract = 'all';
 
   function renderResult(res, meta){
     lastResult = res;
     lastRawText = '';
     lastMeta = meta;
     clauseFilter = 'all';
+    clauseContract = 'all';
     $('result').hidden = false;
     $('demoBanner').hidden = !meta.demo;
     var ts = nowLabel();
@@ -1338,7 +1653,8 @@
       $('resultMeta').innerHTML = '🧪 샘플 데이터 · API 호출 없음 · 화면 미리보기';
       $('printMeta').textContent = '(샘플 데이터)';
     } else {
-      $('resultMeta').innerHTML = '모델 <b>' + esc(meta.model) + '</b> · Google 검색 연동 <b>' + (meta.groundingOn ? 'ON' : 'OFF') + '</b> · ' + esc(ts);
+      $('resultMeta').innerHTML = '모델 <b>' + esc(meta.model) + '</b> · Google 검색 연동 <b>' + (meta.groundingOn ? 'ON' : 'OFF') + '</b> · ' + esc(ts)
+        + (meta.research ? ' · 약관 검색 <b>' + meta.research.length + '건</b>' : '');
       $('printMeta').textContent = '(' + meta.model + ' · ' + ts + ')';
     }
     $('resultBody').innerHTML =
@@ -1428,6 +1744,7 @@
       ['가입일', c.startDate],
       ['납입', c.payPeriod],
       ['만기', c.maturity],
+      ['상품 버전', c.version],
       ['종류', c.type]
     ].filter(function(p){ return p[1] && String(p[1]).trim(); });
     var h = '<div class="contract">';
@@ -1439,6 +1756,11 @@
     h += '<div class="ci"><span class="ci-k">월 보험료</span><span class="ci-v strong">' + (c.premium != null ? esc(fmtWon(c.premium)) : '확인 불가') + '</span></div>';
     h += '</div>';
     if (c.note) h += '<div class="c-note">' + esc(c.note) + '</div>';
+    var disc = findDisclosureRoom(c.insurer);
+    if (disc){
+      h += '<a class="c-disc" href="' + esc(disc.url) + '" target="_blank" rel="noopener noreferrer">🏢 ' + esc(disc.name) + ' 공시실에서 약관 찾기 ↗</a>'
+        + '<div class="c-disc-tip">공시실에서 상품명 <b>' + esc(clip(c.product || '', 46)) + '</b>' + (c.startDate ? ' · 가입일 ' + esc(c.startDate) : '') + '의 판매기간을 골라 그 시점 약관을 여세요.</div>';
+    }
     h += '</div>';
     return h;
   }
@@ -1477,19 +1799,39 @@
   function renderClauseSection(res, meta){
     var list = res.clauses || [];
     var n = clauseCounts(res);
+    // 계약별 묶기 (contractLabel 순서대로)
+    var groups = [], gidx = {};
+    list.forEach(function(c){
+      var lab = c.contractLabel || '';
+      if (!lab) return;
+      if (gidx[lab] == null){ gidx[lab] = groups.length; groups.push({ label:lab, count:0 }); }
+      groups[gidx[lab]].count++;
+    });
     var inner = list.length
-      ? list.map(function(c){ return renderClause(c, meta); }).join('')
+      ? list.map(function(c){
+          var gi = (c.contractLabel && gidx[c.contractLabel] != null) ? ('g' + gidx[c.contractLabel]) : '';
+          return renderClause(c, meta, gi);
+        }).join('')
       : '<div class="empty-box">PDF에서 가입된 특약을 찾지 못했습니다. 증권 원본의 특약 목록을 확인해 주세요.</div>';
     var stats = '<div class="cl-stats">전체 <b>' + n.total + '</b>건 · 잘림 복원 <b>' + n.trunc + '</b>건 · 약관 확인 <b>' + n.verified + '</b>건 · <span class="st-warn">증권 확인 필요 <b>' + n.check + '</b>건</span></div>';
+    var sel = groups.length > 1
+      ? '<select id="clauseContract" class="cl-sel" aria-label="계약별 필터">'
+        + '<option value="all">계약별 보기 · 전체 ' + n.total + '건</option>'
+        + groups.map(function(g, i){
+            return '<option value="g' + i + '">' + (i + 1) + '. ' + esc(clip(g.label, 38)) + ' · ' + g.count + '건</option>';
+          }).join('')
+        + '</select>'
+      : '';
     var filters = list.length
       ? '<div class="cl-filters" role="group" aria-label="가입 특약 필터">'
         + '<button class="cl-pill" type="button" data-filter="all" aria-pressed="true">전체 <b>' + n.total + '</b></button>'
         + '<button class="cl-pill" type="button" data-filter="trunc" aria-pressed="false">잘림 복원 <b>' + n.trunc + '</b></button>'
         + '<button class="cl-pill" type="button" data-filter="check" aria-pressed="false">⚠️ 증권 확인 <b>' + n.check + '</b></button>'
+        + sel
         + '</div>'
       : '';
     return '<article class="res-card card" id="secClauses">'
-      + '<div class="rc-head"><span class="rc-no">2</span><h3>가입 특약 전체 약관 분석 &amp; 잘린 이름 복원</h3><span class="rc-count">가입 특약 ' + n.total + '건</span></div>'
+      + '<div class="rc-head"><span class="rc-no">2</span><h3>가입 특약 전체 약관 분석 · 가입 시점 버전 대조 · 잘린 이름 복원</h3><span class="rc-count">가입 특약 ' + n.total + '건</span></div>'
       + stats + filters
       + '<div class="clauses" id="clauseList">' + inner + '</div>'
       + '<div class="empty-box" id="clauseFilterEmpty" hidden>이 조건에 해당하는 특약이 없습니다. 다른 필터를 눌러 주세요.</div>'
@@ -1502,12 +1844,16 @@
     Array.prototype.forEach.call(btns, function(b){
       b.setAttribute('aria-pressed', b.getAttribute('data-filter') === clauseFilter ? 'true' : 'false');
     });
+    var sel = $('clauseContract');
+    if (sel && sel.value !== clauseContract) sel.value = clauseContract;
     var cards = root.querySelectorAll('#clauseList .clause');
     var shown = 0;
     Array.prototype.forEach.call(cards, function(el){
-      var ok = clauseFilter === 'all'
+      var okF = clauseFilter === 'all'
         || (clauseFilter === 'trunc' && el.getAttribute('data-trunc') === '1')
         || (clauseFilter === 'check' && el.getAttribute('data-check') === '1');
+      var okC = clauseContract === 'all' || el.getAttribute('data-contract') === clauseContract;
+      var ok = okF && okC;
       el.classList.toggle('filt-out', !ok);
       if (ok) shown++;
     });
@@ -1519,9 +1865,10 @@
     clauseFilter = f;
     applyClauseFilter();
   }
-  function renderClause(c, meta){
+  function renderClause(c, meta, gi){
     var verified = c.confidence === 'verified';
     var trunc = !!c.isTruncated;
+    var amt = str(c.amount);
     var url = safeUrl(c.sourceUrl), title = c.sourceTitle || '';
     if (!url && meta && meta.grounding){
       var g = findGroundingForClause(c, meta.grounding);
@@ -1530,7 +1877,7 @@
     var srcHtml = url
       ? '<a class="cl-src" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">근거: ' + esc(title || domainOf(url) || '출처 링크') + ' ↗</a>'
       : '';
-    var html = '<div class="clause ' + (verified ? 'is-verified' : 'is-check') + '" data-trunc="' + (trunc ? '1' : '0') + '" data-check="' + (verified ? '0' : '1') + '">';
+    var html = '<div class="clause ' + (verified ? 'is-verified' : 'is-check') + '" data-trunc="' + (trunc ? '1' : '0') + '" data-check="' + (verified ? '0' : '1') + '" data-contract="' + esc(gi || '') + '">';
     html += '<div class="cl-top">';
     if (trunc){
       html += '<div class="cl-raw-wrap"><span class="cl-k">PDF 원본 표기</span><span class="cl-raw">' + esc(c.raw || '—') + '</span></div>';
@@ -1543,11 +1890,16 @@
       + '<span class="badge ' + (verified ? 'verified' : 'check') + '">' + (verified ? '✓ 약관 확인됨' : '⚠️ 증권 확인 필요') + '</span>'
       + '</div></div>';
     if (trunc){
-      html += '<div class="cl-name"><span class="cl-arrow" aria-hidden="true">→</span><span class="cl-full">' + esc(c.fullName || '정식 특약명 확인 불가') + '</span></div>';
+      html += '<div class="cl-name"><span class="cl-arrow" aria-hidden="true">→</span><span class="cl-full">' + esc(c.fullName || '정식 특약명 확인 불가') + '</span>' + (amt ? '<span class="cl-amt">' + esc(amt) + '</span>' : '') + '</div>';
     } else {
-      html += '<div class="cl-name"><span class="cl-full">' + esc(c.fullName || c.raw || '특약명 확인 불가') + '</span></div>';
+      html += '<div class="cl-name"><span class="cl-full">' + esc(c.fullName || c.raw || '특약명 확인 불가') + '</span>' + (amt ? '<span class="cl-amt">' + esc(amt) + '</span>' : '') + '</div>';
     }
-    if (c.contractLabel) html += '<div class="cl-contract">📄 <span>' + esc(c.contractLabel) + '</span></div>';
+    if (c.contractLabel || c.policyVersion){
+      html += '<div class="cl-tags">'
+        + (c.contractLabel ? '<div class="cl-contract">📄 <span>' + esc(c.contractLabel) + '</span></div>' : '')
+        + (c.policyVersion ? '<div class="cl-ver">📌 적용 약관: <span>' + esc(c.policyVersion) + '</span></div>' : '')
+        + '</div>';
+    }
     html += '<div class="cl-body">'
       + '<div class="cl-block"><h5>💡 핵심 지급 조건</h5><p>' + esc(c.payout || '확인 불가') + '</p></div>'
       + '<div class="cl-block warn"><h5>🚫 면책 · 감액 · 주의점</h5><p>' + esc(c.exclusions || '확인 불가') + '</p></div>'
@@ -1604,6 +1956,31 @@
         + '</a></li>';
     }).join('') + '</ol>';
   }
+  function renderResearchBlock(meta){
+    if (!meta || meta.demo || !meta.groundingOn) return '';
+    if (meta.researchError){
+      return '<div class="notes"><h4 class="sub-h">가입 시점 약관 조사 (Google 검색)</h4><div class="empty-box">약관 검색 단계에서 오류가 났습니다: ' + esc(meta.researchError) + '</div></div>';
+    }
+    var list = meta.research || [];
+    if (!list.length){
+      return '<div class="notes"><h4 class="sub-h">가입 시점 약관 조사 (Google 검색)</h4><div class="empty-box">가입 시점 약관을 자동으로 찾지 못했습니다. 아래 보험사 공시실 바로가기에서 상품명·가입일로 직접 확인해 주세요.</div></div>';
+    }
+    var okN = list.filter(function(r){ return r.verdict === 'verified'; }).length;
+    var html = '<div class="notes"><h4 class="sub-h">가입 시점 약관 조사 (Google 검색)<span class="sub-h-note">' + list.length + '건 중 공식 문서 확인 <b>' + okN + '건</b>' + (meta.researchSearched ? '' : ' · 검색 결과 없음') + '</span></h4><div class="rsch-list">';
+    list.forEach(function(r){
+      var v = r.verdict === 'verified';
+      html += '<div class="rsch ' + (v ? 'ok' : 'need') + '">'
+        + '<div class="rsch-top"><span class="badge ' + (v ? 'verified' : 'check') + '">' + (v ? '✓ 공식 약관 확인' : '⚠️ 증권·공시실 확인 필요') + '</span>'
+        + '<b>' + esc([r.insurer, r.product].filter(Boolean).join(' · ') || '계약') + '</b></div>'
+        + '<div class="rsch-meta">' + [r.startDate ? '가입일 ' + r.startDate : '', r.versionCode ? '버전코드 ' + r.versionCode : '', r.isEnrollmentDateVersion ? '가입 시점 버전 일치' : ''].filter(Boolean).join(' · ') + '</div>'
+        + (r.officialUrl ? '<div class="rsch-line">공식 페이지: <a href="' + esc(r.officialUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(r.docTitle || domainOf(r.officialUrl) || r.officialUrl) + ' ↗</a></div>' : '')
+        + (r.confirmedSummary ? '<div class="rsch-line">확인 내용: ' + esc(r.confirmedSummary) + '</div>' : '')
+        + (r.note ? '<div class="rsch-line note">' + esc(r.note) + '</div>' : '')
+        + '</div>';
+    });
+    html += '</div></div>';
+    return html;
+  }
   function renderSourcesSection(res, meta){
     var srcs = collectSources(res, meta);
     var notes = res.notes || [];
@@ -1615,6 +1992,7 @@
       : '';
     return '<article class="res-card card" id="secSources">'
       + '<div class="rc-head"><span class="rc-no">4</span><h3>참고 출처 &amp; 확인 메모</h3><span class="rc-count">' + srcs.length + '개</span></div>'
+      + renderResearchBlock(meta)
       + '<h4 class="sub-h">출처 URL 목록</h4>' + srcHtml + notesHtml + '</article>';
   }
 
@@ -1634,6 +2012,7 @@
       var bits = [c.insurer, c.product].filter(Boolean).join(' · ');
       var extra = [
         c.startDate ? '가입 ' + c.startDate : '',
+        c.version ? '버전 ' + c.version : '',
         c.payPeriod ? '납입 ' + c.payPeriod : '',
         c.maturity ? '만기 ' + c.maturity : '',
         c.premium != null ? '월 ' + fmtWon(c.premium) : '',
@@ -1665,9 +2044,11 @@
       var head = (i + 1) + ') [' + (c.isTruncated ? '잘림 복원' : '일반 특약') + '] ';
       if (c.isTruncated) head += '[원본] ' + (c.raw || '-') + ' → [정식] ' + (c.fullName || '-');
       else head += (c.fullName || c.raw || '-') + ((c.raw && c.raw !== c.fullName) ? ' (PDF 표기: ' + c.raw + ')' : '');
+      if (c.amount) head += ' · ' + c.amount;
       head += ' [' + (c.confidence === 'verified' ? '약관 확인됨' : '⚠️ 증권 확인 필요') + ']';
       L.push(head);
       if (c.contractLabel) L.push('   소속: ' + c.contractLabel);
+      if (c.policyVersion) L.push('   적용 약관: ' + c.policyVersion);
       L.push('   지급조건: ' + (c.payout || '-'));
       L.push('   주의점: ' + (c.exclusions || '-'));
       if (c.confidenceReason) L.push('   판정: ' + c.confidenceReason);
@@ -1682,6 +2063,19 @@
       if (p.detail) L.push('   ' + p.detail);
     });
     if (res.summary){ L.push(''); L.push('【한 줄 요약】 ' + res.summary); }
+    var research = (meta && meta.research) || [];
+    if (research.length){
+      L.push('');
+      L.push('【가입 시점 약관 조사 (Google 검색)】 ' + research.length + '건');
+      research.forEach(function(r, i){
+        L.push((i + 1) + ') ' + (r.verdict === 'verified' ? '[✓ 공식 약관 확인] ' : '[⚠️ 증권·공시실 확인 필요] ') + [r.insurer, r.product].filter(Boolean).join(' · ') + (r.versionCode ? ' · ' + r.versionCode : '') + (r.startDate ? ' · 가입일 ' + r.startDate : ''));
+        if (r.officialUrl) L.push('   공식 페이지: ' + (r.docTitle || '') + ' ' + r.officialUrl);
+        if (r.confirmedSummary) L.push('   확인 내용: ' + r.confirmedSummary);
+        if (r.note) L.push('   메모: ' + r.note);
+      });
+    } else if (meta && meta.researchError){
+      L.push(''); L.push('【가입 시점 약관 조사】 오류: ' + meta.researchError);
+    }
     var srcs = collectSources(res, meta);
     if (srcs.length){
       L.push(''); L.push('【출처】');
@@ -1693,7 +2087,7 @@
       notes.forEach(function(n){ L.push('- ' + n); });
     }
     L.push('');
-    L.push('※ AI(Gemini)가 PDF를 읽고 정리한 참고 자료입니다. 최종 지급 여부는 보험사 약관과 증권 원본으로 확인하세요.');
+    L.push('※ AI(Gemini)가 PDF를 읽고 가입 시점·상품 버전의 공식 약관을 대조해 정리한 참고 자료입니다. 최종 지급 여부는 보험사 약관과 증권 원본으로 확인하세요.');
     return L.join('\n');
   }
 
@@ -1721,9 +2115,9 @@
   var SAMPLE = {
     summary: '총 3건 · 월 145,700원 · 44개 표준 담보 중 34개 가입 · 가입 특약 7건(잘림 복원 3건) · 약관 확인 3건 · 증권 확인 필요 4건',
     contracts: [
-      { insurer:'가상 하늘생명', product:'무배당 하늘 암보험 Plus', policyNo:'SAMPLE-0001', startDate:'2016-03-15', payPeriod:'20년납 (2036-03-15 완납 예정)', maturity:'100세 만기', premium:64300, renewal:'일부 갱신형', type:'보장성', note:'' },
-      { insurer:'가상 바다손해보험', product:'무배당 참든든 3대질병보험', policyNo:'SAMPLE-0002', startDate:'2019-07-02', payPeriod:'20년납', maturity:'80세 만기 (2039-07-02)', premium:42800, renewal:'비갱신형', type:'보장성', note:'' },
-      { insurer:'가상 하늘생명', product:'무배당 실손의료비보험(4세대)', policyNo:'SAMPLE-0003', startDate:'2021-11-20', payPeriod:'전기납 (매년 갱신)', maturity:'1년 만기 · 자동갱신', premium:38600, renewal:'갱신형', type:'보장성', note:'' }
+      { insurer:'가상 하늘생명', product:'무배당 하늘 암보험 Plus', version:'Hi1603 → 2016년 3월 판매본(가상)', policyNo:'SAMPLE-0001', startDate:'2016-03-15', payPeriod:'20년납 (2036-03-15 완납 예정)', maturity:'100세 만기', premium:64300, renewal:'일부 갱신형', type:'보장성', note:'' },
+      { insurer:'가상 바다손해보험', product:'무배당 참든든 3대질병보험', version:'1907 → 2019년 7월 판매본(가상)', policyNo:'SAMPLE-0002', startDate:'2019-07-02', payPeriod:'20년납', maturity:'80세 만기 (2039-07-02)', premium:42800, renewal:'비갱신형', type:'보장성', note:'' },
+      { insurer:'가상 하늘생명', product:'무배당 실손의료비보험(4세대)', version:'2104 → 2021년 4월 판매본(가상)', policyNo:'SAMPLE-0003', startDate:'2021-11-20', payPeriod:'전기납 (매년 갱신)', maturity:'1년 만기 · 자동갱신', premium:38600, renewal:'갱신형', type:'보장성', note:'' }
     ],
     totalMonthlyPremium: 145700,
     coverages: {
@@ -1742,6 +2136,8 @@
       {
         raw: '[무배당] 암주요치료비(급...',
         fullName: '무배당 암주요치료비(급여) 특약',
+        amount: '2,000만',
+        policyVersion: '가상 하늘생명 Hi1603 · 2016년 3월 판매본(샘플)',
         contractLabel: '가상 하늘생명 · 무배당 하늘 암보험 Plus',
         isTruncated: true,
         payout: '암(유사암 제외) 진단 후 암 수술·항암약물·방사선·면역치료 같은 주요 치료를 받으면 연간 한도(예: 2,000만원) 안에서 급여 본인부담 의료비를 보상합니다.',
@@ -1754,6 +2150,8 @@
       {
         raw: '질병수술비(1-5종...',
         fullName: '질병수술비(1~5종 수술분류표 연동형) 특약',
+        amount: '500만',
+        policyVersion: '가상 바다손해보험 1907 · 2019년 7월 판매본(샘플)',
         contractLabel: '가상 바다손해보험 · 무배당 참든든 3대질병보험',
         isTruncated: true,
         payout: '질병으로 수술을 받으면 1~5종 수술분류표에 따라 해당 종에 약정한 정액 보험금을 수술 1회당 지급합니다.',
@@ -1766,6 +2164,8 @@
       {
         raw: '질병후유장해(80%이...',
         fullName: '질병후유장해(80% 이상) 특약',
+        amount: '5,000만',
+        policyVersion: '가상 하늘생명 Hi1603 · 2016년 3월 판매본(샘플)',
         contractLabel: '가상 하늘생명 · 무배당 하늘 암보험 Plus',
         isTruncated: true,
         payout: '질병으로 치료가 끝난 뒤 후유장해가 남았을 때, 장해지급률이 80% 이상이면 최초 가입금액 전액을 일시금으로 지급합니다.',
@@ -1778,6 +2178,8 @@
       {
         raw: 'CI(중대한 암) 진단비 특약',
         fullName: '무배당 CI(중대한 암) 진단비 특약',
+        amount: '2,000만',
+        policyVersion: '가상 하늘생명 Hi1603 · 2016년 3월 판매본(샘플)',
         contractLabel: '가상 하늘생명 · 무배당 하늘 암보험 Plus',
         isTruncated: false,
         payout: '중대한 암(CI)으로 진단되면 일반암 진단비의 80%를 먼저 선지급하고, 이후 일반암으로 진단되면 남은 20%를 추가로 지급합니다.',
@@ -1790,6 +2192,8 @@
       {
         raw: '무배당 구 실손의료비 특약(2세대)',
         fullName: '무배당 구 실손의료비 특약(2세대)',
+        amount: '5,000만',
+        policyVersion: '가상 바다손해보험 1907 · 2019년 7월 판매본(샘플)',
         contractLabel: '가상 바다손해보험 · 무배당 참든든 3대질병보험',
         isTruncated: false,
         payout: '질병·상해로 입원·통원 진료를 받으면 급여·비급여 의료비를 연간 한도 안에서 보상합니다.',
@@ -1802,6 +2206,8 @@
       {
         raw: '뇌졸중진단비 특약',
         fullName: '무배당 뇌졸중진단비 특약',
+        amount: '2,000만',
+        policyVersion: '가상 바다손해보험 1907 · 2019년 7월 판매본(샘플)',
         contractLabel: '가상 바다손해보험 · 무배당 참든든 3대질병보험',
         isTruncated: false,
         payout: '뇌졸중(뇌출혈·뇌경색)으로 진단되면 약정한 가입금액을 1회 정액으로 지급합니다.',
@@ -1814,6 +2220,8 @@
       {
         raw: '상해입원일당 특약(1~180일)',
         fullName: '무배당 상해입원일당 특약(1~180일)',
+        amount: '2만/일',
+        policyVersion: '가상 바다손해보험 1907 · 2019년 7월 판매본(샘플)',
         contractLabel: '가상 바다손해보험 · 무배당 참든든 3대질병보험',
         isTruncated: false,
         payout: '상해로 입원하면 입원 1일당 약정한 금액(예: 2만원)을 입원 1회당 최대 180일까지 지급합니다.',
@@ -1875,6 +2283,10 @@
       t = t.parentNode;
     }
   });
+  $('resultBody').addEventListener('change', function(e){
+    var t = e.target;
+    if (t && t.id === 'clauseContract'){ clauseContract = t.value || 'all'; applyClauseFilter(); }
+  });
 
   $('demoBtn').addEventListener('click', function(){
     hideMsg();
@@ -1885,6 +2297,7 @@
 
   /* ══════════════ 초기화 ══════════════ */
   initKeyPanel();
+  initDisclosureBox();
 })();
 </script>
 </body>
