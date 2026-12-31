@@ -525,12 +525,12 @@
       tips:['질문 금지 · 톤 1.5배','끊지 말고 끝까지'],
       html:function(v){
         var tail = v.has
-          ? '<p>먼저 신청해 주신 내용 확인해 보니, 현재 월 <mark class="hl money">' + v.m + '</mark> 정도 납입 중이시더라고요.<br>20년 기준으로 계산해 보면 무려 <mark class="hl money">' + v.t + '</mark>이나 들어가는데, 불필요하게 새는 돈이나 <mark class="hl warn">병원 다녀오고 3년 지나면 그냥 사라지는 숨은 보험금</mark>이 남아 있지 않은지 정확히 짚어 드리려고 연락드렸습니다.</p>'
-          : '<p>먼저 신청해 주신 내용 확인해 보니, <mark class="hl">요즘 보험료가 20년 기준으로 계산해 보면 수천만 원이나 들어가는데</mark>, 불필요하게 새는 돈이나 <mark class="hl warn">병원 다녀오고 3년 지나면 그냥 사라지는 숨은 보험금</mark>이 남아 있지 않은지 정확히 짚어 드리려고 연락드렸습니다.</p>';
-        return '<p>안녕하세요! <b>' + v.name + ' 클라이언트님</b>, 반갑습니다.<br>' + v.name + '님께서 신청하신 <mark class="hl">[보장분석 / 숨은 보험금 찾기 / 보험료 점검]</mark> 담당자, <b>보험교통정리 박가람 전문가</b>입니다.</p>' + tail;
+          ? '<p>먼저 접수된 내용 확인해 보니, 현재 월 <mark class="hl money">' + v.m + '</mark> 정도 납입 중이시더라고요.<br>20년 기준으로 계산해 보면 무려 <mark class="hl money">' + v.t + '</mark>이나 들어가는데, 이 중에 불필요하게 새는 돈이나 <mark class="hl warn">병원 다녀오고 3년 지나면 그냥 사라지는 숨은 보험금</mark>이 남아 있지 않은지 정확히 짚어 드리려고 연락드렸습니다.</p>'
+          : '<p>먼저 접수된 내용 확인해 보니, <mark class="hl">요즘 보험료는 20년 기준으로 계산해 보면 수천만 원이나 들어가는데</mark>, 이 중에 불필요하게 새는 돈이나 <mark class="hl warn">병원 다녀오고 3년 지나면 그냥 사라지는 숨은 보험금</mark>이 남아 있지 않은지 정확히 짚어 드리려고 연락드렸습니다.</p>';
+        return '<p>안녕하세요, <b>' + v.name + '님</b>! 반갑습니다.<br>신청하신 <mark class="hl">[보장분석 / 숨은 보험금 찾기 / 보험료 점검]</mark> 담당자, <b>보험교통정리 박가람 전문가</b>입니다.</p>' + tail;
       },
       buttons:[
-        { label:'계속 들음 → 2단계 비유', to:'s2_main', kind:'primary' },
+        { label:'계속 들으시면 · 생활 비유로 →', to:'s2_main', kind:'primary' },
         { label:'“저 지금 바쁜데요?”', to:'b1_busy', kind:'reject' },
         { label:'“저 신청 안 했는데요 / 기억 안 나는데요?”', to:'b1_unknown', kind:'choice' },
         { label:'“그냥 보험 영업이죠?”', to:'b1_sales', kind:'choice' }
@@ -541,11 +541,12 @@
       step:1, chip:'1단계 · 바쁠 때', timing:'딱 10초',
       tips:['여기서 설명 금지 · 바로 약속 확정으로'],
       html:function(v){
-        return '<p>아, 많이 바쁘시군요! 그럼 딱 10초만요 — <mark class="hl warn">병원 다녀오고 3년 지나면 그냥 사라지는 보험금</mark>만 안 놓치시게, <mark class="hl">저녁 30분만 비워 보실래요?</mark></p>';
+        return '<p>아, 많이 바쁘시군요! 그럼 딱 10초만요 — <mark class="hl warn">병원 다녀오고 3년 지나면 그냥 사라지는 보험금</mark>만 안 놓치시게요.<br><mark class="hl">저녁 30분만</mark> 비워 보실래요?</p>';
       },
+      prompt:'고객 대답 들었으면 누르세요',
       buttons:[
-        { label:'바로 5단계 약속 확정 →', to:'s5_main', kind:'primary' },
-        { label:'2단계 비유로 →', to:'s2_main', kind:'neutral' }
+        { label:'바로 약속 잡기 →', to:'s5_main', kind:'primary' },
+        { label:'다음 · 생활 비유로 →', to:'s2_main', kind:'neutral' }
       ]
     },
 
@@ -553,10 +554,11 @@
       step:1, chip:'1단계 · 기억 안 날 때',
       tips:['“녹취록 있는데요” 따지지 않기'],
       html:function(v){
-        return '<p>아, 요즘 연락이 많아 헷갈리실 수 있어요! <mark class="hl">○월 ○일경</mark> <mark class="hl">[보장분석 / 숨은 보험금]</mark>으로 접수된 내역이 있어 안내차 연락드렸습니다. 부담 갖지 마시고 딱 하나만 들어 보세요…</p>';
+        return '<p>아, 요즘 연락이 많아 헷갈리실 수 있어요! <mark class="hl">○월 ○일경</mark> <mark class="hl">[보장분석 / 숨은 보험금]</mark>으로 접수된 내역이 있어서 안내드리려고 연락드렸어요.<br>부담 갖지 마시고, 딱 하나만 들어 보세요…</p>';
       },
+      prompt:'다음 단계로 넘어갈 때 누르세요',
       buttons:[
-        { label:'계속 → 2단계 비유', to:'s2_main', kind:'primary' }
+        { label:'다음 · 생활 비유로 →', to:'s2_main', kind:'primary' }
       ]
     },
 
@@ -564,10 +566,11 @@
       step:1, chip:'1단계 · 영업 의심할 때',
       tips:['부정하지 말고 “확인만” 강조'],
       html:function(v){
-        return '<p>아, 그렇게 느끼실 수 있죠! 그런데 이미 잘 짜여 있으면 굳이 바꾸시라고 말씀 안 드립니다. 새는 돈이나 못 찾아간 돈 없는지 확인만 해 드리려는 거예요.</p>';
+        return '<p>아, 그렇게 느끼실 수 있죠! 그런데 이미 잘 짜여 있으면 굳이 바꾸시라고 말씀 안 드려요. 새는 돈이나 못 찾아간 돈이 없는지, 확인만 해 드리려는 거예요.</p>';
       },
+      prompt:'다음 단계로 넘어갈 때 누르세요',
       buttons:[
-        { label:'계속 → 2단계 비유', to:'s2_main', kind:'primary' }
+        { label:'다음 · 생활 비유로 →', to:'s2_main', kind:'primary' }
       ]
     },
 
@@ -586,10 +589,10 @@
         var ins = v.has
           ? '한 달에 <mark class="hl money">' + v.m + '</mark>씩 20년이면 <mark class="hl money">' + v.t + '</mark>짜리 보험인데'
           : '20년이면 <mark class="hl money">수천만 원</mark>짜리 보험인데';
-        return '<p>' + v.name + '님, 우리 <mark class="hl">배달비 3,000원, 마트 물건 1,000원</mark> 아끼려고도 리뷰 보고 비교해 가며 사잖아요?<br>그런데 ' + v.name + '님, ' + ins + ' — ' + ask + '</p>';
+        return '<p>' + v.name + '님, 우리 <mark class="hl">배달비 3,000원, 마트 물건 1,000원</mark> 아끼려고도 리뷰 보고 비교해 가며 사잖아요?<br>그런데 ' + ins + ' — ' + ask + '</p>';
       },
       buttons:[
-        { label:'“모르겠어요 / 가물가물해요” (기본)', to:'s2_dontknow', kind:'primary' },
+        { label:'“모르겠어요 / 가물가물해요”', to:'s2_dontknow', kind:'primary' },
         { label:'“네, 대충 알아요 / 다 정리해 뒀어요”', to:'s2_know', kind:'choice' }
       ]
     },
@@ -598,10 +601,11 @@
       step:2, chip:'2단계 · 보장을 모를 때 (기본)',
       tips:['여기서 바로 3단계로 자연 연결'],
       html:function(v){
-        return '<p>걱정 마세요, 대부분 다 모르세요. 그러니까 저 같은 전문가가 있는 거고요.<br>다만 이 큰돈을 계속 내시는데, <mark class="hl">엉뚱한 데 돈이 새거나 남들은 150만 원 받는데 나만 50만 원 받거나 못 받는 일</mark>은 없어야 하잖아요?</p>';
+        return '<p>걱정 마세요, 다들 모르세요. 그러니까 저 같은 전문가가 있는 거고요.<br>다만 이 큰돈을 계속 내시는데, <mark class="hl">엉뚱한 데 돈이 새거나 남들은 150만 원 받는데 나만 50만 원 받거나 못 받는 일</mark>은 없어야 하잖아요?</p>';
       },
+      prompt:'고객 대답 들었으면 누르세요',
       buttons:[
-        { label:'계속 → 3단계 핵심 질문', to:'s3_main', kind:'primary' }
+        { label:'다음 · 핵심 질문으로 →', to:'s3_main', kind:'primary' }
       ]
     },
 
@@ -611,8 +615,9 @@
       html:function(v){
         return '<p>오, 꼼꼼하시네요! 진짜 잘 챙겨 두셨어요.<br>그럼 딱 하나만 여쭤볼게요 — 혹시 <mark class="hl">갱신형 특약이 나중에 얼마까지 오르는지</mark>, 그리고 <mark class="hl">표적항암이나 비급여 치료비</mark>가 최신 기준으로 들어가 있는지도 체크해 두셨나요? 그 부분만 같이 확인해 드려도 훨씬 안심되실 거예요.</p>';
       },
+      prompt:'고객 대답 들었으면 누르세요',
       buttons:[
-        { label:'계속 → 3단계 핵심 질문', to:'s3_main', kind:'primary' }
+        { label:'다음 · 핵심 질문으로 →', to:'s3_main', kind:'primary' }
       ]
     },
 
@@ -635,35 +640,38 @@
 
     s3_q1_burden: {
       step:3, chip:'3단계 · Q1 답변 — 부담된다',
-      tips:['꼬꼬무 2차 질문 1줄 · 답 들으면 바로 Q2로'],
+      tips:['꼬꼬무 2차 질문 1줄 · 답 들으면 다음 질문으로'],
+      prompt:'고객 대답 들었으면 누르세요',
       html:function(v){
-        return '<p>아, 역시 매달 나가다 보면 부담되시죠. 불필요한 중복 특약만 걷어 내도 <mark class="hl money">한 달에 2~3만 원, 20년이면 500~700만 원</mark>을 줄일 수 있는 경우가 꽤 있습니다.</p>' +
+        return '<p>아, 역시 매달 나가다 보면 부담되시죠. 불필요한 중복만 걷어 내도 <mark class="hl money">한 달에 2~3만 원, 20년이면 500~700만 원</mark>은 줄어드는 경우가 꽤 있거든요. 그래서 여쭤보는 건데 —</p>' +
           '<span class="q-label sub">꼬꼬무 2차 질문</span>' +
-          '<p class="q q2">그럼 지금 <mark class="hl">가장 아깝다고 느끼는 특약</mark>이나, <mark class="hl">매달 얼마 정도면 편하실 것 같으세요?</mark></p>';
+          '<p class="q q2">지금 <mark class="hl">가장 아깝다 느끼는 특약</mark>이나, <mark class="hl">매달 얼마 정도면 편하실 것 같으세요?</mark></p>';
       },
-      buttons:[ { label:'→ Q2로', to:'s3_q2', kind:'primary' } ]
+      buttons:[ { label:'다음 질문 · 병원·가족력 →', to:'s3_q2', kind:'primary' } ]
     },
 
     s3_q1_ok: {
       step:3, chip:'3단계 · Q1 답변 — 적당하다',
       tips:['꼬꼬무 2차 질문 1줄 · 칭찬 뒤 가볍게'],
+      prompt:'고객 대답 들었으면 누르세요',
       html:function(v){
-        return '<p>다행이네요! 그럼 금액은 그대로 두더라도, <mark class="hl">그 돈 값어치만큼 제대로 보장되는지, 숨은 보험금은 없는지</mark>만 점검해 보시면 딱 좋겠네요.</p>' +
+        return '<p>다행이네요! 그럼 금액은 그대로 두셔도 좋아요. 대신 그 돈 값어치만큼 제대로 채워져 있는지만 보면 되는데 —</p>' +
           '<span class="q-label sub">꼬꼬무 2차 질문</span>' +
-          '<p class="q q2">그럼 지금 보장 중에 <mark class="hl">‘이건 꼭 필요하다’ 싶은 것 하나</mark>만 꼽아 보시면 뭐예요? 반대로 <mark class="hl">아깝다고 느끼는 특약</mark>은 있으세요?</p>';
+          '<p class="q q2">혹시 지금 보장 중에 <mark class="hl">‘이건 꼭 필요하다’ 싶은 것 하나</mark>만 꼽으면 뭐예요? 반대로 <mark class="hl">아깝다 싶은 건</mark>요?</p>';
       },
-      buttons:[ { label:'→ Q2로', to:'s3_q2', kind:'primary' } ]
+      buttons:[ { label:'다음 질문 · 병원·가족력 →', to:'s3_q2', kind:'primary' } ]
     },
 
     s3_q1_unknown: {
       step:3, chip:'3단계 · Q1 답변 — 잘 모르겠다',
       tips:['꼬꼬무 2차 질문 1줄 · 부담 주지 않게'],
+      prompt:'고객 대답 들었으면 누르세요',
       html:function(v){
-        return '<p>그럴 수 있어요! 그래서 더 한 번쯤 숫자로 정리해 두시면 앞으로 내 돈 나갈 때 헛돈 안 쓰십니다.</p>' +
+        return '<p>그럴 수 있어요! 그래서 한 번쯤 숫자로 정리해 두시면 앞으로 헛돈 안 쓰시거든요. 부담 없이 대충만 알려 주시면 되는데 —</p>' +
           '<span class="q-label sub">꼬꼬무 2차 질문</span>' +
-          '<p class="q q2">그럼 혹시 <mark class="hl">보험증이나 앱에서 매달 빠져나가는 금액</mark>, 그리고 <mark class="hl">어느 회사 보험인지</mark> 대충이라도 기억나세요?</p>';
+          '<p class="q q2">보험증이나 앱에서 <mark class="hl">매달 얼마 빠져나가는지</mark>, <mark class="hl">어느 회사 보험인지</mark> 혹시 기억나세요?</p>';
       },
-      buttons:[ { label:'→ Q2로', to:'s3_q2', kind:'primary' } ]
+      buttons:[ { label:'다음 질문 · 병원·가족력 →', to:'s3_q2', kind:'primary' } ]
     },
 
     s3_q2: {
@@ -681,30 +689,32 @@
     s3_q2_yes: {
       step:3, chip:'3단계 · Q2 답변 — 있다',
       tips:['꼬꼬무 2차 질문 3줄 · 답 듣고 공감 한 마디'],
+      prompt:'고객 대답 들었으면 누르세요',
       html:function(v){
-        return '<p>아, 그러셨군요. 그건 꼭 <mark class="hl">청구 누락된 거 없는지</mark>랑, 앞으로 같은 부위로 치료받을 때 보장되는지 먼저 체크해 드릴게요!</p>' +
+        return '<p>아, 그러셨군요. 그건 꼭 <mark class="hl">청구 누락된 거 없는지</mark>, 앞으로 같은 부위로 치료받을 때 제대로 보장되는지부터 체크해 드릴게요.</p>' +
           '<span class="q-label sub">꼬꼬무 2차 질문 3줄</span>' +
           '<p class="q q2">① <mark class="hl">언제부터</mark> 그러셨어요?</p>' +
           '<p class="q q2">② 지금도 <mark class="hl">매일</mark> 그러신 편이에요, <mark class="hl">가끔</mark> 그러신 편이에요?</p>' +
           '<p class="q q2">③ <mark class="hl">병원에서 약 처방</mark> 받는 게 있으시거나, <mark class="hl">가장 걱정되는 부분</mark>은 뭐예요?</p>';
       },
-      buttons:[ { label:'→ Q3로', to:'s3_q3', kind:'primary' } ]
+      buttons:[ { label:'다음 질문 · 전 보험사 비교 →', to:'s3_q3', kind:'primary' } ]
     },
 
     s3_q2_no: {
       step:3, chip:'3단계 · Q2 답변 — 건강하다',
-      tips:['안심시키고 → Q3로'],
+      tips:['안심시키고 → 다음 질문으로'],
+      prompt:'고객 대답 들었으면 누르세요',
       html:function(v){
         return '<p>정말 다행이시네요! 사실 보험은 <mark class="hl">건강할 때 미리 점검해 둬야</mark> 나중에 필요할 때 억울한 일이 안 생기거든요. 잘 돼 있는지만 확인해 드릴게요.</p>';
       },
-      buttons:[ { label:'→ Q3로', to:'s3_q3', kind:'primary' } ]
+      buttons:[ { label:'다음 질문 · 전 보험사 비교 →', to:'s3_q3', kind:'primary' } ]
     },
 
     s3_q3: {
       step:3, chip:'3단계 · 핵심 질문 3개 — Q3',
       tips:['마지막 질문'],
       html:function(v){
-        return '<span class="q-label">Q3</span><p class="q">보험 가입하실 때 전 보험사를 한 번에 비교해 보고 가입하신 적 있으세요?</p>';
+        return '<span class="q-label">Q3</span><p class="q">보험 가입하실 때, 전 보험사를 한 번에 비교해 보고 고르신 적 있으세요?</p>';
       },
       buttons:[
         { label:'“아니요 / 지인한테 한 곳만 들었어요”', to:'s3_q3_no', kind:'choice' },
@@ -714,20 +724,22 @@
 
     s3_q3_no: {
       step:3, chip:'3단계 · Q3 답변 — 비교 안 해 봤다',
-      tips:['→ 4단계로 바로'],
+      tips:['다음 단계로 바로'],
+      prompt:'다음 단계로 넘어갈 때 누르세요',
       html:function(v){
         return '<p>대부분 그러세요! 같은 보장을 넣어도 회사마다 보험료랑 지급 기준이 달라서, 이번에 <mark class="hl">전 보험사 기준으로 한 번만 싹 비교</mark>해 드리겠습니다.</p>';
       },
-      buttons:[ { label:'계속 → 4단계 이유 3가지', to:'s4_main', kind:'primary' } ]
+      buttons:[ { label:'다음 · 만나야 할 이유 3가지 →', to:'s4_main', kind:'primary' } ]
     },
 
     s3_q3_yes: {
       step:3, chip:'3단계 · Q3 답변 — 비교해 봤다',
-      tips:['→ 4단계로 바로'],
+      tips:['다음 단계로 바로'],
+      prompt:'다음 단계로 넘어갈 때 누르세요',
       html:function(v){
-        return '<p>잘하셨네요! 다만 <mark class="hl">2~3년만 지나도 의료기술이랑 약관 기준이 꽤 바뀌어서</mark>, 그때 기준이 지금도 유리한지 한 번만 최신 필터로 점검해 보시면 좋습니다.</p>';
+        return '<p>잘하셨네요! 다만 <mark class="hl">2~3년만 지나도 의료기술이랑 약관 기준이 꽤 바뀌어서</mark>, 그때 보신 게 지금도 유리한지 최신 기준으로 한 번만 점검해 보시면 좋아요.</p>';
       },
-      buttons:[ { label:'계속 → 4단계 이유 3가지', to:'s4_main', kind:'primary' } ]
+      buttons:[ { label:'다음 · 만나야 할 이유 3가지 →', to:'s4_main', kind:'primary' } ]
     },
 
     /* ───── 4단계 ───── */
@@ -735,16 +747,17 @@
       step:4, chip:'4단계 · 만나야 하는 이유 3가지', timing:'4~5분',
       tips:['손가락 셋으로 하나씩','마지막 문장은 천천히'],
       html:function(v){
-        var total = v.has ? '지금 내시는 총액 <mark class="hl money">' + v.m + '</mark>으로 언제 얼마 받는지 한눈에 정리' : '지금 내시는 보험료로 언제 얼마 받는지 한눈에 정리';
+        var total = v.has ? '지금 내시는 총액 <mark class="hl money">' + v.m + '</mark>, 이 돈으로 언제 얼마 받는지 한눈에 정리' : '지금 내시는 보험료로 언제 얼마 받는지 한눈에 정리';
         return '<p>말씀 들어 보니, 이번 기회에 딱 <mark class="hl">3가지</mark>는 꼭 챙겨 드리겠습니다.</p>' +
           '<ol class="reasons">' +
           '<li><span class="rnum">1</span><span><b>보장 시각화 정리표</b> — ' + total + '</span></li>' +
-          '<li><span class="rnum">2</span><span><b>전 보험사 비교 &amp; 누수 점검</b> — 한 달에 <mark class="hl">2~3만 원만 줄여도 20년이면 500~700만 원</mark> 절약</span></li>' +
-          '<li><span class="rnum">3</span><span><b>숨은 보험금 &amp; 청구 팁</b> — 놓친 미청구 보험금과 앞으로 제대로 받는 포인트까지 정리</span></li>' +
+          '<li><span class="rnum">2</span><span><b>전 보험사 비교·누수 점검</b> — 한 달에 <mark class="hl">2~3만 원만 줄여도 20년이면 500~700만 원</mark> 절약</span></li>' +
+          '<li><span class="rnum">3</span><span><b>숨은 보험금·청구 팁</b> — 놓친 미청구 보험금과 앞으로 제대로 받는 포인트까지 정리</span></li>' +
           '</ol>' +
-          '<p>이미 잘 짜여 있으면 굳이 바꾸시라고 말씀 안 드립니다. 안심하실 수 있게 있는 그대로 보여 드릴게요.</p>';
+          '<p>이미 잘 짜여 있으면 굳이 바꾸라고 말씀은 안 드려요. 안심하실 수 있게 있는 그대로 보여 드릴게요.</p>';
       },
-      buttons:[ { label:'계속 → 5단계 약속 확정', to:'s5_main', kind:'primary' } ]
+      prompt:'다음 단계로 넘어갈 때 누르세요',
+      buttons:[ { label:'다음 · 약속 확정으로 →', to:'s5_main', kind:'primary' } ]
     },
 
     /* ───── 5단계 ───── */
@@ -756,7 +769,7 @@
           '<p>이번 주 <mark class="hl money">[○요일 오후 ○시]</mark>와 <mark class="hl money">[○요일 오후 ○시]</mark> 중에 언제가 더 편하세요?</p>';
       },
       buttons:[
-        { label:'날짜·시간 확정 (기본)', to:'s5_yes', kind:'primary' },
+        { label:'“네, 그때가 편해요” · 약속 확정', to:'s5_yes', kind:'primary' },
         { label:'“그냥 카톡이나 문자로 보내 주세요”', to:'s5_kakao', kind:'reject' },
         { label:'“이번 주 다 바빠요 / 나중에 연락할게요”', to:'s5_busy', kind:'reject' },
         { label:'“가족이랑 상의해 보고 연락드릴게요”', to:'s5_family', kind:'choice' },
@@ -770,8 +783,9 @@
       html:function(v){
         return '<p>좋습니다! 그럼 <mark class="hl money">[날짜/시간/장소]</mark>로 잡겠습니다. 커피는 제가 준비할게요.<br>달력에 <mark class="hl">\'[날짜 시간] 보험교통정리 박가람 전문가 미팅\'</mark> 꼭 적어 두시고, 잠시 후 보내 드리는 카톡에 <mark class="hl">\'확인했습니다\'</mark> 한 줄만 회신 부탁드립니다. ○○일에 뵙겠습니다!</p>';
       },
+      prompt:'약속 확정되면 누르세요',
       buttons:[
-        { label:'✔ 약속 확정 완료 — 다음 고객 처음부터', to:'s1_main', kind:'done', reset:true }
+        { label:'✔ 약속 확정 완료 · 다음 고객 처음부터', to:'s1_main', kind:'done', reset:true }
       ]
     },
 
@@ -779,10 +793,10 @@
       step:5, chip:'5단계 · 카톡으로 보내 달라고 할 때',
       tips:['안전 + 20년 차이 · 다시 2지선다'],
       html:function(v){
-        return '<p>저도 카톡으로 끝나면 이동 안 해도 돼서 편한데요, 정확한 조회는 <mark class="hl">본인 인증·민감 정보</mark>가 들어가서 안전상 직접 뵙고 봐야 합니다. 30분만 안 보시면 <mark class="hl money">20년에 몇백만 원 차이</mark>가 날 수 있어요. 그럼 <mark class="hl">[○요일]</mark>이 나으세요, <mark class="hl">[○요일]</mark>이 나으세요?</p>';
+        return '<p>저도 카톡으로 끝나면 이동 안 해도 돼서 편한데요, 정확한 조회는 <mark class="hl">본인 인증·민감 정보</mark>가 들어가서 안전상 직접 뵙고 봐야 합니다. 30분만 안 보셔도 <mark class="hl money">20년에 몇백만 원 차이</mark>가 날 수 있어요. 그럼 <mark class="hl">[○요일]</mark>이 나으세요, <mark class="hl">[○요일]</mark>이 나으세요?</p>';
       },
       buttons:[
-        { label:'날짜 잡힘 → 확정 대사', to:'s5_yes', kind:'primary' },
+        { label:'“네, 그때가 편해요” · 약속 확정', to:'s5_yes', kind:'primary' },
         { label:'“이번 주 다 바빠요”', to:'s5_busy', kind:'reject' }
       ]
     },
@@ -794,7 +808,7 @@
         return '<p>많이 바쁘시죠! 그럼 다음 주 <mark class="hl money">[○요일 저녁 7시]</mark>랑 <mark class="hl money">[토요일 오전 11시]</mark> 중엔 어떠세요? <mark class="hl warn">병원비 청구는 3년 지나면 그냥 사라져서</mark>, 시간 나실 때 딱 30분만 비워 두시는 게 훨씬 이득입니다.</p>';
       },
       buttons:[
-        { label:'날짜 잡힘 → 확정 대사', to:'s5_yes', kind:'primary' },
+        { label:'“네, 그때가 편해요” · 약속 확정', to:'s5_yes', kind:'primary' },
         { label:'“가족이랑 상의해 보고…”', to:'s5_family', kind:'choice' }
       ]
     },
@@ -803,10 +817,10 @@
       step:5, chip:'5단계 · 가족과 상의하겠다',
       tips:['가족 동반으로 저녁·주말 제안'],
       html:function(v){
-        return '<p>너무 좋죠! 혼자 보시는 것보다 가족분과 같이 보시는 게 훨씬 낫습니다. 혹시 <mark class="hl">가족분도 같이 편하신 저녁 시간이나 주말</mark>로 잡아서 두 분 다 속 시원하게 확인해 드릴까요?</p>';
+        return '<p>너무 좋죠! 혼자 보시는 것보다 가족분과 같이 보시는 게 훨씬 낫습니다. 혹시 같이 편하신 <mark class="hl">저녁 시간이나 주말</mark>로 잡아서, 두 분 다 속 시원하게 확인해 드릴까요?</p>';
       },
       buttons:[
-        { label:'날짜 잡힘 → 확정 대사', to:'s5_yes', kind:'primary' },
+        { label:'“네, 그때가 편해요” · 약속 확정', to:'s5_yes', kind:'primary' },
         { label:'“이미 담당자 있어요 / 가입 부담스러워요”', to:'s5_manager', kind:'reject' }
       ]
     },
@@ -815,10 +829,10 @@
       step:5, chip:'5단계 · 담당자 있음 / 가입 부담',
       tips:['3자 필터 강조 · 다시 2지선다'],
       html:function(v){
-        return '<p>잘 챙겨 두셨네요! 오늘 만남은 가입하러 오시는 자리가 아니라, <mark class="hl">내 돈 새는 구멍 없는지 제3자 필터 한 번만</mark> 거쳐 보는 겁니다. 문제없으면 담당자분께 잘하셨다고 박수 쳐 드리고 끝낼게요. <mark class="hl money">[○요일]</mark>이랑 <mark class="hl money">[○요일]</mark> 중 언제가 편하세요?</p>';
+        return '<p>아, 그렇군요! 오늘 만남은 가입하러 오시는 자리가 아니라, <mark class="hl">내 돈 새는 구멍 없는지 제3자 필터 한 번만</mark> 거쳐 보는 겁니다. 문제없으면 담당자분께 잘하셨다고 박수 쳐 드리고 끝낼게요. <mark class="hl money">[○요일]</mark>이랑 <mark class="hl money">[○요일]</mark> 중 언제가 편하세요?</p>';
       },
       buttons:[
-        { label:'날짜 잡힘 → 확정 대사', to:'s5_yes', kind:'primary' },
+        { label:'“네, 그때가 편해요” · 약속 확정', to:'s5_yes', kind:'primary' },
         { label:'“이번 주 다 바빠요”', to:'s5_busy', kind:'reject' }
       ]
     }
@@ -830,7 +844,7 @@
       no:'①', label:'왜 무료로 해 주는 거예요?', sub:'수상한데요?',
       tips:['선제 거절처리 · 제휴 이벤트 + 100명 중 20명'],
       html:function(v){
-        return '<p>맞습니다, 당연히 궁금하실 수 있죠!<br>사실 완전히 공짜는 아니고, 처음 안내받으신 것처럼 저희가 <mark class="hl">외부 제휴사와 파트너십을 맺고 소정의 컨설팅 비용을 이미 지원받고</mark> 있어서 ' + v.name + '님께는 별도 비용 부담 없이 무료로 진행해 드리는 겁니다.<br>회사 지원으로 진행하다 보니 모든 분께 다 해 드리진 못하고 <mark class="hl">100분 중 20분 정도만 선정</mark>해서 도와드리고 있는데, 이번에 잘 선정되셨습니다. 안심하셔도 돼요!</p>';
+        return '<p>맞아요, 당연히 궁금하실 수 있죠!<br>사실 완전히 공짜는 아니고, 처음 안내받으신 것처럼 저희가 <mark class="hl">외부 제휴사와 파트너십을 맺고 소정의 컨설팅 비용을 이미 지원받고</mark> 있어서 ' + v.name + '님께는 별도 비용 부담 없이 무료로 진행해 드리는 겁니다.<br>다만 회사 지원으로 진행하다 보니 모든 분께 다 해 드리진 못하고 <mark class="hl">100명 중 20명 정도만</mark> 모셔서 도와드리고 있는데, 이번에 운 좋게 포함되셨어요. 안심하셔도 돼요!</p>';
       }
     },
     {
@@ -840,14 +854,14 @@
         var money = v.has
           ? '지금 월 <mark class="hl money">' + v.m + '</mark>씩이면 20년에 <mark class="hl money">' + v.t + '</mark>인데,'
           : '지금 내시는 보험료도 20년이면 <mark class="hl money">수천만 원</mark>인데,';
-        return '<p>그렇게 생각하실 수 있죠! 저도 전화나 카톡으로 끝나면 이동 안 해도 되니 훨씬 편합니다.<br>그런데 정확한 보장 분석을 하려면 ' + v.name + '님 보험 내역을 열어야 하고, 거기엔 <mark class="hl">본인 인증과 민감한 개인정보</mark>가 들어가서 안전상 직접 뵙고 진행해야 합니다.<br>게다가 ' + v.name + '님, 마트에서 몇천 원짜리 물건 하나 살 때도 비교하고 따져 보시잖아요? ' + money + ' 한 달에 2~3만 원만 줄여도 20년에 수백만 원 차이가 납니다.<br>참고로 <mark class="hl">표적항암치료비나 치매 요양병원 입원비 하루에 얼마 나오시는지</mark> 혹시 알고 계세요? 이런 핵심 내용은 직접 보시면서 30분만 정확히 짚어 보시는 게 훨씬 이득입니다.</p>';
+        return '<p>그렇게 생각하실 수 있죠! 저도 전화나 카톡으로 끝나면 이동 안 해도 되니 훨씬 편하죠.<br>그런데 정확한 보장 분석을 하려면 ' + v.name + '님 보험 내역을 열어 봐야 하고, 거기엔 <mark class="hl">본인 인증과 민감한 개인정보</mark>가 들어가서 안전상 직접 뵙고 진행해야 합니다.<br>게다가 마트에서 몇 천 원짜리 물건 하나 살 때도 비교하고 따져 보시잖아요? ' + money + ' 한 달에 2~3만 원만 줄여도 20년이면 수백만 원 차이가 납니다.<br>참고로 <mark class="hl">표적항암치료비나 치매 요양병원 입원비</mark>가 하루에 얼마 나오시는지 혹시 알고 계세요? 이런 핵심 내용은 직접 보시면서 30분만 정확히 짚어 보시는 게 훨씬 이득입니다.</p>';
       }
     },
     {
       no:'③', label:'결국 보험 가입해야 하는 거 아니에요?', sub:'부담스러워요',
       tips:['가입 강요 아님 + 용종 150만 vs 50만'],
       html:function(v){
-        return '<p>아~ 보험 새로 들라고 할까 봐 부담스러우시죠? 충분히 이해합니다.<br>먼저 말씀드리면, 저희 만남의 가장 큰 목적은 <mark class="hl">현재 보장 정확히 확인</mark>입니다. 가입을 강요하는 자리가 절대 아니에요.</p>' +
+        return '<p>아~ 보험 새로 들라고 할까 봐 부담스러우시죠? 충분히 이해합니다.<br>먼저 말씀드리면, 이번 만남의 목적은 <mark class="hl">현재 보장을 정확히 확인</mark>해 드리는 거예요. 가입을 강요하는 자리는 절대 아니에요.</p>' +
           '<p>다만 하나만 생각해 보시면, 만약 검진받아서 <mark class="hl">대장 용종을 떼셨는데</mark> 남들은 보험에서 <mark class="hl money">150만 원</mark>을 받는데 ' + v.name + '님만 <mark class="hl warn">50만 원 받거나 아예 못 받는 상황</mark>이 오면 너무 억울하시잖아요.<br>그래서 미리 잘 준비돼 있는지 확인만 해 드리는 거고요. <mark class="hl">이미 잘 짜여 있으면 제가 굳이 새로 권해 드릴 이유가 없습니다.</mark> 보시고 부족한 게 있으면 그때 최종 선택은 당연히 ' + v.name + '님이 하시는 거니 편하게 들어만 보세요!</p>';
       }
     },
@@ -855,7 +869,7 @@
       no:'④', label:'시간 없어요 / 바빠요 / 나중에 할게요', sub:'바빠요',
       tips:['앵무새 공감 + 놓칠 뻔한 보험금 50~60만 원'],
       html:function(v){
-        return '<p>아, 많이 바쁘시군요! 혹시 <mark class="hl">퇴근 후 저녁 시간대</mark>에는 잠깐 여유가 있으실까요?<br>사실 지난주에도 바쁘다고 미루시다가 딱 만나 뵌 분이 계셨는데, <mark class="hl money">놓칠 뻔한 보험금 50~60만 원</mark>을 그대로 찾아 드려서 정말 고마워하셨어요.<br>' + v.name + '님, 똑같은 보험료를 내고 똑같이 용종을 떼는데 <mark class="hl">친구는 150만 원 받고 나만 50만 원 받거나 못 받으면</mark> 정말 화나시잖아요. 적어도 그런 일은 없어야 하니까, 바쁘실수록 딱 30분만 투자해서 확인해 두시는 게 맞습니다.</p>';
+        return '<p>아, 바쁘시군요! 혹시 <mark class="hl">퇴근 후 저녁 시간대</mark>에는 잠깐 여유가 있으실까요?<br>사실 지난주에도 바쁘다고 미루시다가 딱 만나 뵌 분이 계셨는데, <mark class="hl money">놓칠 뻔한 보험금 50~60만 원</mark>을 그대로 찾아 드려서 정말 고마워하셨어요.<br>' + v.name + '님, 똑같은 보험료를 내고 똑같이 용종을 떼는데 <mark class="hl">친구는 150만 원 받고 나만 50만 원 받거나 못 받으면</mark> 정말 화나시잖아요. 적어도 그런 일은 없어야 하니까, 바쁘실수록 딱 30분만 투자해서 확인해 두시는 게 맞습니다.</p>';
       }
     },
     {
@@ -865,15 +879,15 @@
         var money = v.has
           ? '지금 한 달에 <mark class="hl money">' + v.m + '</mark>씩 20년이면 <mark class="hl money">' + v.t + '</mark>인데,'
           : '지금 내시는 보험료가 20년이면 <mark class="hl money">수천만 원</mark>인데,';
-        return '<p>네, 맞습니다! 솔직히 평소에 보험에 관심 있으신 분이 얼마나 되겠어요. 저도 마찬가지예요.<br>그런데 ' + v.name + '님, <mark class="hl">보험에는 관심 없으셔도 \'내 돈 손해 보는 것\'은 정말 싫으시잖아요?</mark> 대한민국 사람 누구나 그렇거든요.<br>' + money + ' 내가 낸 돈 제대로 받을 수 있는지 확인만 해 보시라는 겁니다. 잘 돼 있으면 <mark class="hl">\'아주 잘 돼 있습니다\'</mark> 하고 바로 끝낼게요!</p>';
+        return '<p>네, 맞아요! 솔직히 평소에 보험에 관심 있으신 분이 얼마나 되겠어요. 저도 마찬가지예요.<br>그런데 ' + v.name + '님, <mark class="hl">보험에는 관심 없으셔도 \'내 돈 손해 보는 것\'은 정말 싫으시잖아요?</mark> 누구나 그렇죠.<br>' + money + ' 내가 낸 돈 제대로 받을 수 있는지 확인만 해 보시라는 겁니다. 잘 돼 있으면 <mark class="hl">\'아주 잘 돼 있습니다\'</mark> 하고 바로 끝낼게요!</p>';
       }
     },
     {
       no:'⑥', label:'이미 담당자 있어요', sub:'최근에 지인한테 리모델링했어요',
       tips:['칭찬 + 제3자 필터 + 전문성 질문 1개'],
       html:function(v){
-        return '<p>아! 지인분께 최근에 잘 챙겨 받으셨군요! 정말 잘하셨습니다.</p>' +
-          '<p>그런데 제가 현장에서 상담해 보면, 지인분께 최근에 하셨는데도 <mark class="hl">부족한 부분이나 의외로 잘못 설계된 특약</mark>이 나오는 경우가 꽤 있더라고요. 물론 ' + v.name + '님께 꼭 그렇다는 건 아니지만, <mark class="hl">\'혹시나\' 하는 건 한 번쯤 객관적으로 점검해 볼 만하잖아요.</mark><br>제가 <mark class="hl">전 보험사 특약을 1원 단위까지 비교</mark>해서 <mark class="hl">\'필터(검증)\' 역할만</mark> 해 드릴게요. 딱 10분~30분만 보시고 문제없으면 지인분께 정말 잘하셨다고 제가 오히려 박수 쳐 드리겠습니다.<br>한 가지만 여쭤볼게요 — 지금 실비로 <mark class="hl">백내장 렌즈 삽입술</mark> 보장 정확히 되는지, 혹시 체크해 두셨을까요? 이런 걸 꼼꼼히 챙겨 줄 수 있는 사람한테 한 번 더 검증받으시면 100%, 200% 속 시원하실 거예요.</p>';
+        return '<p>아, 지인분께 잘 챙겨 받으셨군요! 정말 잘하셨어요.</p>' +
+          '<p>그런데 제가 현장에서 상담해 보면, 최근에 지인분께 하셨는데도 <mark class="hl">부족한 부분이나 의외로 잘못 설계된 특약</mark>이 나오는 경우가 꽤 있더라고요. 물론 ' + v.name + '님께 꼭 그렇다는 건 아니지만, <mark class="hl">\'혹시나\' 하는 건 한 번쯤 객관적으로 점검해 볼 만하잖아요.</mark><br>제가 <mark class="hl">전 보험사 특약을 1원 단위까지 비교</mark>해서 <mark class="hl">\'필터(검증)\' 역할만</mark> 해 드릴게요. 딱 10분~30분만 보시고 문제없으면 지인분께 정말 잘하셨다고 제가 오히려 박수 쳐 드리겠습니다.<br>한 가지만 여쭤볼게요 — 지금 실비로 <mark class="hl">백내장 렌즈 삽입술</mark> 보장 정확히 되는지, 혹시 체크해 두셨을까요? 이런 걸 꼼꼼히 챙겨 줄 수 있는 사람한테 한 번 더 검증받으시면 100%, 200% 속 시원하실 거예요.</p>';
       }
     },
     {
@@ -881,9 +895,9 @@
       tips:['절대 “녹취록 있는데요!” 따지지 말 것 — 불신만 커짐'],
       html:function(v){
         var money = v.has
-          ? '요즘 월 보험료 <mark class="hl money">' + v.m + '</mark> 내시는 분들 중에서'
-          : '요즘 보험료 내시는 분들 중에서';
-        return '<p>아, 요즘 워낙 전화나 광고가 많아서 기억 안 나실 수 있어요!<br><mark class="hl">○월 ○일경</mark>에 <mark class="hl">[보장분석]</mark> 쪽으로 접수된 내역이 있어서 안내차 연락드렸습니다.<br>부담스러우시면 그냥 지금 확인만 해 드릴게요 — ' + money + ' <mark class="hl">중복으로 새는 돈</mark>이 많아서…</p>';
+          ? '요즘 월 보험료 <mark class="hl money">' + v.m + '</mark> 내시는 분들 중에'
+          : '요즘 보험료 내시는 분들 중에';
+        return '<p>아, 요즘 워낙 전화나 광고가 많아서 기억 안 나실 수 있어요!<br><mark class="hl">○월 ○일경</mark>에 <mark class="hl">[보장분석]</mark> 쪽으로 접수된 내역이 있어서 안내드리려고 연락드렸어요.<br>부담스러우시면 그냥 지금 확인만 해 드릴게요 — ' + money + ' <mark class="hl">중복으로 새는 돈</mark>이 많은 경우가 꽤 있어서…</p>';
       }
     },
     {
@@ -891,9 +905,9 @@
       tips:['끊지 말고 즉시 2지선다 · “오늘 8시 vs 내일 7시”'],
       html:function(v){
         var money = v.has
-          ? '현재 월 <mark class="hl money">' + v.m + '</mark> 내고 계시면…'
-          : '지금 내고 계신 보험료가 20년이면 <mark class="hl money">수천만 원</mark>인데…';
-        return '<p>네, 알겠습니다! 그럼 ' + v.name + '님께서 편하신 시간이 <mark class="hl money">오늘 저녁 8시</mark>가 나으세요, 아니면 <mark class="hl money">내일 저녁 7시</mark>가 나으세요?</p>' +
+          ? '지금 월 <mark class="hl money">' + v.m + '</mark> 내고 계시는 거, 여기서 새는 돈이 있는지만요.'
+          : '지금 내고 계신 보험료, 20년이면 <mark class="hl money">수천만 원</mark>인데 여기서 새는 돈이 있는지만요.';
+        return '<p>네, 알겠습니다! 그럼 <mark class="hl money">오늘 저녁 8시</mark>가 나으세요, 아니면 <mark class="hl money">내일 저녁 7시</mark>가 나으세요?</p>' +
           '<p><span class="aside">(어물쩍 넘어가면)</span> 제가 일정이 빨리 차서 다시 전화드려도 연결이 잘 안 되는 경우가 많거든요. 그냥 지금 <mark class="hl">30초만</mark> 딱 핵심 말씀드리고 끊을게요 — ' + money + '</p>';
       }
     }
@@ -989,7 +1003,7 @@
         tips +
       '</div>' +
       '<div class="script">' + s.html(v) + '</div>' +
-      '<div class="prompt"><span>고객이 이렇게 말했어요</span><em>👇</em></div>' +
+      '<div class="prompt"><span>' + (s.prompt || '고객이 이렇게 말했어요') + '</span><em>👇</em></div>' +
       '<div class="btns">' + s.buttons.map(function(b, i){ return btnHtml(b, i, i === wideIdx); }).join('') + '</div>';
 
     stage.querySelectorAll('.btns .btn').forEach(function(el){
@@ -1072,7 +1086,7 @@
         '<div class="script">' + r.html(v) + '</div>';
       modalFoot.innerHTML =
         '<button type="button" class="mbtn neutral" data-rback="1">← 다른 거절 보기</button>' +
-        '<button type="button" class="mbtn primary" data-goS5="1">약속 잡기(5단계)로 이동 →</button>';
+        '<button type="button" class="mbtn primary" data-goS5="1">약속 잡으러 가기 →</button>';
     }
   }
 
