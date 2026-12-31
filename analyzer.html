@@ -186,6 +186,46 @@
     flex:none;width:34px;height:34px;border-radius:10px;border:none;background:#fff;
     color:var(--muted);font-weight:800;cursor:pointer;box-shadow:0 1px 4px rgba(20,33,61,.12);
   }
+
+  /* (선택) 가입 시점 약관 PDF 함께 올리기 */
+  .terms-box{margin-top:14px;border:1px solid var(--sky-line);border-radius:16px;background:#F8FBFF;padding:14px}
+  .terms-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .terms-head > div{min-width:0}
+  .terms-t{font-size:14.5px;font-weight:800;color:var(--ink);line-height:1.35;letter-spacing:-.1px}
+  .terms-s{margin-top:2px;font-size:12px;font-weight:700;color:var(--muted);line-height:1.5}
+  .terms-count{flex:none;font-size:12px;font-weight:800;color:#1C4BD4;background:var(--sky-soft);border:1px solid var(--sky-line);border-radius:999px;padding:4px 10px;white-space:nowrap;line-height:1.4}
+  .terms-count[hidden]{display:none}
+  .terms-count.warn{color:#8A5200;background:var(--amber-soft);border-color:var(--amber-line)}
+  .terms-drop{
+    display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+    margin-top:10px;padding:13px 12px;border:1.5px dashed #B9CBF0;border-radius:13px;
+    background:#fff;cursor:pointer;text-align:center;transition:border-color .15s, background .15s;
+  }
+  .terms-drop:hover,.terms-drop.over{border-color:var(--sky2);background:#EAF2FF}
+  .terms-drop:focus-visible{outline:3px solid rgba(58,134,255,.45);outline-offset:2px}
+  .tdrop-ic{font-size:19px;line-height:1}
+  .tdrop-t{font-size:13px;font-weight:800;color:var(--body);line-height:1.45;min-width:0}
+  .tdrop-t .u{color:var(--sky);text-decoration:underline;text-underline-offset:3px}
+  .terms-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+  .terms-list:empty{margin-top:0}
+  .trow{display:flex;align-items:flex-start;gap:8px;background:#fff;border:1px solid var(--sky-line);border-radius:12px;padding:9px 10px;min-width:0}
+  .trow-ic{flex:none;font-size:18px;line-height:1.35}
+  .trow-meta{flex:1;min-width:0}
+  .trow-name{font-size:13.5px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .trow-size{font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.45}
+  .trow-size.big{color:#8A5200}
+  .trow-memo{
+    width:100%;margin-top:6px;font-family:inherit;font-size:13px;font-weight:700;color:var(--ink);
+    background:#F6F9FF;border:1.5px solid var(--sky-line);border-radius:10px;padding:7px 10px;min-height:38px;outline:none;
+  }
+  .trow-memo::placeholder{color:#93A0B8;font-weight:600;font-size:12px}
+  .trow-memo:focus{border-color:var(--sky2);box-shadow:0 0 0 3px rgba(58,134,255,.18);background:#fff}
+  .trow-x{flex:none;width:34px;height:34px;border-radius:10px;border:none;background:#fff;color:var(--muted);font-weight:800;cursor:pointer;box-shadow:0 1px 4px rgba(20,33,61,.12)}
+  .trow-x:active{transform:scale(.96)}
+  .terms-warn{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--amber-soft);border:1px solid var(--amber-line);font-size:12.5px;font-weight:700;color:#7A5200;line-height:1.6;overflow-wrap:anywhere}
+  .terms-warn[hidden]{display:none}
+  .terms-note{margin:10px 0 0;font-size:12px;font-weight:600;color:var(--muted);line-height:1.6}
+  .terms-note b{color:var(--body)}
   .actions{display:flex;gap:10px;margin-top:14px}
 
   .progress-box{margin-top:14px;background:#F8FAFE;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
@@ -226,6 +266,14 @@
   .result-meta{font-size:12.5px;font-weight:700;color:var(--muted)}
   .result-meta b{color:var(--body)}
   .result-btns{display:flex;gap:8px;flex-wrap:wrap}
+  .terms-used{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .terms-used[hidden]{display:none}
+  .tu-chip{
+    display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:800;color:#0B6E4C;
+    background:var(--green-soft);border:1px solid var(--green-line);border-radius:999px;padding:6px 12px;white-space:nowrap;line-height:1.4;
+  }
+  .tu-chip b{color:#0B6E4C}
+  .tu-names{font-size:12px;font-weight:700;color:var(--muted);min-width:0;overflow-wrap:anywhere;line-height:1.5}
   .print-head{display:none}
 
   .res-card{padding:22px 24px}
@@ -396,6 +444,13 @@
   }
   .cl-ver span{min-width:0;overflow-wrap:anywhere}
   .cl-ver b{color:#8A5200}
+  .cl-ev{margin-top:10px;background:var(--green-soft);border:1px solid var(--green-line);border-radius:12px;padding:10px 12px;min-width:0}
+  .cl-ev-src{font-size:12px;font-weight:800;color:#0B6E4C;line-height:1.55;overflow-wrap:anywhere}
+  .cl-ev-dot{color:#79C2A8;font-weight:800}
+  .cl-ev-q{
+    margin-top:5px;font-size:13px;font-weight:700;color:#134E3A;line-height:1.6;overflow-wrap:anywhere;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+  }
 
   /* 일반 보장분석지에 안 나오는 상담 핵심 포인트 */
   .cpts{display:flex;flex-direction:column;gap:10px}
@@ -469,6 +524,9 @@
     .result-btns{width:100%}
     .result-btns .btn{flex:1}
     .drop{padding:22px 12px}
+    .terms-box{padding:12px 10px}
+    .trow{padding:8px}
+    .tu-names{width:100%}
     .cl-foot{flex-direction:column;align-items:flex-start;gap:6px}
     .cl-src{white-space:normal}
     .cl-top .badge{align-self:flex-start}
@@ -524,6 +582,10 @@
     .sources li{ padding:5px 8px; }
     .cl-stats, .cl-filters, #clauseFilterEmpty{ display:none !important; }
     .clause.filt-out{ display:block !important; }
+    .cl-ev{ background:#E6F7F0 !important; break-inside:avoid; }
+    .cl-ev-q{ display:block !important; -webkit-line-clamp:unset !important; overflow:visible !important; }
+    .terms-used{ margin:0 0 8px; }
+    .tu-chip{ border:1px solid #999 !important; }
     .badge.trunc, .badge.normal{ border:1px solid #999 !important; }
     .cpts{ gap:6px; }
     .cpt{ box-shadow:none; break-inside:avoid; padding:9px 11px; }
@@ -624,6 +686,25 @@
       <button class="fc-x" id="fileClear" type="button" aria-label="선택한 파일 지우기">✕</button>
     </div>
 
+    <!-- (선택) 가입 시점 약관 PDF 함께 올리기 (v3.1) -->
+    <div class="terms-box" id="termsBox">
+      <div class="terms-head">
+        <div>
+          <div class="terms-t">📎 (선택) 가입 시점 약관 PDF 함께 올리기</div>
+          <div class="terms-s">여러 개 추가 가능 · 최대 6개 권장 · 파일당 20MB 이하 · 드래그앤드롭 또는 눌러서 선택</div>
+        </div>
+        <span class="terms-count" id="termsCount" hidden></span>
+      </div>
+      <div class="terms-drop" id="termsDrop" role="button" tabindex="0" aria-label="약관 PDF 파일 여러 개 선택 또는 끌어다 놓기">
+        <input id="termsInput" type="file" accept="application/pdf,.pdf" multiple hidden>
+        <span class="tdrop-ic" aria-hidden="true">📚</span>
+        <span class="tdrop-t">약관 PDF를 여기에 끌어다 놓거나 <span class="u">눌러서 여러 개 선택</span></span>
+      </div>
+      <div class="terms-list" id="termsList"></div>
+      <div class="terms-warn" id="termsWarn" hidden role="status" aria-live="polite"></div>
+      <p class="terms-note">보험사 공시실에서 내려받은 약관 PDF를 같이 올리면, 추측이 아니라 <b>실제 약관 원문 문구</b>를 근거로 지급·면책·감액 조건을 분석합니다. (파일은 브라우저에서 Gemini API로 직접 전송되며 저장소에 저장되지 않습니다.)</p>
+    </div>
+
     <div class="actions">
       <button id="analyzeBtn" class="btn primary btn-big" type="button" disabled>분석 시작</button>
       <button id="demoBtn" class="btn btn-big" type="button">샘플 보기</button>
@@ -665,6 +746,8 @@
     </div>
 
     <div class="print-head">보험교통정리 · 보장분석 PDF 해석기 <span id="printMeta"></span></div>
+
+    <div class="terms-used" id="termsUsed" hidden></div>
 
     <div id="resultBody" style="display:flex;flex-direction:column;gap:14px"></div>
   </section>
@@ -860,6 +943,12 @@
 
   /* ══════════════ 상태 ══════════════ */
   var selectedFile = null;
+  var termsFiles = [];   // [{id, file, memo}] — (선택) 함께 올리는 약관 PDF 목록 (브라우저 메모리에만 존재)
+  var termsSeq = 0;
+  var TERMS_MAX_COUNT = 6;
+  var TERMS_MAX_BYTES = 20 * 1024 * 1024;   // 파일당 상한
+  var TERMS_WARN_BYTES = 15 * 1024 * 1024;  // 파일당 경고
+  var TOTAL_WARN_BYTES = 40 * 1024 * 1024;  // 보장분석 + 약관 합계 경고
   var analyzing = false;
   var lastResult = null;
   var lastRawText = '';
@@ -955,12 +1044,14 @@
     $('fileSize').textContent = (Math.round(f.size / 1024 * 10) / 10).toLocaleString('ko-KR') + ' KB · 분석 준비됨';
     $('fileChip').hidden = false;
     $('analyzeBtn').disabled = false;
+    updateTermsSummary();
   }
   function clearFile(){
     selectedFile = null;
     $('fileInput').value = '';
     $('fileChip').hidden = true;
     $('analyzeBtn').disabled = true;
+    updateTermsSummary();
   }
   $('drop').addEventListener('click', function(){ $('fileInput').click(); });
   $('drop').addEventListener('keydown', function(e){
@@ -984,6 +1075,103 @@
     setFile(f);
   });
   $('fileClear').addEventListener('click', function(e){ e.stopPropagation(); clearFile(); hideMsg(); });
+
+  /* ══════════════ (선택) 약관 PDF 여러 개 추가 / 메모 / 삭제 ══════════════ */
+  function fmtMB(bytes){
+    if (bytes < 1048576) return (Math.round(bytes / 1024 * 10) / 10).toLocaleString('ko-KR') + 'KB';
+    return (Math.round(bytes / 1048576 * 10) / 10).toLocaleString('ko-KR') + 'MB';
+  }
+  function isPdfFile(f){ return !!f && ((f.type === 'application/pdf') || /\.pdf$/i.test(f.name || '')); }
+  function termsTotalBytes(){ return termsFiles.reduce(function(a, t){ return a + t.file.size; }, 0); }
+  function addTermsFiles(fileList){
+    hideMsg();
+    var arr = Array.prototype.slice.call(fileList || []);
+    if (!arr.length) return;
+    var errs = [];
+    arr.forEach(function(f){
+      if (!isPdfFile(f)){ errs.push('PDF만 올릴 수 있음: ' + (f.name || '이름 없음')); return; }
+      if (f.size > TERMS_MAX_BYTES){ errs.push('너무 큼(' + fmtMB(f.size) + '): ' + f.name + ' — 약관 PDF는 파일당 20MB 이하'); return; }
+      var dup = termsFiles.some(function(t){ return t.file.name === f.name && t.file.size === f.size && t.file.lastModified === f.lastModified; });
+      if (dup) return; // 같은 파일은 한 번만
+      if (termsFiles.length >= TERMS_MAX_COUNT){ errs.push('약관 PDF는 최대 ' + TERMS_MAX_COUNT + '개까지 함께 올릴 수 있음(초과분 제외: ' + f.name + ')'); return; }
+      termsSeq++;
+      termsFiles.push({ id:'t' + termsSeq, file:f, memo:'' });
+    });
+    renderTermsList();
+    if (errs.length) showMsg('err', errs.join(' / '));
+  }
+  function removeTermsFile(id){
+    termsFiles = termsFiles.filter(function(t){ return t.id !== id; });
+    renderTermsList();
+  }
+  function renderTermsList(){
+    var list = $('termsList');
+    list.innerHTML = termsFiles.map(function(t){
+      var big = t.file.size > TERMS_WARN_BYTES;
+      return '<div class="trow" data-term-id="' + esc(t.id) + '">'
+        + '<span class="trow-ic" aria-hidden="true">📄</span>'
+        + '<div class="trow-meta">'
+        + '<div class="trow-name" title="' + esc(t.file.name) + '">' + esc(t.file.name) + '</div>'
+        + '<div class="trow-size' + (big ? ' big' : '') + '">' + esc(fmtMB(t.file.size)) + (big ? ' · 큰 파일 — 요청이 거절될 수 있음' : '') + '</div>'
+        + '<input class="trow-memo" type="text" maxlength="120" data-memo-id="' + esc(t.id) + '" value="' + esc(t.memo) + '" placeholder="계약명·보험사·버전코드 메모(선택) 예: 현대해상 Hi2301 2023.01" aria-label="' + esc(t.file.name) + ' 메모">'
+        + '</div>'
+        + '<button class="trow-x" type="button" data-del-id="' + esc(t.id) + '" aria-label="' + esc(t.file.name) + ' 삭제">✕</button>'
+        + '</div>';
+    }).join('');
+    updateTermsSummary();
+  }
+  function updateTermsSummary(){
+    var cnt = $('termsCount'), warn = $('termsWarn');
+    if (!cnt || !warn) return;
+    var n = termsFiles.length;
+    var tBytes = termsTotalBytes();
+    var allBytes = tBytes + (selectedFile ? selectedFile.size : 0);
+    var bigNames = termsFiles.filter(function(t){ return t.file.size > TERMS_WARN_BYTES; }).map(function(t){ return t.file.name; });
+    var overTotal = allBytes > TOTAL_WARN_BYTES;
+    var any = (bigNames.length > 0) || overTotal;
+    cnt.hidden = !n;
+    cnt.className = 'terms-count' + (any ? ' warn' : '');
+    cnt.textContent = n ? ('약관 ' + n + '개 · ' + fmtMB(tBytes) + (overTotal ? ' · 전체 ' + fmtMB(allBytes) : '')) : '';
+    var msgs = [];
+    if (bigNames.length) msgs.push('⚠️ 15MB를 넘는 약관 파일: ' + bigNames.join(', ') + ' — 큰 파일은 Gemini 요청이 거절될 수 있습니다. 가능하면 가벼운 약관 PDF로 올려 주세요.');
+    if (overTotal) msgs.push('⚠️ 보장분석 + 약관 PDF 총합이 40MB를 넘습니다(현재 ' + fmtMB(allBytes) + '). Gemini는 요청 전체 크기에도 한도가 있어 실패할 수 있으니 약관 PDF 수를 줄이거나 가벼운 파일로 다시 올려 주세요.');
+    warn.hidden = !msgs.length;
+    warn.innerHTML = msgs.map(esc).join('<br>');
+  }
+  $('termsDrop').addEventListener('click', function(){ $('termsInput').click(); });
+  $('termsDrop').addEventListener('keydown', function(e){
+    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); $('termsInput').click(); }
+  });
+  $('termsInput').addEventListener('change', function(e){
+    addTermsFiles(e.target.files);
+    e.target.value = '';
+  });
+  ['dragenter','dragover'].forEach(function(ev){
+    $('termsDrop').addEventListener(ev, function(e){ e.preventDefault(); e.stopPropagation(); $('termsDrop').classList.add('over'); });
+  });
+  ['dragleave','dragend'].forEach(function(ev){
+    $('termsDrop').addEventListener(ev, function(e){ e.preventDefault(); e.stopPropagation(); $('termsDrop').classList.remove('over'); });
+  });
+  $('termsDrop').addEventListener('drop', function(e){
+    e.preventDefault(); e.stopPropagation();
+    $('termsDrop').classList.remove('over');
+    addTermsFiles(e.dataTransfer && e.dataTransfer.files);
+  });
+  $('termsList').addEventListener('click', function(e){
+    var t = e.target;
+    while (t && t !== this){
+      if (t.getAttribute && t.getAttribute('data-del-id')){ removeTermsFile(t.getAttribute('data-del-id')); return; }
+      t = t.parentNode;
+    }
+  });
+  $('termsList').addEventListener('input', function(e){
+    var t = e.target;
+    if (t && t.getAttribute && t.getAttribute('data-memo-id')){
+      var id = t.getAttribute('data-memo-id');
+      var v = String(t.value || '').slice(0, 120);
+      termsFiles.forEach(function(x){ if (x.id === id) x.memo = v; });
+    }
+  });
 
   /* ══════════════ 메시지 / 진행 상태 ══════════════ */
   function showMsg(kind, text){
@@ -1019,7 +1207,7 @@
   function stopElapsed(){ if (elapsedTimer){ clearInterval(elapsedTimer); elapsedTimer = null; } }
 
   /* ══════════════ 프롬프트 ══════════════ */
-  function buildPrompt(){
+  function buildPrompt(termsInfo){
     var covList = P3_GROUPS.map(function(g){
       return '[' + g.name + '] ' + g.rows.map(function(r){ return r.id + '=' + r.name + (r.daily ? '(1일당)' : ''); }).join(', ');
     }).join('\n');
@@ -1061,12 +1249,13 @@
       '   - isTruncated: 이름이 잘려 복원했으면 true, 일반 가입 담보면 false',
       '   - payout: 핵심 지급 사유 1문장. 담보명과 상세표의 지급사유 열을 근거로 "무엇을 하면 얼마를 지급하는지"만 (예: "질병으로 1~5종 수술분류표의 5종 수술을 받으면 500만원 지급.")',
       '   - exclusions: 실제 면책·감액·제외·조건 1문장. 담보명에 들어 있는 제외 문구를 우선 그대로 살리세요(예: "백내장 및 대장용종 제외", "특정암 제외", "6주 미만 진단 조건", "연간 1회한", "급여 한정"). 이름에 없으면 그 담보의 대표 면책 1개만(예: "가입 후 90일 이내 질병 면책", "4세대 실손 비급여 자기부담 30%·비급여 사용 할증"). 지급조건을 반복하지 마세요.',
-      '   - confidence: "verified" 또는 "check_policy". verified는 Google 검색(필요 시 공식 페이지 열람)으로 "그 계약의 가입 시점에 판매된 그 상품 버전"의 공식 약관·상품공시에서 이 담보의 지급조건을 실제로 확인했을 때만. 확인하지 못했으면 반드시 "check_policy". 확인 못 한 것을 verified로 올리면 안 됩니다.',
+      '   - confidence: "verified" 또는 "check_policy". verified는 Google 검색(필요 시 공식 페이지 열람)으로 "그 계약의 가입 시점에 판매된 그 상품 버전"의 공식 약관·상품공시에서 이 담보의 지급조건을 실제로 확인했을 때만(또는 첨부 약관 PDF 원문에서 직접 확인했을 때만). 확인하지 못했으면 반드시 "check_policy". 확인 못 한 것을 verified로 올리면 안 됩니다.',
+      '   - policyEvidence: 첨부 약관 PDF 원문에서 확인했을 때만 {"file":"근거 첨부 약관 파일명","clause":"조항명(예: 특별약관 제5조 지급사유)","page":"쪽·조 번호(예: p.14, 제5조①)","quote":"약관 원문 핵심 문구 1~2문장 그대로 인용"}를 채우세요. 첨부 약관에서 확인하지 않았으면 {}로 두세요.',
       '   - policyVersion: 이 담보 판정의 기준이 된 약관 버전 한 줄 (예: "현대해상 Hi2301 · 2023년 1월 판매본", "DB생명 2301 · 2023년 1월 판매본"). 확인 못 했으면 "가입 2023-01-03 · 현대해상 Hi2301 약관 미확인"처럼.',
       '   - confidenceReason: verified면 "어느 약관(문서명·버전·판매시점)에서 확인했는지" 한 줄. check_policy면 "어떤 시점·버전의 어느 약관 원문을 증권으로 확인해야 하는지" 구체적으로(예: "2023-01 판매본 현대해상 Hi2301 약관 원문 확인 필요").',
       '   - sourceTitle: 근거 문서명(예: "현대해상 상품공시실 Hi2301 약관"), sourceUrl: 실제로 연 URL. 없으면 빈 문자열.',
       '',
-      '6. ★가입 시점 약관(판매시점 버전) 조회 — 반드시 지킬 것★',
+      '6. ★가입 시점 약관(판매시점 버전) 조회 — 반드시 지킬 것★ (첨부 약관 PDF에서 이미 확인한 계약·특약은 Google 검색보다 첨부 약관 원문을 우선 근거로 삼고, 그 계약은 검색을 반복하지 마세요.)',
       '   - 모든 계약의 startDate(가입일)와 상품명의 버전코드를 먼저 뽑으세요. 버전코드는 숫자 4자리 YYMM 형식입니다: Hi2301 → 2023년 1월 판매본, (2301) → 2023년 1월 판매본, 2101 → 2021년 1~3월 판매본, 1904 → 2019년 4월 판매본. 가입일과 코드 연도가 맞는지 확인하고 contracts[].version에 적으세요.',
       '   - 그다음 Google 검색으로 "그 가입 시점에 판매되던 버전"의 공식 약관을 찾으세요. 검색어 예시(그대로 써도 됩니다):',
       '       "{보험사} {상품명} {버전코드} 약관" / "{보험사} {상품명} {가입연월} 약관 PDF" / "{보험사} 공시실 {상품명} {버전코드}" / "{보험사} 공시실 {상품명} {가입연도} 약관" / "{보험사} 판매중지상품 {상품명} 약관" / "{보험사} 상품공시실 {상품명} {판매시점} 판매약관" / "생명보험협회 공시실 {보험사} {상품명}" / "손해보험협회 공시실 {보험사} {상품명}".',
@@ -1096,7 +1285,7 @@
       '  "totalMonthlyPremium": 0,',
       '  "coverages": {"silson_pay": null, "silson_non": null, "... 44개 키": null},',
       '  "coverageExtra": [{"name":"","amount":"","note":""}],',
-      '  "clauses": [{"raw":"","fullName":"","amount":"","contractLabel":"","isTruncated":false,"payout":"","exclusions":"","confidence":"verified|check_policy","policyVersion":"","confidenceReason":"","sourceTitle":"","sourceUrl":""}],',
+      '  "clauses": [{"raw":"","fullName":"","amount":"","contractLabel":"","isTruncated":false,"payout":"","exclusions":"","confidence":"verified|check_policy","policyVersion":"","confidenceReason":"","policyEvidence":{"file":"","clause":"","page":"","quote":""},"sourceTitle":"","sourceUrl":""}],',
       '  "consultingPoints": [{"severity":"high|medium|info","tag":"","title":"","detail":""}],',
       '  "sources": [{"title":"","url":"https://..."}],',
       '  "notes": []',
@@ -1104,6 +1293,22 @@
       '',
       '숫자는 쉼표·단위 없이 숫자로만(coverages·premium·totalMonthlyPremium). JSON 키 이름은 반드시 위 스키마 그대로 사용하세요. clauses는 상세표의 모든 행을 빠짐없이 담고, 항목당 payout·exclusions는 짧은 1문장으로 쓰세요.'
     ];
+    if (termsInfo && termsInfo.length){
+      var idx = lines.indexOf('[작성 규칙]');
+      var tblock = [
+        '[첨부 약관 PDF — 실제 가입 시점 약관 원문]',
+        '- 이 요청에는 보장분석 PDF와 함께 약관 PDF ' + termsInfo.length + '개가 첨부되어 있습니다(파일명 목록은 아래와 같음). 이 파일들은 실제 가입 시점 약관 원문입니다.',
+      ];
+      termsInfo.forEach(function(t, i){
+        tblock.push('  ' + (i + 1) + ') 파일명: ' + t.name + (t.memo ? ' · 메모: ' + t.memo : ''));
+      });
+      tblock.push('- 첨부된 약관 PDF(파일명 목록: ' + termsInfo.map(function(t){ return t.name; }).join(', ') + ')는 실제 가입 시점 약관 원문이다. 해당 계약의 특약(지급조건·면책·감액·주의사항)은 반드시 첨부된 약관 원문에서 해당 조항·쪽/조 번호를 직접 찾아 근거로 기재하고, 실제 원문에서 확인된 항목만 confidence: "verified" 및 policyEvidence 필드에 조항명·요약 원문을 표시하라. 첨부 약관에 없는 특약은 여전히 check_policy로 남겨라.');
+      tblock.push('- 어떤 계약의 약관인지는 메모에 적은 계약명·보험사·버전코드와 파일명으로 판단하세요(메모가 없으면 파일명·약관 표지의 상품명·판매시점으로 판단). 메모가 그 계약을 가리키면 그 계약에만 적용하세요.');
+      tblock.push('- 첨부 약관 원문에서 확인한 특약은 payout·exclusions도 원문 문구를 근거로 쓰고, policyVersion에는 "첨부 약관 · 파일명 · 조항/쪽"을, confidenceReason에는 어느 파일 몇 쪽 몇 조에서 확인했는지 한 줄, sourceTitle에는 첨부 파일명을, sourceUrl은 빈 문자열로 적으세요. policyEvidence는 {"file":"파일명","clause":"조항명","page":"쪽·조 번호","quote":"원문 핵심 문구 1~2문장 그대로"}로 채우세요.');
+      tblock.push('- 첨부 약관에서 확인되지 않은 특약·내용은 verified로 올리거나, 원문에 없는 조항·문구를 지어내지 마세요. 첨부 약관에 없는 특약은 (Google 검색으로 공식 약관을 확인한 경우가 아니면) check_policy로 두고 policyEvidence는 {}로 두세요.',);
+      tblock.push('');
+      if (idx >= 0) lines = lines.slice(0, idx).concat(tblock, lines.slice(idx)); else lines = lines.concat(tblock);
+    }
     return lines.join('\n');
   }
 
@@ -1127,6 +1332,7 @@
     else if (status === 429) hint = '요청 한도(쿼터)를 초과했습니다. 잠시 후 다시 시도하거나 Google AI Studio에서 사용량을 확인하세요.';
     else if (status === 403) hint = '이 키로는 해당 모델을 호출할 수 없습니다(권한·지역 제한 또는 결제 설정 확인).';
     else if (status === 404) hint = '선택한 모델을 찾을 수 없습니다. 다른 모델을 선택해 보세요.';
+    else if (status === 413 || /too large|exceeds.*(size|limit)|payload.*(size|large)|request.*size/i.test(raw)) hint = '첨부한 PDF 전체 크기가 Gemini 요청 한도를 넘었을 수 있습니다. 약관 PDF 수나 크기를 줄이거나 가벼운 PDF로 다시 시도해 주세요.';
     else if (status === 400) hint = '요청 형식 오류입니다. PDF 파일이 손상되지 않았는지 확인하거나 다른 모델로 시도해 보세요.';
     else if (status >= 500) hint = 'Google API 서버가 일시적으로 불안정합니다. 잠시 후 다시 시도해 주세요.';
     else hint = 'API 호출에 실패했습니다 (HTTP ' + status + ').';
@@ -1160,13 +1366,21 @@
       var model = $('modelSel').value;
       var groundingOn = $('groundToggle').getAttribute('aria-checked') === 'true';
       var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(apiKey);
+      // 이번 분석에 실제로 실을 약관 PDF 스냅숏 (분석 중 목록이 바뀌어도 요청과 결과 표시가 일치하도록)
+      var termsNow = termsFiles.slice();
+      var termsMeta = termsNow.map(function(t){ return { name:t.file.name, memo:str(t.memo).slice(0, 120), size:t.file.size }; });
+      var parts = [
+        { inline_data: { mime_type: 'application/pdf', data: b64 } }
+      ];
+      for (var ti = 0; ti < termsNow.length; ti++){
+        var tb64 = await fileToBase64(termsNow[ti].file);
+        parts.push({ inline_data: { mime_type: 'application/pdf', data: tb64 } });
+      }
+      parts.push({ text: buildPrompt(termsMeta) });
       var payload = {
         contents: [{
           role: 'user',
-          parts: [
-            { inline_data: { mime_type: 'application/pdf', data: b64 } },
-            { text: buildPrompt() }
-          ]
+          parts: parts
         }],
         generationConfig: {
           temperature: 0.2,
@@ -1208,7 +1422,7 @@
       }
 
       setStep(3);
-      var meta = { demo:false, model:model, groundingOn:groundingOn, grounding:grounding, research:null, researchSearched:false };
+      var meta = { demo:false, model:model, groundingOn:groundingOn, grounding:grounding, research:null, researchSearched:false, terms:termsMeta };
       var parsed = extractJson(text);
       if (parsed && looksLikeResult(parsed)){
         var normalized = normalizeResult(parsed);
@@ -1350,6 +1564,19 @@
     var s = str(v).toLowerCase();
     return /^(true|1|yes|y|예|맞|잘림|복원)/.test(s);
   }
+  function normalizeEvidence(v){
+    if (!v) return null;
+    if (typeof v === 'string'){ var s0 = str(v); return s0 ? { file:'', clause:'', page:'', quote:s0 } : null; }
+    if (typeof v !== 'object') return null;
+    var ev = {
+      file: str(v.file || v.fileName || v.filename || v.약관파일 || v.name),
+      clause: str(v.clause || v.clauseName || v.조항 || v.조항명 || v.article),
+      page: str(v.page || v.pageNo || v.pages || v.쪽 || v.위치),
+      quote: str(v.quote || v.text || v.evidence || v.summary || v.원문 || v.요약)
+    };
+    if (!ev.file && !ev.clause && !ev.page && !ev.quote) return null;
+    return ev;
+  }
   function normalizeClause(c, forceTruncated){
     c = c || {};
     return {
@@ -1363,6 +1590,7 @@
       confidence: normConf(c.confidence || c.status || c.신뢰도),
       policyVersion: str(c.policyVersion || c.policy_version || c.약관버전),
       confidenceReason: str(c.confidenceReason || c.reason || c.판정이유),
+      policyEvidence: normalizeEvidence(c.policyEvidence || c.policy_evidence || c.약관근거 || c.evidence),
       sourceTitle: str(c.sourceTitle || c.source_title || c.출처명),
       sourceUrl: str(c.sourceUrl || c.source_url || c.url || c.출처)
     };
@@ -1631,6 +1859,29 @@
     return out;
   }
 
+  /* 첨부 약관 PDF 원문에서 확인된 특약인지 판단 (약관을 실제로 첨부한 분석에서만 배지 표시) */
+  function normFileKey(s){
+    return String(s || '').toLowerCase().replace(/\.pdf$/i, '').replace(/\s+/g, '').replace(/^[0-9]+[\).\s]*/, '').replace(/[\[\]()<>《》'"“”]/g, '');
+  }
+  function evidenceFromAttachment(c, meta){
+    if (!c || c.confidence !== 'verified') return false;
+    var ev = c.policyEvidence;
+    if (!ev || (!ev.quote && !ev.clause)) return false;
+    var used = (meta && meta.terms) || [];
+    if (!used.length) return false;
+    if (ev.file){
+      var k = normFileKey(ev.file);
+      if (!k) return false;
+      return used.some(function(t){
+        var n = normFileKey(t.name);
+        if (!n) return false;
+        return k.indexOf(n) >= 0 || n.indexOf(k) >= 0;
+      });
+    }
+    // 파일명이 빠졌으면 첨부 약관이 실제로 있을 때만 근거로 인정
+    return true;
+  }
+
   /* ══════════════ 화면 렌더 ══════════════ */
   function nowLabel(){
     var d = new Date();
@@ -1657,6 +1908,19 @@
         + (meta.research ? ' · 약관 검색 <b>' + meta.research.length + '건</b>' : '');
       $('printMeta').textContent = '(' + meta.model + ' · ' + ts + ')';
     }
+    // 상단 요약 칩: 분석에 사용된 첨부 약관 PDF N개
+    var usedTerms = (meta && meta.terms) || [];
+    var tu = $('termsUsed');
+    if (tu){
+      if (usedTerms.length){
+        tu.innerHTML = '<span class="tu-chip">📎 분석에 사용된 첨부 약관 PDF: <b>' + usedTerms.length + '개</b></span>'
+          + '<span class="tu-names">' + usedTerms.map(function(t){ return esc(t.name) + (t.memo ? ' (' + esc(t.memo) + ')' : ''); }).join(' · ') + '</span>';
+        tu.hidden = false;
+      } else {
+        tu.hidden = true;
+        tu.innerHTML = '';
+      }
+    }
     $('resultBody').innerHTML =
       renderSummarySection(res) +
       renderClauseSection(res, meta) +
@@ -1672,6 +1936,8 @@
     lastMeta = meta;
     $('result').hidden = false;
     $('demoBanner').hidden = true;
+    var tu = $('termsUsed');
+    if (tu){ tu.hidden = !(meta && meta.terms && meta.terms.length); tu.innerHTML = (meta && meta.terms && meta.terms.length) ? '<span class="tu-chip">📎 분석에 사용된 첨부 약관 PDF: <b>' + meta.terms.length + '개</b></span>' : ''; }
     $('resultMeta').innerHTML = '구조화(JSON) 실패 — 원문 그대로 표시 · 모델 <b>' + esc(meta.model) + '</b>';
     $('printMeta').textContent = '(' + meta.model + ')';
     var srcs = collectSources(null, meta);
@@ -1799,6 +2065,7 @@
   function renderClauseSection(res, meta){
     var list = res.clauses || [];
     var n = clauseCounts(res);
+    var attachedN = list.filter(function(c){ return evidenceFromAttachment(c, meta); }).length;
     // 계약별 묶기 (contractLabel 순서대로)
     var groups = [], gidx = {};
     list.forEach(function(c){
@@ -1813,7 +2080,9 @@
           return renderClause(c, meta, gi);
         }).join('')
       : '<div class="empty-box">PDF에서 가입된 특약을 찾지 못했습니다. 증권 원본의 특약 목록을 확인해 주세요.</div>';
-    var stats = '<div class="cl-stats">전체 <b>' + n.total + '</b>건 · 잘림 복원 <b>' + n.trunc + '</b>건 · 약관 확인 <b>' + n.verified + '</b>건 · <span class="st-warn">증권 확인 필요 <b>' + n.check + '</b>건</span></div>';
+    var stats = '<div class="cl-stats">전체 <b>' + n.total + '</b>건 · 잘림 복원 <b>' + n.trunc + '</b>건 · 약관 확인 <b>' + n.verified + '</b>건'
+      + (attachedN ? ' · 첨부 약관 원문 확인 <b>' + attachedN + '</b>건' : '')
+      + ' · <span class="st-warn">증권 확인 필요 <b>' + n.check + '</b>건</span></div>';
     var sel = groups.length > 1
       ? '<select id="clauseContract" class="cl-sel" aria-label="계약별 필터">'
         + '<option value="all">계약별 보기 · 전체 ' + n.total + '건</option>'
@@ -1868,6 +2137,8 @@
   function renderClause(c, meta, gi){
     var verified = c.confidence === 'verified';
     var trunc = !!c.isTruncated;
+    var attEv = evidenceFromAttachment(c, meta);
+    var ev = attEv ? c.policyEvidence : null;
     var amt = str(c.amount);
     var url = safeUrl(c.sourceUrl), title = c.sourceTitle || '';
     if (!url && meta && meta.grounding){
@@ -1887,7 +2158,9 @@
     }
     html += '<div class="cl-badges">'
       + '<span class="badge ' + (trunc ? 'trunc' : 'normal') + '">' + (trunc ? '잘림 복원' : '일반 특약') + '</span>'
-      + '<span class="badge ' + (verified ? 'verified' : 'check') + '">' + (verified ? '✓ 약관 확인됨' : '⚠️ 증권 확인 필요') + '</span>'
+      + (attEv
+          ? '<span class="badge verified attached">✅ 첨부 약관 원문 확인</span>'
+          : '<span class="badge ' + (verified ? 'verified' : 'check') + '">' + (verified ? '✓ 약관 확인됨' : '⚠️ 증권 확인 필요') + '</span>')
       + '</div></div>';
     if (trunc){
       html += '<div class="cl-name"><span class="cl-arrow" aria-hidden="true">→</span><span class="cl-full">' + esc(c.fullName || '정식 특약명 확인 불가') + '</span>' + (amt ? '<span class="cl-amt">' + esc(amt) + '</span>' : '') + '</div>';
@@ -1898,6 +2171,16 @@
       html += '<div class="cl-tags">'
         + (c.contractLabel ? '<div class="cl-contract">📄 <span>' + esc(c.contractLabel) + '</span></div>' : '')
         + (c.policyVersion ? '<div class="cl-ver">📌 적용 약관: <span>' + esc(c.policyVersion) + '</span></div>' : '')
+        + '</div>';
+    }
+    if (ev){
+      var evSrc = [];
+      if (ev.file) evSrc.push('📎 ' + esc(ev.file));
+      if (ev.clause) evSrc.push(esc(ev.clause));
+      if (ev.page) evSrc.push(esc(ev.page));
+      html += '<div class="cl-ev">'
+        + (evSrc.length ? '<div class="cl-ev-src">' + evSrc.join(' <span class="cl-ev-dot">·</span> ') + '</div>' : '')
+        + (ev.quote ? '<div class="cl-ev-q">“' + esc(ev.quote) + '”</div>' : '')
         + '</div>';
     }
     html += '<div class="cl-body">'
@@ -2001,6 +2284,11 @@
     var L = [];
     L.push('■ 보험교통정리 · 보장분석 PDF 해석 요약' + (meta && meta.demo ? ' (샘플 데이터)' : ''));
     L.push('');
+    var usedTerms = (meta && meta.terms) || [];
+    if (usedTerms.length){
+      L.push('【첨부 약관 PDF】 ' + usedTerms.length + '개 — ' + usedTerms.map(function(t){ return t.name + (t.memo ? ' (' + t.memo + ')' : ''); }).join(', '));
+      L.push('');
+    }
     var contracts = res.contracts || [];
     var monthly = res.totalMonthlyPremium;
     if (monthly == null){
@@ -2044,13 +2332,18 @@
       var head = (i + 1) + ') [' + (c.isTruncated ? '잘림 복원' : '일반 특약') + '] ';
       if (c.isTruncated) head += '[원본] ' + (c.raw || '-') + ' → [정식] ' + (c.fullName || '-');
       else head += (c.fullName || c.raw || '-') + ((c.raw && c.raw !== c.fullName) ? ' (PDF 표기: ' + c.raw + ')' : '');
+      var clAttEv = evidenceFromAttachment(c, meta);
       if (c.amount) head += ' · ' + c.amount;
-      head += ' [' + (c.confidence === 'verified' ? '약관 확인됨' : '⚠️ 증권 확인 필요') + ']';
+      head += ' [' + (clAttEv ? '✅ 첨부 약관 원문 확인' : (c.confidence === 'verified' ? '약관 확인됨' : '⚠️ 증권 확인 필요')) + ']';
       L.push(head);
       if (c.contractLabel) L.push('   소속: ' + c.contractLabel);
       if (c.policyVersion) L.push('   적용 약관: ' + c.policyVersion);
       L.push('   지급조건: ' + (c.payout || '-'));
       L.push('   주의점: ' + (c.exclusions || '-'));
+      if (clAttEv){
+        var cev = c.policyEvidence || {};
+        L.push('   첨부 약관 근거: ' + [cev.file, cev.clause, cev.page].filter(Boolean).join(' · ') + (cev.quote ? ' — "' + cev.quote + '"' : ''));
+      }
       if (c.confidenceReason) L.push('   판정: ' + c.confidenceReason);
       if (c.sourceUrl) L.push('   근거: ' + (c.sourceTitle || '') + ' ' + c.sourceUrl);
     });
@@ -2143,6 +2436,7 @@
         payout: '암(유사암 제외) 진단 후 암 수술·항암약물·방사선·면역치료 같은 주요 치료를 받으면 연간 한도(예: 2,000만원) 안에서 급여 본인부담 의료비를 보상합니다.',
         exclusions: '암 진단 확정 전에 시작된 치료는 제외 · 미용·예방 목적 치료 제외 · 통원 시 회차별 공제금 차감 · 갱신 시 보험료 인상 및 한도 변경 가능.',
         confidence: 'verified',
+        policyEvidence: { file:'[샘플] 가상 하늘생명 Hi1603 2016.03 약관.pdf', clause:'특별약관 제3조 (암주요치료비의 지급사유)', page:'p.14 · 제3조①', quote:'피보험자가 암으로 진단확정되고 그 치료를 직접 목적으로 수술·항암약물·방사선·면역치료를 받은 경우 연간 2,000만원 한도 내에서 보험금을 지급합니다.' },
         confidenceReason: '공시된 표준 약관에서 특약명과 급여 암주요치료비 지급 조건이 일치함.',
         sourceTitle: '보험다모아 공시실 (샘플 출처)',
         sourceUrl: 'https://www.e-insmarket.or.kr/'
@@ -2292,7 +2586,7 @@
     hideMsg();
     $('progressBox').hidden = true;
     var sampleCopy = normalizeResult(JSON.parse(JSON.stringify(SAMPLE)));
-    renderResult(sampleCopy, { demo:true, model:'샘플', groundingOn:true, grounding:null });
+    renderResult(sampleCopy, { demo:true, model:'샘플', groundingOn:true, grounding:null, terms:[{ name:'[샘플] 가상 하늘생명 Hi1603 2016.03 약관.pdf', memo:'가상 하늘생명 · Hi1603 샘플', size:0 }] });
   });
 
   /* ══════════════ 초기화 ══════════════ */
