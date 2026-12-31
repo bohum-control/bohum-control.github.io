@@ -397,6 +397,64 @@ select{ -webkit-appearance:none; appearance:none; background-image:linear-gradie
 @media print{
   .mtabs{ display:none !important; }
 }
+
+/* ======================= 설계사 프로필 설정 (다중 설계사) ======================= */
+.prof-card{ margin:14px 0 2px; border:1px solid rgba(197,155,78,.42); border-radius:12px; background:linear-gradient(180deg,#1B212B 0%,#161B23 100%); overflow:hidden; }
+.prof-head{ -webkit-appearance:none; appearance:none; width:100%; display:flex; align-items:center; gap:9px; padding:11px 11px; background:transparent; border:0; color:#F1F4F9; font-family:var(--ff); cursor:pointer; text-align:left; }
+.prof-head:hover{ background:rgba(197,155,78,.07); }
+.prof-avatar{ width:34px; height:34px; border-radius:50%; flex:0 0 auto; overflow:hidden; background:#232C3B; border:1.4px solid rgba(197,155,78,.6); display:flex; align-items:center; justify-content:center; font-size:15px; color:#C59B4E; }
+.prof-avatar img{ width:100%; height:100%; object-fit:cover; object-position:center top; display:block; }
+.prof-ht{ min-width:0; flex:1 1 auto; display:block; }
+.prof-ht b{ display:block; font-size:13px; font-weight:800; color:#E9D6AE; letter-spacing:-.1px; }
+.prof-ht small{ display:block; margin-top:2px; font-size:10.5px; color:#8B97AA; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.prof-toggle-txt{ flex:0 0 auto; font-size:10.5px; font-weight:700; color:#C9B68A; background:rgba(197,155,78,.10); border:1px solid rgba(197,155,78,.32); padding:3px 7px; border-radius:99px; white-space:nowrap; }
+.prof-body{ padding:2px 11px 12px; border-top:1px solid #2A3341; }
+.prof-lead{ margin:9px 0 10px; font-size:10.5px; line-height:1.55; color:#93A0B2; }
+.prof-lead b{ color:#E3C88B; }
+.prof-imgs{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:9px; }
+.prof-imgbox{ border:1px solid #2A3341; border-radius:10px; background:#131922; padding:8px; min-width:0; }
+.prof-thumb{ height:86px; border-radius:8px; background:#1C2430; border:1px dashed #394454; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.prof-thumb img{ max-width:100%; max-height:100%; object-fit:contain; display:block; }
+.prof-thumb.noimg::after{ content:'없음'; font-size:10.5px; color:#6E7A8C; font-weight:700; }
+.prof-imgmeta{ margin-top:6px; }
+.prof-imgmeta b{ display:block; font-size:11px; color:#DCE3EE; font-weight:800; }
+.prof-imgmeta small{ display:block; margin-top:1px; font-size:9.8px; color:#7C8799; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.prof-imgbtns{ display:grid; grid-template-columns:1.25fr .8fr .8fr; gap:4px; margin-top:6px; }
+.prof-imgbtns .btn{ padding:7px 3px; font-size:10px; border-radius:7px; min-height:0; white-space:nowrap; }
+.prof-body .field label em{ font-style:normal; color:#6E7A8C; font-weight:600; }
+.prof-body input[type=text]{ font-size:12px; padding:8px 8px; }
+.prof-actions{ display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:10px; }
+.prof-actions2{ margin-top:6px; }
+.prof-actions .btn, .prof-actions2 .btn{ padding:9px 6px; font-size:11.5px; }
+.prof-status{ margin-top:8px; font-size:10.5px; line-height:1.45; color:#8FCFAE; font-weight:700; text-align:center; }
+.prof-status.warn{ color:#F1A7A0; }
+.btn-danger{ color:#F1A7A0; border-color:#4A2C2A; background:#251A1A; }
+.prof-card.is-armed .prof-actions2 .btn{ background:#3A1D1A; border-color:#8E2B22; color:#F6C9C4; }
+@media screen and (max-width:900px){
+  .prof-imgbtns .btn{ min-height:40px; font-size:11px; }
+  .prof-body input[type=text]{ font-size:16px; padding:10px; }
+  .prof-actions .btn, .prof-actions2 .btn{ min-height:46px; font-size:13px; }
+  .prof-head{ min-height:54px; }
+}
+
+/* 프로필 반영용 — 표지·내지에서 긴 이름/소속이 넘치지 않게 */
+.hd .mid{ min-width:0; }
+.hd .lg{ object-fit:contain; }
+.hd .pill{ max-width:440px; }
+.hd .pill .pill-t{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.p1 .badge{ max-width:640px; overflow:hidden; }
+.p1 .badge .bdg-t{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.p1 .photo.custom{ object-fit:contain; object-position:right bottom; border-radius:22px; filter:drop-shadow(0 18px 32px rgba(0,0,0,.45)); }
+.p1 .logo.custom{ background:rgba(255,255,255,.95); padding:12px 16px; border-radius:18px; object-fit:contain; }
+.p1 .expert .nm, .p1 .expert .role{ max-width:460px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.p1 .expert .org{ max-width:760px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.p1 .foot .row{ gap:16px; }
+.p1 .foot .l{ min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.p1 .foot .fnote{ margin-top:6px; font-size:12.5px; font-weight:600; color:#8E96A6; letter-spacing:.2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ft .row{ gap:16px; }
+.ft .l{ min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ft .r{ max-width:640px; text-align:right; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ft .fnote{ margin-top:5px; font-size:12.5px; color:#6C7585; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 </style>
 <style>
 /* 보험교통정리 자료실 연결 (인쇄·동작에 영향 없음) */
@@ -437,6 +495,65 @@ select{ -webkit-appearance:none; appearance:none; background-image:linear-gradie
     </div>
 
     <div class="panel-body">
+
+      <!-- 0. 설계사 프로필 설정 (다른 설계사도 내 사진·정보로 바로 사용) -->
+      <section class="prof-card" id="profCard">
+        <button type="button" class="prof-head" id="profToggle" aria-expanded="false" aria-controls="profBody">
+          <span class="prof-avatar" id="profAvatarMini">👤</span>
+          <span class="prof-ht">
+            <b>👤 설계사 프로필 설정</b>
+            <small id="profSummary">박가람 · GoodRich 파인본부</small>
+          </span>
+          <span class="prof-toggle-txt" id="profToggleTxt">펼치기 ▾</span>
+        </button>
+        <div class="prof-body" id="profBody" hidden>
+          <p class="prof-lead">다른 설계사도 이 링크 하나로 <b>내 사진·이름·연락처</b>를 넣어 그대로 쓸 수 있습니다. 입력한 내용은 <b>이 브라우저에만 저장</b>되며 서버로 전송되지 않습니다.</p>
+
+          <div class="prof-imgs">
+            <div class="prof-imgbox">
+              <div class="prof-thumb" id="profPhotoThumb"><img id="profPhotoImg" alt="프로필 사진"></div>
+              <div class="prof-imgmeta"><b>프로필 사진</b><small id="profPhotoState">기본 사진</small></div>
+              <div class="prof-imgbtns">
+                <button type="button" class="btn btn-mini btn-gold" id="btnProfPhoto">📷 사진 선택</button>
+                <button type="button" class="btn btn-mini" id="btnProfPhotoDel">삭제</button>
+                <button type="button" class="btn btn-mini" id="btnProfPhotoReset">기본</button>
+              </div>
+              <input type="file" id="profPhotoFile" accept="image/*" hidden>
+            </div>
+            <div class="prof-imgbox">
+              <div class="prof-thumb" id="profLogoThumb"><img id="profLogoImg" alt="로고"></div>
+              <div class="prof-imgmeta"><b>로고 이미지</b><small id="profLogoState">기본 로고</small></div>
+              <div class="prof-imgbtns">
+                <button type="button" class="btn btn-mini btn-gold" id="btnProfLogo">🖼️ 로고 선택</button>
+                <button type="button" class="btn btn-mini" id="btnProfLogoDel">삭제</button>
+                <button type="button" class="btn btn-mini" id="btnProfLogoReset">기본</button>
+              </div>
+              <input type="file" id="profLogoFile" accept="image/*" hidden>
+            </div>
+          </div>
+
+          <div class="grid2">
+            <div class="field"><label>설계사 이름</label><input type="text" id="profName" placeholder="예: 박가람" autocomplete="off"></div>
+            <div class="field"><label>직함 / 타이틀</label><input type="text" id="profTitle" placeholder="예: 보험설계사 · 팀장" autocomplete="off"></div>
+          </div>
+          <div class="grid2">
+            <div class="field"><label>소속 (GA · 지점명)</label><input type="text" id="profOrg" placeholder="예: GoodRich 파인본부" autocomplete="off"></div>
+            <div class="field"><label>연락처 (휴대폰)</label><input type="text" id="profPhone" placeholder="예: 010-0000-0000" autocomplete="off"></div>
+          </div>
+          <div class="field"><label>채널명 / 슬로건</label><input type="text" id="profChannel" placeholder="예: 보험교통정리" autocomplete="off"></div>
+          <div class="field"><label>SNS · 오픈채팅 · 블로그 (링크 또는 아이디)</label><input type="text" id="profSns" placeholder="예: @bohum_control 또는 https://open.kakao.com/o/..." autocomplete="off"></div>
+          <div class="field"><label>하단 안내문구 / 등록번호 <em>선택</em></label><input type="text" id="profFooterNote" placeholder="예: 보험대리점 등록번호 제0000호" autocomplete="off"></div>
+
+          <div class="prof-actions">
+            <button type="button" class="btn btn-gold" id="btnProfSave">💾 내 프로필 저장</button>
+            <button type="button" class="btn" id="btnProfDefault">↺ 내 기본값 불러오기</button>
+          </div>
+          <div class="prof-actions2">
+            <button type="button" class="btn btn-danger" id="btnProfBlank" style="width:100%">🧹 빈 양식으로 시작(초기화)</button>
+          </div>
+          <div class="prof-status" id="profSaveState">✓ 자동 저장 켜짐 · 이 브라우저에만 저장</div>
+        </div>
+      </section>
 
       <!-- 1. 고객 정보 -->
       <section class="sec">
@@ -968,6 +1085,7 @@ function applyMiniData(meta, existing, proposed, note){
 function loadFullState(d){
   state = blankState();
   state.customer = Object.assign(state.customer, d.customer || {});
+  if (profileStored) applyProfileToState();
   state.contracts = Array.isArray(d.contracts) ? d.contracts.map(c => ({
     insurer:String(c.insurer||''), product:String(c.product||''), monthly:num(c.monthly),
     term:String(c.term||''), coverage:String(c.coverage||''), renew:String(c.renew||''),
@@ -1156,14 +1274,46 @@ function importText(text){
    ===================================================================== */
 function p2PageCount(){ return Math.max(1, Math.ceil(((state.contracts || []).length) / 14)); }
 function docPageTotal(){ return p2PageCount() + 2; }
+/* ---- 설계사 프로필 반영 헬퍼 ---- */
+function profTxt(v){ return String(v == null ? '' : v).trim(); }
+function profName(){ return profTxt(state.customer.expert) || profTxt(profile.name) || 'OOO'; }
+function profTitle(){ return profTxt(profile.title) || '전문가'; }
+function expertLabel(){ return profName() + ' ' + profTitle(); }
+function profOrg(){ return profTxt(profile.org); }
+function profOrgLine(){ return profTxt(state.customer.org); }
+function profChannelSns(){ return [profTxt(profile.channel), profTxt(profile.sns)].filter(Boolean).join(' '); }
+function profFooterRight(){ return [profOrgLine(), profTxt(profile.sns)].filter(Boolean).join(' '); }
+function profFootNote(){ const n = profTxt(profile.footerNote); return n ? `<div class="fnote">${esc(n)}</div>` : ''; }
+function profExpertLine(){
+  const ph = profTxt(state.customer.phone);
+  return expertLabel() + (ph ? '&nbsp; · &nbsp;' + esc(ph) : '');
+}
+function profLogo(kind){
+  if (profile.logo === 'none') return '';
+  if (profile.logo && profile.logo.indexOf('data:image/') === 0){
+    return kind === 'dark'
+      ? `<img class="logo custom" src="${profile.logo}" alt="로고">`
+      : `<img class="lg" src="${profile.logo}" alt="로고">`;
+  }
+  return kind === 'dark'
+    ? `<img class="logo" src="${LOGO_DARK}" alt="보험교통정리">`
+    : `<img class="lg" src="${LOGO_LIGHT}" alt="보험교통정리">`;
+}
+function profPhoto(){
+  if (profile.photo === 'none') return '';
+  if (profile.photo && profile.photo.indexOf('data:image/') === 0) return `<img class="photo custom" src="${profile.photo}" alt="프로필 사진">`;
+  return `<img class="photo" src="${PHOTO_CUT}" alt="">`;
+}
+
 function headerHTML(pageNo){
-  const c = state.customer;
+  const org = profOrg();
+  const orgPill = (org === 'GoodRich 파인본부') ? 'GOODRICH 파인본부' : org;
   return `
   <div class="hd">
-    <img class="lg" src="${LOGO_LIGHT}" alt="보험교통정리">
+    ${profLogo('light')}
     <div class="mid">
-      <div class="pill">GOODRICH 파인본부</div>
-      <div class="who">${esc(c.expert || '박가람')} 전문가</div>
+      ${org ? `<div class="pill"><span class="pill-t">${esc(orgPill)}</span></div>` : ''}
+      <div class="who">${esc(expertLabel())}</div>
     </div>
     <div class="right">
       <div class="bk">증권 가이드북</div>
@@ -1173,14 +1323,14 @@ function headerHTML(pageNo){
   <div class="hd-line"></div>`;
 }
 function footerHTML(){
-  const c = state.customer;
   return `
   <div class="ft">
     <div class="ln"></div>
     <div class="row">
-      <div class="l">${esc(c.expert || '박가람')} 전문가&nbsp; · &nbsp;${esc(c.phone || '010-6633-9467')}</div>
-      <div class="r">${esc(c.org || 'GoodRich 파인본부 · 보험교통정리')} @bohum_control</div>
+      <div class="l">${profExpertLine()}</div>
+      <div class="r">${esc(profFooterRight())}</div>
     </div>
+    ${profFootNote()}
   </div>`;
 }
 
@@ -1189,6 +1339,10 @@ function page1HTML(){
   const nmRaw = (c.name||'').trim();
   const nm = nmRaw ? nmRaw + ' 고객님' : 'OOO 고객님';
   const nmCls = (nmRaw.length >= 7 || !nmRaw) ? 'nm small' : 'nm';
+  const org = profOrg();
+  const orgLine = profOrgLine();
+  const photo = profPhoto();
+  const ph = profTxt(c.phone);
   return `
   <div class="page-holder"><div class="frame p1">
     <div class="bg"></div>
@@ -1196,9 +1350,9 @@ function page1HTML(){
     <div class="topline a"></div><div class="topline b"></div>
     <div class="outline"></div>
     <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
-    <img class="logo" src="${LOGO_DARK}" alt="보험교통정리">
+    ${profLogo('dark')}
     <div class="guide">PREMIUM GUIDE&nbsp; · &nbsp;${(c.date||'').slice(0,4) || '2026'}</div>
-    <div class="badge">GoodRich 파인본부</div>
+    ${org ? `<div class="badge"><span class="bdg-t">${esc(org)}</span></div>` : ''}
     <div class="rule"></div>
     <div class="kicker">고객님의 소중한 보장자산, 한 권으로 정리했습니다</div>
     <div class="ttl t1">꼬인 보험,</div>
@@ -1209,24 +1363,23 @@ function page1HTML(){
       <div class="${nmCls}">${esc(nm)}</div>
       <div class="dt">발행&nbsp; ${esc(dateShort(c.date)) || '2026. 12.'}</div>
     </div>
-    <div class="photoglow"></div>
-    <img class="photo" src="${PHOTO_CUT}" alt="">
-    <div class="fade"></div>
+    ${photo ? `<div class="photoglow"></div>${photo}<div class="fade"></div>` : ''}
     <div class="expert">
       <div class="bar"></div>
-      <div class="nm-row"><div class="nm">${esc(c.expert || '박가람')}</div><div class="role">전문가</div></div>
-      <div class="org">${esc(c.org || 'GoodRich 파인본부 · 보험교통정리')}</div>
-      <div class="tel">
+      <div class="nm-row"><div class="nm">${esc(profName())}</div><div class="role">${esc(profTitle())}</div></div>
+      ${orgLine ? `<div class="org">${esc(orgLine)}</div>` : ''}
+      ${ph ? `<div class="tel">
         <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#E3C88B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
         </svg>
-        <span class="num">${esc(c.phone || '010-6633-9467')}</span>
-      </div>
+        <span class="num">${esc(ph)}</span>
+      </div>` : ''}
       <div class="msg">보험금 청구 · 보장 점검 · 숨은 보험금까지<br>언제든 편하게 연락 주세요.</div>
     </div>
     <div class="foot">
       <div class="ln"></div>
-      <div class="row"><div class="l">보험교통정리 @bohum_control</div><div class="r">01 / ${String(docPageTotal()).padStart(2,'0')}</div></div>
+      <div class="row"><div class="l">${esc(profChannelSns())}</div><div class="r">01 / ${String(docPageTotal()).padStart(2,'0')}</div></div>
+      ${profFootNote()}
     </div>
   </div></div>`;
 }
@@ -1607,7 +1760,7 @@ function page2HTML(idx){
       <div class="div"></div>
       <div class="fld f2"><span class="lb">기준일</span><span class="vl">${esc(dateLong(c.date)) || '20&nbsp;&nbsp;&nbsp;.&nbsp;&nbsp;&nbsp;.&nbsp;&nbsp;&nbsp;.'}</span></div>
       <div class="div"></div>
-      <div class="fld f3"><span class="lb">담당</span><span class="vl">${esc(c.expert || '박가람')} 전문가</span></div>
+      <div class="fld f3"><span class="lb">담당</span><span class="vl">${esc(expertLabel())}</span></div>
     </div>
 
     <div class="tbl${rowH >= 112 ? ' big' : ''}">
@@ -1818,9 +1971,9 @@ function refreshSoon(){ if (rafId) return; rafId = requestAnimationFrame(() => {
 /* 고객 정보 */
 $('fName').addEventListener('input', e => { state.customer.name = e.target.value; refreshSoon(); });
 $('fDate').addEventListener('input', e => { state.customer.date = e.target.value; refreshSoon(); });
-$('fExpert').addEventListener('input', e => { state.customer.expert = e.target.value; refreshSoon(); });
-$('fPhone').addEventListener('input', e => { state.customer.phone = e.target.value; refreshSoon(); });
-$('fOrg').addEventListener('input', e => { state.customer.org = e.target.value; refreshSoon(); });
+$('fExpert').addEventListener('input', e => { state.customer.expert = e.target.value; profile.name = e.target.value; syncProfileInputs(); saveProfileSoon(); refreshSoon(); });
+$('fPhone').addEventListener('input', e => { state.customer.phone = e.target.value; profile.phone = e.target.value; syncProfileInputs(); saveProfileSoon(); refreshSoon(); });
+$('fOrg').addEventListener('input', e => { state.customer.org = e.target.value; const pr = e.target.value.split('·').map(x => x.trim()); profile.org = pr[0] || ''; profile.channel = pr.slice(1).filter(Boolean).join(' · '); syncProfileInputs(); saveProfileSoon(); refreshSoon(); });
 $('fMonthly').addEventListener('input', e => { state.customer.monthlyOverride = e.target.value.replace(/[^\d]/g,''); refreshSoon(); });
 $('fSilson').addEventListener('change', e => { state.customer.silson = e.target.value; refresh(); });
 $('fRenewYear').addEventListener('input', e => { state.renewOverride = e.target.value; refreshSoon(); });
@@ -1944,6 +2097,7 @@ const SAMPLE = {
 };
 $('btnSample').addEventListener('click', () => {
   state = blankState();
+  applyProfileToState();
   const res = importText(JSON.stringify(SAMPLE));
   renderPanel(); refresh();
   showStatus('ok', '<b>샘플</b>을 채웠습니다 — 계약 ' + res.info.contracts + '건 · P3 담보 ' + res.info.coverages + '개 · 월 ' + intFmt(res.info.monthAfter) + '원');
@@ -1952,6 +2106,7 @@ $('btnSample').addEventListener('click', () => {
 $('btnClear').addEventListener('click', () => {
   if (!confirm('입력한 고객 정보·계약·담보 금액을 모두 지울까요? (저장한 JSON 파일은 그대로 남습니다)')) return;
   state = blankState();
+  applyProfileToState();
   $('impText').value = '';
   showStatus('ok', '모두 비웠습니다. 새 고객으로 시작하세요.');
   renderPanel(); refresh();
@@ -2077,6 +2232,242 @@ $('mtabs').addEventListener('click', ev => {
 $('btnPrintM').addEventListener('click', () => { renderPreview(); setTimeout(() => window.print(), 120); });
 
 /* =====================================================================
+   8-B. 설계사 프로필 (다중 설계사 배포용 — 이 브라우저 localStorage에만 저장)
+   ===================================================================== */
+const PROF_KEY = 'bohum_designer_profile_v1';
+const PROF_MAX_PHOTO = 420000;   // dataURL 문자열 길이 상한(약 315KB)
+const PROF_MAX_LOGO  = 200000;
+const PROF_DEFAULT = {
+  name:'박가람', title:'전문가', org:'GoodRich 파인본부', phone:'010-6633-9467',
+  channel:'보험교통정리', sns:'@bohum_control', footerNote:'', photo:null, logo:null
+};
+let profile = normProfile(null);
+let profileStored = false;
+let profSaveTimer = null;
+let profBlankArmed = false, profBlankTimer = null;
+
+function normProfile(raw){
+  const d = (raw && typeof raw === 'object') ? raw : {};
+  const p = {};
+  ['name','title','org','phone','channel','sns','footerNote'].forEach(k => {
+    p[k] = (typeof d[k] === 'string') ? d[k] : PROF_DEFAULT[k];
+  });
+  p.photo = (d.photo === 'none' || (typeof d.photo === 'string' && d.photo.indexOf('data:image/') === 0)) ? d.photo : null;
+  p.logo  = (d.logo  === 'none' || (typeof d.logo  === 'string' && d.logo.indexOf('data:image/') === 0)) ? d.logo  : null;
+  return p;
+}
+function cloneProfile(p){ return JSON.parse(JSON.stringify(p)); }
+function loadStoredProfile(){
+  try{
+    const raw = localStorage.getItem(PROF_KEY);
+    if (!raw) return null;
+    return normProfile(JSON.parse(raw));
+  }catch(e){ return null; }
+}
+function adoptProfileFromState(){
+  const c = state.customer || {};
+  const p = normProfile(null);
+  const nm = profTxt(c.expert), ph = profTxt(c.phone), og = profTxt(c.org);
+  if (nm) p.name = nm;
+  if (ph) p.phone = ph;
+  if (og){
+    const parts = og.split('·').map(x => x.trim()).filter(Boolean);
+    if (parts.length){ p.org = parts[0]; if (parts.length > 1) p.channel = parts.slice(1).join(' · '); }
+  }
+  return p;
+}
+function applyProfileToState(){
+  state.customer.expert = profile.name;
+  state.customer.phone = profile.phone;
+  state.customer.org = [profTxt(profile.org), profTxt(profile.channel)].filter(Boolean).join(' · ');
+}
+function setProfStatus(msg, warn){
+  const el = $('profSaveState');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.toggle('warn', !!warn);
+}
+function saveProfile(manual){
+  try{
+    localStorage.setItem(PROF_KEY, JSON.stringify(profile));
+  }catch(e){
+    setProfStatus('⚠️ 저장 공간 부족 — 사진을 삭제하거나 더 작게 올려 주세요.', true);
+    if (manual) toast('저장 공간이 부족합니다 — 사진을 삭제하거나 더 작게 올려 주세요.');
+    return false;
+  }
+  profileStored = true;
+  const d = new Date();
+  setProfStatus('✓ 내 프로필 저장됨 · ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0') + ' · 이 브라우저에만 저장');
+  if (manual) toast('내 프로필을 저장했습니다 — 이 브라우저에만 저장됩니다.');
+  return true;
+}
+function saveProfileSoon(){
+  if (profSaveTimer) clearTimeout(profSaveTimer);
+  profSaveTimer = setTimeout(() => saveProfile(false), 400);
+}
+function onProfileChanged(){
+  applyProfileToState();
+  syncFields();
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){}
+  renderPreview();
+  updateRenewHint();
+}
+function syncProfileMeta(){
+  const p = profile;
+  const summary = [profTxt(p.name) || '이름 미입력', profTxt(p.org) || profTxt(p.channel) || '소속 미입력'].join(' · ');
+  const sm = $('profSummary'); if (sm) sm.textContent = summary;
+  const mode = p.photo === 'none' ? 'none' : (p.photo ? 'custom' : 'default');
+  const pi = $('profPhotoImg'), pth = $('profPhotoThumb'), ps = $('profPhotoState');
+  if (pi && pth){
+    if (mode === 'custom'){ pi.src = p.photo; pth.classList.remove('noimg'); pi.style.display = 'block'; ps.textContent = '내 사진 · ' + Math.round(p.photo.length/1024) + 'KB'; }
+    else if (mode === 'default'){ pi.src = PHOTO_CUT; pth.classList.remove('noimg'); pi.style.display = 'block'; ps.textContent = '기본 사진 (박가람)'; }
+    else { pi.removeAttribute('src'); pi.style.display = 'none'; pth.classList.add('noimg'); ps.textContent = '사진 없음'; }
+    const av = $('profAvatarMini');
+    if (av){ av.innerHTML = (mode === 'none') ? '👤' : '<img src="' + (mode === 'custom' ? p.photo : PHOTO_CUT) + '" alt="">'; }
+  }
+  const lmode = p.logo === 'none' ? 'none' : (p.logo ? 'custom' : 'default');
+  const li = $('profLogoImg'), lth = $('profLogoThumb'), ls = $('profLogoState');
+  if (li && lth){
+    if (lmode === 'custom'){ li.src = p.logo; lth.classList.remove('noimg'); li.style.display = 'block'; ls.textContent = '내 로고 · ' + Math.round(p.logo.length/1024) + 'KB'; }
+    else if (lmode === 'default'){ li.src = LOGO_LIGHT; lth.classList.remove('noimg'); li.style.display = 'block'; ls.textContent = '기본 로고 (보험교통정리)'; }
+    else { li.removeAttribute('src'); li.style.display = 'none'; lth.classList.add('noimg'); ls.textContent = '로고 없음'; }
+  }
+}
+function syncProfileInputs(){
+  const map = { profName:'name', profTitle:'title', profOrg:'org', profPhone:'phone', profChannel:'channel', profSns:'sns', profFooterNote:'footerNote' };
+  Object.keys(map).forEach(id => { const el = $(id); if (el) el.value = profile[map[id]] || ''; });
+  syncProfileMeta();
+}
+function profEncode(canvas, isLogo, q){
+  const w = canvas.toDataURL('image/webp', q);
+  if (w.indexOf('data:image/webp') === 0) return w;
+  return isLogo ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', q);
+}
+function profMakeImage(img, kind){
+  const isLogo = kind === 'logo';
+  const maxDim = isLogo ? 520 : 640;
+  const maxChars = isLogo ? PROF_MAX_LOGO : PROF_MAX_PHOTO;
+  let w = img.naturalWidth || img.width || 0, h = img.naturalHeight || img.height || 0;
+  if (!w || !h) return '';
+  const sc = Math.min(1, maxDim / Math.max(w, h));
+  let cw = Math.max(1, Math.round(w * sc)), ch = Math.max(1, Math.round(h * sc));
+  const canvas = document.createElement('canvas');
+  canvas.width = cw; canvas.height = ch;
+  let ctx = canvas.getContext('2d');
+  if (!ctx) return '';
+  ctx.clearRect(0, 0, cw, ch);
+  ctx.drawImage(img, 0, 0, cw, ch);
+  let q = isLogo ? 0.92 : 0.86;
+  let data = profEncode(canvas, isLogo, q);
+  let guard = 0;
+  while (data.length > maxChars && guard++ < 8){
+    q = Math.max(0.35, q - 0.1);
+    if (guard >= 3 && Math.max(cw, ch) > 160){
+      cw = Math.max(1, Math.round(cw * 0.8)); ch = Math.max(1, Math.round(ch * 0.8));
+      canvas.width = cw; canvas.height = ch;
+      ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, cw, ch);
+      ctx.drawImage(img, 0, 0, cw, ch);
+      q = 0.82;
+    }
+    data = profEncode(canvas, isLogo, q);
+  }
+  return data.length <= maxChars ? data : '';
+}
+function profPickImage(kind, file){
+  if (!file) return;
+  if (!/^image\//.test(file.type || '')){ toast('이미지 파일만 올릴 수 있습니다 (JPG · PNG · WebP 등).'); return; }
+  if (file.size > 15 * 1024 * 1024){ toast('15MB 이하의 이미지 파일을 올려 주세요.'); return; }
+  const rd = new FileReader();
+  rd.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const data = profMakeImage(img, kind);
+      if (!data){ toast('이미지를 줄이지 못했습니다. 더 작은 이미지로 올려 주세요.'); return; }
+      profile[kind] = data;
+      onProfileChanged();
+      syncProfileMeta();
+      saveProfile(false);
+      toast((kind === 'logo' ? '로고' : '프로필 사진') + '을 바꿨습니다 — 이 브라우저에만 저장됩니다.');
+    };
+    img.onerror = () => toast('이미지를 읽지 못했습니다. 다른 파일로 시도해 주세요.');
+    img.src = String(rd.result || '');
+  };
+  rd.onerror = () => toast('파일을 읽지 못했습니다.');
+  rd.readAsDataURL(file);
+}
+function initProfile(){
+  const stored = loadStoredProfile();
+  if (stored){
+    profile = stored; profileStored = true;
+    applyProfileToState();
+  } else {
+    profile = adoptProfileFromState();
+  }
+
+  /* 접기 / 펼치기 */
+  $('profToggle').addEventListener('click', () => {
+    const body = $('profBody'), card = $('profCard');
+    const open = body.hasAttribute('hidden');
+    if (open) body.removeAttribute('hidden'); else body.setAttribute('hidden','');
+    card.classList.toggle('is-open', open);
+    $('profToggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+    $('profToggleTxt').textContent = open ? '접기 ▴' : '펼치기 ▾';
+  });
+
+  /* 텍스트 항목 */
+  const textMap = { profName:'name', profTitle:'title', profOrg:'org', profPhone:'phone', profChannel:'channel', profSns:'sns', profFooterNote:'footerNote' };
+  Object.keys(textMap).forEach(id => {
+    const el = $(id); if (!el) return;
+    el.addEventListener('input', () => {
+      profile[textMap[id]] = el.value;
+      onProfileChanged();
+      syncProfileMeta();
+      saveProfileSoon();
+    });
+  });
+
+  /* 이미지 */
+  $('btnProfPhoto').addEventListener('click', () => $('profPhotoFile').click());
+  $('profPhotoFile').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; profPickImage('photo', f); });
+  $('btnProfPhotoDel').addEventListener('click', () => { profile.photo = 'none'; onProfileChanged(); syncProfileMeta(); saveProfile(false); toast('프로필 사진을 지웠습니다.'); });
+  $('btnProfPhotoReset').addEventListener('click', () => { profile.photo = null; onProfileChanged(); syncProfileMeta(); saveProfile(false); toast('기본 사진(박가람)으로 되돌렸습니다.'); });
+  $('btnProfLogo').addEventListener('click', () => $('profLogoFile').click());
+  $('profLogoFile').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; profPickImage('logo', f); });
+  $('btnProfLogoDel').addEventListener('click', () => { profile.logo = 'none'; onProfileChanged(); syncProfileMeta(); saveProfile(false); toast('로고를 지웠습니다.'); });
+  $('btnProfLogoReset').addEventListener('click', () => { profile.logo = null; onProfileChanged(); syncProfileMeta(); saveProfile(false); toast('기본 로고(보험교통정리)로 되돌렸습니다.'); });
+
+  /* 저장 · 기본값 · 빈 양식 */
+  $('btnProfSave').addEventListener('click', () => saveProfile(true));
+  $('btnProfDefault').addEventListener('click', () => {
+    profile = cloneProfile(PROF_DEFAULT);
+    onProfileChanged(); syncProfileInputs(); saveProfile(false);
+    toast('기본값(박가람 · 보험교통정리)을 불러왔습니다.');
+  });
+  $('btnProfBlank').addEventListener('click', () => {
+    const b = $('btnProfBlank'), card = $('profCard');
+    if (!profBlankArmed){
+      profBlankArmed = true; card.classList.add('is-armed');
+      b.textContent = '⚠️ 정말 빈 양식으로 시작? (한 번 더 누르기)';
+      if (profBlankTimer) clearTimeout(profBlankTimer);
+      profBlankTimer = setTimeout(() => { profBlankArmed = false; card.classList.remove('is-armed'); b.textContent = '🧹 빈 양식으로 시작(초기화)'; }, 3500);
+      return;
+    }
+    profBlankArmed = false; clearTimeout(profBlankTimer); card.classList.remove('is-armed');
+    b.textContent = '🧹 빈 양식으로 시작(초기화)';
+    profile = normProfile({ name:'', title:'', org:'', phone:'', channel:'', sns:'', footerNote:'', photo:'none', logo:'none' });
+    state = blankState();
+    applyProfileToState();
+    $('impText').value = '';
+    showStatus('ok', '빈 양식으로 시작합니다. 위 <b>설계사 프로필 설정</b>에서 내 사진·이름·소속을 넣어 주세요.');
+    renderPanel(); syncProfileInputs(); refresh(); saveProfile(false);
+    toast('빈 양식으로 시작했습니다 — 내 프로필을 입력해 보세요.');
+  });
+
+  syncProfileInputs();
+}
+
+/* =====================================================================
    9. 시작
    ===================================================================== */
 (function boot(){
@@ -2098,6 +2489,7 @@ $('btnPrintM').addEventListener('click', () => { renderPreview(); setTimeout(() 
       }
     }
   }catch(e){}
+  initProfile();
   renderPanel();
   renderPreview();
   fitZoom();
@@ -2106,7 +2498,7 @@ $('btnPrintM').addEventListener('click', () => { renderPreview(); setTimeout(() 
     const pv = document.querySelector('.preview');
     if (pv && pv.clientWidth > 0 && (window.innerWidth > 900 || document.body.getAttribute('data-mtab') === 'preview')) fitZoom();
   });
-  window.__maker = { state: () => state, importText: importText, renderPreview: renderPreview, monthlyTotal: monthlyTotal, P3_ALL: P3_ALL,
+  window.__maker = { state: () => state, profile: () => profile, applyProfileToState: applyProfileToState, saveProfile: saveProfile, renderPreview: renderPreview, monthlyTotal: monthlyTotal, P3_ALL: P3_ALL,
     renewSummary: renewSummary, renewYearText: renewYearText, maturityYearText: maturityYearText, renewKind: renewKind,
     autoRenewInfo: autoRenewInfo, autoMaturityInfo: autoMaturityInfo, renewDisplay: renewDisplay, maturityDisplay: maturityDisplay, isSilson: isSilson,
     startDateOf: startDateOf, startFromText: startFromText };
